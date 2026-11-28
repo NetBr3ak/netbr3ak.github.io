@@ -1,7 +1,7 @@
 # netbr3ak.github.io
 
 The personal profile page of Szymon Jędryczko, in English (`docs/index.html`) and Polish (`docs/pl/index.html`).
-Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites.
+Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS only (entrance, scroll-driven rules, photograph and a reading progress bar inside `@supports (animation-timeline: view())`); with `prefers-reduced-motion: reduce` nothing animates.
 
 Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
@@ -11,7 +11,8 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | File | Purpose |
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
-| `docs/style.css` | Layout, type and the light and dark colour schemes |
+| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) and the CSS motion |
+| `docs/media/` | The portrait (AVIF 400 and 800 px, JPEG 640 px fallback) and the grayscale photograph (AVIF 640 and 1280 px, WebP 1280 px) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -34,3 +35,10 @@ NODE_PATH=<node_modules folder> PATH=<node_modules folder>/.bin:$PATH sh checks/
 ```
 
 `checks/browser.sh` serves `docs/` on a local port assigned to that run and runs html-validate on the three pages, then `checks/browser.cjs`: axe in the light and dark schemes at 1280 and 375 px, console errors, requests to other sites, sideways scrolling at 320 and 375 px and at a 200% default font size at 1280 and 375 px, the fonts used for the name and the intro, and a Tab order equal to the DOM order of the links in both schemes. It writes screenshots to `test-results/frames/` and the share cards to `test-results/og/og.png` and `test-results/og/og-pl.png`. Copy them over `docs/og.png` and `docs/pl/og.png` after a change to `checks/og.html`, `checks/og-pl.html` or to the name and role styles.
+
+## Credits
+
+| Image | Source |
+|---|---|
+| Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-640.jpg`) | The owner's own photograph |
+| Photograph between Research and After hours (`docs/media/chapter-building-*`) | Steve Pancrate on Pexels, under the [Pexels licence](https://www.pexels.com/license/); converted to grayscale and cropped |
