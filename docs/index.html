@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f9fafc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14171d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 <title>Szymon Jędryczko | AI Applications and Integration</title>
 <meta name="description" content="I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.">
 <link rel="canonical" href="https://netbr3ak.github.io/">
@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://netbr3ak.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Szymon Jędryczko, Enterprise IT System Analyst at Emitel S.A.">
+<meta property="og:image:alt" content="Szymon Jędryczko, Enterprise IT System Analyst">
 <meta property="profile:first_name" content="Szymon">
 <meta property="profile:last_name" content="Jędryczko">
 <meta property="profile:username" content="NetBr3ak">
@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="Szymon Jędryczko | AI Applications and Integration">
 <meta name="twitter:description" content="I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.">
 <meta name="twitter:image" content="https://netbr3ak.github.io/og.png">
-<meta name="twitter:image:alt" content="Szymon Jędryczko, Enterprise IT System Analyst at Emitel S.A.">
+<meta name="twitter:image:alt" content="Szymon Jędryczko, Enterprise IT System Analyst">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -43,7 +43,7 @@
   "description": "I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.",
   "inLanguage": "en",
   "dateCreated": "2026-11-16T18:48:00+01:00",
-  "dateModified": "2026-11-25T13:28:47+01:00",
+  "dateModified": "2026-11-29T12:00:00+01:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://netbr3ak.github.io/#person",
@@ -89,22 +89,49 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header>
+  <header class="topbar">
     <nav aria-label="Language"><a href="pl/" hreflang="pl" lang="pl">Polski</a></nav>
-    <h1>Szymon Jędryczko</h1>
-    <p class="role">Enterprise IT System Analyst at Emitel S.A.</p>
   </header>
   <main id="main" tabindex="-1">
-    <div class="intro">
-      <p class="headline">I build AI applications for employees and customers.</p>
-      <p>At Emitel, I connect language models to company systems. Employees can search documents and prepare tickets for review. I run some models on local hardware.</p>
-      <ul class="actions">
-        <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
-        <li><a href="mailto:szymonjedryczko1@gmail.com">Email</a></li>
-        <li><a href="https://github.com/NetBr3ak">GitHub</a></li>
-      </ul>
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="mask"><h1>Szymon Jędryczko</h1></div>
+        <p class="role">Enterprise IT System Analyst</p>
+        <div class="intro">
+          <p class="headline">I build AI applications for employees and customers.</p>
+          <p>I connect language models to company systems. I build document search and assistants whose proposals a person approves. I run some models locally.</p>
+          <ul class="actions">
+            <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
+            <li><a href="mailto:szymonjedryczko1@gmail.com">Email</a></li>
+            <li><a href="https://github.com/NetBr3ak">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="portrait">
+        <picture>
+          <source type="image/avif" srcset="media/portrait-2026-400.avif 400w, media/portrait-2026-800.avif 800w" sizes="(min-width: 896px) 46vw, 100vw">
+          <img src="media/szymon-jedryczko-2026-640.jpg" alt="Portrait of Szymon Jędryczko" width="640" height="640" fetchpriority="high">
+        </picture>
+      </div>
     </div>
 
+    <section aria-labelledby="build">
+      <h2 id="build">What I build</h2>
+      <div class="build">
+        <div>
+          <h3>Document search</h3>
+          <p>I combine search by meaning with keyword matching. The model sees only passages that pass a second relevance check.</p>
+        </div>
+        <div>
+          <h3>Assistants with approval</h3>
+          <p>The model proposes, the application checks the rules and a person approves. Nothing reaches the system without that approval.</p>
+        </div>
+        <div>
+          <h3>Local models and integration</h3>
+          <p>I run models on local hardware and connect them to company systems. I write the integration services in Python and Rust.</p>
+        </div>
+      </div>
+    </section>
     <section aria-labelledby="experience">
       <h2 id="experience">Experience</h2>
       <div>
@@ -114,11 +141,10 @@
             <p class="employer">Emitel S.A.</p>
             <p class="period">since April 2025</p>
             <ul>
-              <li>I built a document search engine in Qdrant. I combine search by meaning with BM25 keyword matching, then rerank the passages before passing them to the language model.</li>
-              <li>I deployed an assistant that drafts a ticket from a description in Polish. Gemini suggests the category and writes the draft. The application checks the category, priority and required fields. It submits the ticket only after the user confirms.</li>
-              <li>I built and maintain the company AI chat using Open WebUI and Docker. It uses Gemini, a local model served by llama.cpp and read-only MCP tools. Before an update, I check that I can roll it back.</li>
-              <li>I ported MCP servers from Python to Rust. In regression tests, the Rust responses matched the reference responses byte for byte.</li>
-              <li>I compared generation speed in llama.cpp on one RTX 5090. Qwen3.8-27B ran at 63–75 tokens per second without speculative decoding and 97–122 with it enabled.</li>
+              <li>I built a document search engine. It combines search by meaning with keyword matching and reranks the passages before the language model sees them.</li>
+              <li>I deployed an assistant that drafts a ticket from a description. The application checks the required fields, and the ticket reaches the system only after the user approves it.</li>
+              <li>I maintain an internal AI chat that uses cloud models and locally hosted models. Before each update, I check that I can roll it back.</li>
+              <li>I rewrote integration services from Python in Rust. In regression tests, the new version returned the same responses as the reference.</li>
             </ul>
           </article>
           <article>
@@ -126,8 +152,8 @@
             <p class="employer">Emitel S.A.</p>
             <p class="period">January to April 2025</p>
             <ul>
-              <li>I maintained Internet of Things (IoT) infrastructure and LoRaWAN networks.</li>
-              <li>I tuned RabbitMQ clusters and built pipelines for logs and metrics using ELK and Grafana.</li>
+              <li>I maintained Internet of Things (IoT) systems and applications.</li>
+              <li>I tuned message queues and built pipelines for logs and metrics.</li>
             </ul>
           </article>
           <article>
@@ -168,6 +194,12 @@
         <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN on GitHub</a></p>
       </div>
     </section>
+    <div class="chapter">
+      <picture>
+        <source type="image/avif" srcset="media/chapter-building-640.avif 640w, media/chapter-building-1280.avif 1280w" sizes="100vw">
+        <img src="media/chapter-building-1280.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      </picture>
+    </div>
     <section aria-labelledby="after-hours">
       <h2 id="after-hours">After hours</h2>
       <div>
@@ -184,7 +216,7 @@
           </div>
           <div>
             <dt>Measurement</dt>
-            <dd>In my September 2026 test on FLEURS, the word error rate (WER) was 7.7% on 758 Polish recordings and 6.7% on 647 English recordings.</dd>
+            <dd>In September 2026 I measured Pro on FLEURS read speech: a word error rate (WER) of 7.7% for 758 Polish recordings and 6.7% for 647 English recordings. WER counts errors per 100 reference words. I did not measure meetings or interviews. <a href="https://tenzanlogic.com/en/voxmill/help/#pliki">Method and results</a>.</dd>
           </div>
           <div>
             <dt>Availability</dt>

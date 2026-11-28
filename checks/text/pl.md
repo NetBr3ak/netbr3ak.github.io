@@ -1,25 +1,32 @@
 Przejdź do treści
 # Szymon Jędryczko
-Enterprise IT System Analyst w Emitelu S.A.
+Enterprise IT System Analyst
 Tworzę aplikacje AI dla pracowników i klientów.
-W Emitelu łączę modele językowe z systemami firmowymi. Pracownicy mogą wyszukiwać informacje w dokumentach i przygotowywać zgłoszenia do zatwierdzenia. Część modeli uruchamiam na lokalnym sprzęcie.
+Łączę modele językowe z systemami firmowymi. Buduję wyszukiwanie w dokumentach i asystentów, których propozycje zatwierdza człowiek. Część modeli uruchamiam lokalnie.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [E-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
+## Co buduję
+### Wyszukiwanie w dokumentach
+Łączę wyszukiwanie po znaczeniu z dopasowaniem słów. Model dostaje tylko fragmenty, które przeszły ponowną ocenę trafności.
+### Asystenci z zatwierdzeniem
+Model proponuje, aplikacja sprawdza reguły, a człowiek zatwierdza. Bez tej zgody nic nie trafia do systemu.
+### Modele lokalne i integracje
+Uruchamiam modele na lokalnym sprzęcie i łączę je z systemami firmowymi. Usługi integracyjne piszę w Pythonie i Ruście.
+
 ## Doświadczenie
 ### Enterprise IT System Analyst
 Emitel S.A.
 od kwietnia 2025
-- Zbudowałem wyszukiwarkę dokumentów w Qdrant. Łączę wyszukiwanie po znaczeniu z dopasowaniem słów przez BM25. Przed przekazaniem wyników modelowi ponownie oceniam trafność fragmentów.
-- Wdrożyłem asystenta, który z opisu po polsku przygotowuje szkic zgłoszenia. Gemini proponuje kategorię i treść. Aplikacja sprawdza kategorię, priorytet i wymagane pola. Zgłoszenie trafia do systemu po zatwierdzeniu przez użytkownika.
-- Zbudowałem i utrzymuję firmowy czat AI w Dockerze z Open WebUI. Czat korzysta z Gemini, lokalnego modelu uruchamianego przez llama.cpp i narzędzi MCP tylko do odczytu. Przed aktualizacją sprawdzam, czy mogę ją wycofać.
-- Przeniosłem serwery MCP z Pythona do Rusta. W testach regresji odpowiedzi wersji w Ruście były identyczne bajt po bajcie z odpowiedziami referencyjnymi.
-- Porównałem szybkość generowania w llama.cpp na jednej karcie RTX 5090. Qwen3.8-27B osiągał 63–75 tokenów na sekundę bez dekodowania spekulatywnego i 97–122 po jego włączeniu.
+- Zbudowałem wyszukiwarkę dokumentów. Łączy wyszukiwanie po znaczeniu z dopasowaniem słów, a przed przekazaniem wyników modelowi ponownie ocenia trafność fragmentów.
+- Wdrożyłem asystenta, który z opisu przygotowuje szkic zgłoszenia. Aplikacja sprawdza wymagane pola, a zgłoszenie trafia do systemu dopiero po zatwierdzeniu przez użytkownika.
+- Utrzymuję wewnętrzny czat AI, który korzysta z modeli w chmurze i z modeli uruchamianych lokalnie. Przed każdą aktualizacją sprawdzam, czy mogę ją wycofać.
+- Przepisałem usługi integracyjne z Pythona na Rusta. W testach regresji odpowiedzi nowej wersji były identyczne z referencyjnymi.
 ### Mid-Level IT Systems and Applications Maintenance Specialist
 Emitel S.A.
 styczeń–kwiecień 2025
-- Utrzymywałem infrastrukturę internetu rzeczy (IoT) i sieci LoRaWAN.
-- Stroiłem klastry RabbitMQ i zbudowałem potoki logów i metryk z użyciem ELK i Grafany.
+- Utrzymywałem systemy i aplikacje internetu rzeczy (IoT).
+- Stroiłem kolejki komunikatów i budowałem potoki logów i metryk.
 ### Financial Risk Specialist
 Bank Polskiej Spółdzielczości S.A.
 czerwiec–październik 2024
@@ -49,7 +56,7 @@ Napisałem program w Ruście i TypeScripcie, używając Tauri 2 i whisper.cpp. P
 Dystrybucja
 Podpisuję kod i aktualizacje. Program przechodzi notaryzację Apple.
 Pomiar
-We wrześniu 2026 roku w moim teście na zbiorze FLEURS wskaźnik błędów słów (WER) wyniósł 7,7% na 758 polskich nagraniach i 6,7% na 647 angielskich nagraniach.
+We wrześniu 2026 roku zmierzyłem wskaźnik błędów słów (WER) modelu Pro na czytanej mowie ze zbioru FLEURS: 7,7% dla 758 nagrań po polsku i 6,7% dla 647 po angielsku. WER to liczba błędów na 100 słów tekstu wzorcowego. Spotkań ani wywiadów nie mierzyłem. [Metoda i wyniki](https://tenzanlogic.com/voxmill/pomoc/#pliki).
 Dostępność
 Program wydałem we wrześniu 2026 roku.
 [Voxmill na tenzanlogic.com](https://tenzanlogic.com/voxmill/)

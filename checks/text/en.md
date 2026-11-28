@@ -1,25 +1,32 @@
 Skip to content
 # Szymon Jędryczko
-Enterprise IT System Analyst at Emitel S.A.
+Enterprise IT System Analyst
 I build AI applications for employees and customers.
-At Emitel, I connect language models to company systems. Employees can search documents and prepare tickets for review. I run some models on local hardware.
+I connect language models to company systems. I build document search and assistants whose proposals a person approves. I run some models locally.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [Email](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
+## What I build
+### Document search
+I combine search by meaning with keyword matching. The model sees only passages that pass a second relevance check.
+### Assistants with approval
+The model proposes, the application checks the rules and a person approves. Nothing reaches the system without that approval.
+### Local models and integration
+I run models on local hardware and connect them to company systems. I write the integration services in Python and Rust.
+
 ## Experience
 ### Enterprise IT System Analyst
 Emitel S.A.
 since April 2025
-- I built a document search engine in Qdrant. I combine search by meaning with BM25 keyword matching, then rerank the passages before passing them to the language model.
-- I deployed an assistant that drafts a ticket from a description in Polish. Gemini suggests the category and writes the draft. The application checks the category, priority and required fields. It submits the ticket only after the user confirms.
-- I built and maintain the company AI chat using Open WebUI and Docker. It uses Gemini, a local model served by llama.cpp and read-only MCP tools. Before an update, I check that I can roll it back.
-- I ported MCP servers from Python to Rust. In regression tests, the Rust responses matched the reference responses byte for byte.
-- I compared generation speed in llama.cpp on one RTX 5090. Qwen3.8-27B ran at 63–75 tokens per second without speculative decoding and 97–122 with it enabled.
+- I built a document search engine. It combines search by meaning with keyword matching and reranks the passages before the language model sees them.
+- I deployed an assistant that drafts a ticket from a description. The application checks the required fields, and the ticket reaches the system only after the user approves it.
+- I maintain an internal AI chat that uses cloud models and locally hosted models. Before each update, I check that I can roll it back.
+- I rewrote integration services from Python in Rust. In regression tests, the new version returned the same responses as the reference.
 ### Mid-Level IT Systems and Applications Maintenance Specialist
 Emitel S.A.
 January to April 2025
-- I maintained Internet of Things (IoT) infrastructure and LoRaWAN networks.
-- I tuned RabbitMQ clusters and built pipelines for logs and metrics using ELK and Grafana.
+- I maintained Internet of Things (IoT) systems and applications.
+- I tuned message queues and built pipelines for logs and metrics.
 ### Financial Risk Specialist
 Bank Polskiej Spółdzielczości S.A.
 June to October 2024
@@ -49,7 +56,7 @@ I wrote the app in Rust and TypeScript using Tauri 2 and whisper.cpp. It turns s
 Distribution
 I sign the code and updates. The app goes through Apple notarisation.
 Measurement
-In my September 2026 test on FLEURS, the word error rate (WER) was 7.7% on 758 Polish recordings and 6.7% on 647 English recordings.
+In September 2026 I measured Pro on FLEURS read speech: a word error rate (WER) of 7.7% for 758 Polish recordings and 6.7% for 647 English recordings. WER counts errors per 100 reference words. I did not measure meetings or interviews. [Method and results](https://tenzanlogic.com/en/voxmill/help/#pliki).
 Availability
 I released the app in September 2026.
 [Voxmill on tenzanlogic.com](https://tenzanlogic.com/en/voxmill/)
