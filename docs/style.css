@@ -1,15 +1,17 @@
-/* One text column with section names hung in a left margin on wide screens.
-   System fonts only: Helvetica Neue on Apple devices, its metric clones elsewhere. */
+/* The light sibling of szymonjedryczko.vercel.app: the same ink and paper palette, a dark opening band beside the portrait,
+   ruled sections and one grayscale photograph. System fonts only: Helvetica Neue on Apple devices, its metric clones elsewhere.
+   No JavaScript: the motion is CSS, at the end of this file, and every state outside it is the finished state. */
 
 :root {
   color-scheme: light dark;
-  --paper: oklch(0.985 0.003 250);
-  --ink: oklch(0.22 0.014 255);
-  --muted: oklch(0.46 0.014 255);
-  --link: oklch(0.45 0.15 258);
-  /* 4.6:1 to the paper: the underline is the cue that does not depend on colour. */
-  --link-line: oklch(0.55 0.1 258);
-  --rule: oklch(0.88 0.012 255);
+  /* Same values as the tokens of szymonjedryczko.vercel.app, light then dark. */
+  --bg: light-dark(#f7f7f5, #151515);
+  --stage: light-dark(#e8e8e6, #252524);
+  --text: light-dark(#191919, #f1f1ef);
+  --text-2: light-dark(#555554, #b4b4b1);
+  --primary: light-dark(#191919, #f1f1ef);
+  --on-primary: light-dark(#fafaf8, #151515);
+  --rule: light-dark(#c7c7c3, #454543);
   --leading: 1.55;
 
   --sans: "Helvetica Neue", "Nimbus Sans", FreeSans, Helvetica, Arial, sans-serif;
@@ -17,23 +19,27 @@
   /* Type scale: ratio 1.25 from the 18 px body. */
   --step-0: 1.125rem;
   --step-1: 1.40625rem;
-  --step-6: 4.2915rem;
 
+  --gutter: min(1.25rem, 4vw);
+  --wide: 64rem;
   --label: 12rem;
   --gap: 2.5rem;
-  --measure: 35rem;
+  --measure: 40rem;
+  /* Left edge of the text column; a percentage, so it resolves against the width of the block that uses it. */
+  --pad: max(var(--gutter), calc((100% - var(--wide)) / 2));
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: oklch(0.205 0.012 255);
-    --ink: oklch(0.915 0.008 250);
-    --muted: oklch(0.74 0.012 250);
-    --link: oklch(0.8 0.1 245);
-    --link-line: oklch(0.8 0.1 245 / 0.6);
-    --rule: oklch(0.37 0.014 255);
     /* Light type on a dark ground reads thinner; it needs a little more air. */
     --leading: 1.6;
+  }
+}
+
+@media (min-width: 56rem) {
+  :root {
+    --gutter: 2rem;
   }
 }
 
@@ -47,20 +53,15 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
-  padding: 0 min(1.25rem, 4vw) 5rem;
-  background: var(--paper);
-  color: var(--ink);
+  padding: 0 0 5rem;
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--sans);
   font-size: var(--step-0);
   line-height: var(--leading);
   overflow-wrap: break-word;
-}
-
-header,
-main {
-  max-width: var(--measure);
-  margin-inline: auto;
 }
 
 h1,
@@ -73,34 +74,42 @@ dd {
   margin: 0;
 }
 
+main:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
 .skip {
   position: absolute;
-  inset: 0 auto auto min(1.25rem, 4vw);
-  padding-inline: 0.75rem;
-  translate: 0 -100%;
+  z-index: 5;
+  inset: 0.5rem auto auto var(--gutter);
+  padding: 0.5rem 0.75rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  translate: 0 calc(-100% - 1rem);
 }
 
 .skip:focus {
   translate: 0;
 }
 
-main:focus {
-  outline: none;
-}
-
-nav {
-  display: flex;
-  justify-content: flex-end;
-  padding-top: 0.5rem;
-}
-
-nav a {
-  padding-inline: 0.5rem;
-  margin-inline-end: max(-0.5rem, -4vw);
-}
-
 .skip,
-nav a,
+.topbar a,
 .text-link,
 .actions a {
   display: inline-flex;
@@ -109,13 +118,74 @@ nav a,
   min-height: 44px;
 }
 
+/* The language switch sits on the dark band, above the name. */
+.topbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding: 0.5rem var(--gutter) 0 var(--pad);
+  color: var(--on-primary);
+}
+
+.topbar a:focus-visible,
+.hero a:focus-visible,
+.skip:focus-visible {
+  outline-color: var(--on-primary);
+}
+
 .text-link {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
 
+/* Opening band: ink on paper, inverted. */
+.hero {
+  display: grid;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.hero-copy {
+  min-width: 0;
+  padding: 4.25rem var(--gutter) 2.5rem;
+}
+
+.portrait {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1;
+  background: var(--stage);
+}
+
+.portrait picture,
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* The shutter of the entrance: at rest it is parked outside the frame. */
+.portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  transform: translateX(101%);
+  pointer-events: none;
+}
+
+.mask {
+  overflow: clip;
+  padding-block: 0.25rem 0.6rem;
+  margin-block: -0.25rem -0.6rem;
+}
+
 h1 {
-  margin-top: 1.5rem;
   font-size: 1.875rem;
   font-weight: 700;
   line-height: 1.05;
@@ -138,16 +208,15 @@ h1 {
 
 @media (min-width: 1080px) {
   h1 {
-    font-size: var(--step-6);
+    font-size: 5rem;
   }
 }
 
 /* Role line and intro: step 1 on wide screens, a little smaller on phones. */
 .role {
-  margin-top: 0.5rem;
+  margin-top: 0.75rem;
   font-size: clamp(var(--step-0), 1rem + 1vw, var(--step-1));
   line-height: 1.3;
-  color: var(--muted);
 }
 
 .intro {
@@ -170,7 +239,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: 1.25rem;
   padding: 0;
   list-style: none;
 }
@@ -187,23 +256,36 @@ h1 {
   font-weight: 700;
 }
 
-.actions li:first-child a {
-  background: var(--link);
-  color: var(--paper);
-  border-color: var(--link);
+.actions a:hover {
+  background: var(--on-primary);
+  color: var(--primary);
 }
 
-section {
-  margin-top: clamp(2rem, 6vw, 3.5rem);
-  padding-top: 1rem;
+.actions li:first-child a {
+  background: var(--on-primary);
+  color: var(--primary);
+}
+
+.actions li:first-child a:hover {
+  background: transparent;
+  color: var(--on-primary);
+}
+
+/* Sections. */
+main > section {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), var(--wide));
+  margin: clamp(3rem, 8vw, 6rem) auto 0;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
 }
 
 h2 {
   margin-bottom: 0.75rem;
-  font-size: var(--step-1);
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -219,7 +301,7 @@ li {
 
 .period,
 .employer {
-  color: var(--muted);
+  color: var(--text-2);
 }
 
 .period {
@@ -237,7 +319,22 @@ ul {
 }
 
 li::marker {
-  color: var(--muted);
+  color: var(--text-2);
+}
+
+.build > div + div {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.build h3 {
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
+.build p {
+  margin-top: 0.4rem;
 }
 
 .roles article + article {
@@ -265,7 +362,7 @@ section > div > p + h3 {
 
 .correction {
   padding: 0.75rem 1rem;
-  border: 1px solid var(--muted);
+  border: 1px solid var(--text-2);
   border-radius: 0.25rem;
 }
 
@@ -302,42 +399,60 @@ section > div > p + h3 {
   margin-top: 0;
 }
 
-a {
-  color: var(--link);
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--link-line);
-  text-underline-offset: 0.2em;
+/* The photograph is full-bleed: the width of the body, not of the viewport. */
+.chapter {
+  position: relative;
+  width: 100%;
+  height: clamp(14rem, 36vw, 32rem);
+  margin-top: clamp(3rem, 8vw, 6rem);
+  overflow: clip;
+  background: var(--stage);
 }
 
-a:hover {
-  text-decoration-line: underline;
-  text-decoration-thickness: 2px;
-  text-decoration-color: currentColor;
+/* Taller than its frame, so it can drift slower than the page. */
+.chapter picture {
+  position: absolute;
+  inset: -8% 0;
+  display: block;
 }
 
-a:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
+.chapter img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Wide screens: section names hang in a left column, text stays in one measure. */
+/* Wide screens: opening band beside the portrait; section names hang in a left column. */
 @media (min-width: 56rem) {
-  header,
-  main {
-    max-width: calc(var(--label) + var(--gap) + var(--measure));
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    padding-inline-start: var(--pad);
   }
 
-  h1 {
-    margin-top: 4rem;
+  .hero-copy {
+    align-self: center;
+    padding: 5rem 3rem 3rem 0;
+  }
+
+  /* The portrait stretches to the height of the copy. */
+  .portrait {
+    aspect-ratio: auto;
+  }
+
+  .hero-copy:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .role {
+    margin-top: 1rem;
   }
 
   .intro {
-    margin-top: 2rem;
-    margin-left: calc(var(--label) + var(--gap));
+    margin-top: 2.25rem;
   }
 
-  section {
+  main > section {
     display: grid;
     grid-template-columns: var(--label) minmax(0, var(--measure));
     column-gap: var(--gap);
@@ -353,12 +468,172 @@ a:focus-visible {
   }
 }
 
+/* Motion. Each rule starts from a state that is already readable; text never leaves full opacity. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes rise-from-mask {
+    from {
+      transform: translateY(125%);
+    }
+  }
+
+  @keyframes develop {
+    from {
+      filter: grayscale(1);
+      scale: 1.06;
+    }
+  }
+
+  @keyframes shutter {
+    from {
+      transform: translateX(0);
+    }
+  }
+
+  h1 {
+    animation: rise-from-mask 0.9s var(--ease) both;
+  }
+
+  .role,
+  .headline,
+  .intro > p + p,
+  .actions li {
+    animation: rise 0.7s var(--ease) calc(var(--step) * 70ms) both;
+  }
+
+  .role {
+    --step: 1;
+  }
+
+  .headline {
+    --step: 2;
+  }
+
+  .intro > p + p {
+    --step: 3;
+  }
+
+  .actions li:nth-child(1) {
+    --step: 4;
+  }
+
+  .actions li:nth-child(2) {
+    --step: 5;
+  }
+
+  .actions li:nth-child(3) {
+    --step: 6;
+  }
+
+  .portrait img {
+    animation: develop 1.6s var(--ease) 0.15s both;
+  }
+
+  .portrait::after {
+    animation: shutter 0.9s var(--ease) 0.15s both;
+  }
+
+  @supports (animation-timeline: view()) {
+    @keyframes draw {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    @keyframes lift {
+      from {
+        transform: translateY(1.5rem);
+      }
+    }
+
+    @keyframes open {
+      from {
+        clip-path: inset(0 17%);
+      }
+
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateY(-6%);
+      }
+
+      to {
+        transform: translateY(6%);
+      }
+    }
+
+    @keyframes progress {
+      from {
+        transform: scaleX(0);
+      }
+    }
+
+    /* The rule is a separate 1 px element, so its own entry is the start of the draw. */
+    main > section {
+      border-top: 0;
+    }
+
+    main > section::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: var(--rule);
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    h2,
+    .roles article,
+    .build > div {
+      animation: lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    .chapter {
+      animation: open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .chapter picture {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    /* Difference blend: white on the dark band shows light, white on paper shows dark. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      height: 2px;
+      background: #fff;
+      mix-blend-mode: difference;
+      transform-origin: left;
+      pointer-events: none;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
 @media print {
   :root {
     color-scheme: light;
-    --ink: oklch(0.16 0.014 255);
-    --muted: oklch(0.36 0.014 255);
-    --link: var(--ink);
   }
 
   body {
@@ -368,14 +643,25 @@ a:focus-visible {
     line-height: 1.35;
   }
 
-  nav,
+  .topbar,
   .skip,
+  .portrait,
+  .chapter,
   .intro .actions {
     display: none;
   }
 
+  .hero {
+    display: block;
+    background: transparent;
+    color: var(--text);
+  }
+
+  .hero-copy {
+    padding: 0;
+  }
+
   h1 {
-    margin-top: 0;
     font-size: 24pt;
   }
 
@@ -383,7 +669,7 @@ a:focus-visible {
     margin: 1rem 0 0;
   }
 
-  section {
+  main > section {
     display: block;
     margin-top: 1rem;
     padding-top: 0.6rem;
@@ -425,10 +711,5 @@ a:focus-visible {
 
   .projects strong {
     min-height: 0;
-  }
-
-  .actions li:first-child a {
-    background: transparent;
-    color: var(--ink);
   }
 }

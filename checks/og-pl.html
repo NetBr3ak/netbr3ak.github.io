@@ -6,7 +6,18 @@
 <link rel="stylesheet" href="../docs/style.css">
 <style>
   /* checks/browser.cjs screenshots this page at 1200 x 630 in the light scheme for docs/pl/og.png. */
+  /* The card is a still: no motion, no progress bar. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+  body::before {
+    display: none;
+  }
   body {
+    background: var(--primary);
+    color: var(--on-primary);
     width: 1200px;
     height: 630px;
     padding: 88px 96px;
@@ -26,6 +37,6 @@
 </head>
 <body>
 <h1>Szymon Jędryczko</h1>
-<p class="role">Enterprise IT System Analyst w Emitelu S.A.</p>
+<p class="role">Enterprise IT System Analyst</p>
 </body>
 </html>
