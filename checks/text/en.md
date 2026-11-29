@@ -24,7 +24,7 @@ In [my demo](https://tenzanlogic.com/desk/en/ask/), the assistant answers a ques
 Computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read. 0.94 #07 0.91 #12 car van #07 XX 2026A XX 2026A detect track classify plate Illustration: a computer-generated scene.
 I built a system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates.
 ### Models on local hardware
-Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU 63–75 tok/s Mod els run on one G PC PU 97–122 tok/s
+Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU 63–75 tok/s Mod els run on one G PC rejected PU 97–122 tok/s
 I run an open language model locally on one graphics card, without sending data to the cloud. I sped it up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass. The chart shows the measurement before and after the change. My app Voxmill turns speech into text with no internet connection.
 ### MCP servers in Rust
 Python and Rust server replies match in 97 of 97 cases, and a result cache raises throughput from 283 to 427 requests per second. Python Rust no cache with cache 9f3a…c1 9f3a…c1 4be0…7d 4be0…7d d71c…2a d71c…2a 08ae…f5 08ae…f5 c3b9…06 c3b9…06 97 / 97 283 req/s 427 req/s Load test: 2 cores, 64 concurrent connections
