@@ -503,8 +503,8 @@ li::marker {
   margin-top: 0.4rem;
 }
 
-/* Each item is a heading, a figure and its text: the figure sits below the heading on phones, beside the text from 48rem. */
-.build > div {
+/* Each item holds a pin: a heading, a figure and its text. The figure sits below the heading on phones, beside the text from 48rem. */
+.build .pin {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "head" "fig" "text";
@@ -529,7 +529,7 @@ li::marker {
     max-width: none;
   }
 
-  .build > div {
+  .build .pin {
     grid-template-columns: minmax(0, 1fr) 21rem;
     grid-template-rows: auto 1fr;
     grid-template-areas: "head fig" "text fig";
@@ -1030,6 +1030,62 @@ section > div > p + h3 {
 
       main > section:first-of-type h2 {
         animation: rise 0.7s var(--ease) 0.5s both;
+      }
+    }
+
+    /* The pause in "What I build": each item is a track with 65svh of spare room under its sticky pin, so the figure builds with the
+       scroll, holds its finished frame for about a third of a screen, and the next item pushes it away. The ranges are lengths of
+       scroll since the track entered the screen ("cover"), not shares of the track: the track is taller than the screen on phones.
+       Short screens (landscape, large text) keep the plain flow. */
+    @media (min-height: 30em) {
+      .build > div {
+        view-timeline: --step;
+      }
+
+      .build > div::after {
+        content: "";
+        display: block;
+        block-size: 65svh;
+      }
+
+      .build .pin {
+        position: sticky;
+        top: 1rem;
+      }
+
+      /* The figure loops build in the first 4.3 s of 11 s. A count of 4.3 / 11 spreads exactly that part over the range, and fill-mode
+         both shows the empty frame before it and holds the finished frame after it, so the outro never plays.
+         svg * (0,2,1) beats the figures' own (0,2,0) rules, whose shorthands reset animation-timeline. */
+      .build .fig svg * {
+        animation-timeline: --step;
+        animation-range: cover 55svh cover 130svh;
+        animation-iteration-count: calc(4.3 / 11);
+        animation-fill-mode: both;
+      }
+
+      /* Progress cue: a rule under the title draws while the figure builds. */
+      .build .pin h3::after {
+        content: "";
+        display: block;
+        block-size: 2px;
+        margin-block-start: 0.35rem;
+        background: currentColor;
+        transform-origin: left;
+        animation: draw linear both;
+        animation-timeline: --step;
+        animation-range: cover 55svh cover 130svh;
+      }
+
+      @media (min-width: 48rem) {
+        /* The pin is 16 to 19rem tall here, so this centres it within about 1rem. */
+        .build .pin {
+          top: calc(50svh - 9rem);
+        }
+
+        .build .fig svg *,
+        .build .pin h3::after {
+          animation-range: cover 40svh cover 100svh;
+        }
       }
     }
 
