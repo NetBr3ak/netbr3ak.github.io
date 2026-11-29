@@ -2,7 +2,7 @@ Przejdź do treści
 # Szymon Jędryczko
 Enterprise IT System Analyst
 Tworzę aplikacje AI i mierzę, czy działają.
-Łączę modele językowe z systemami firmowymi: buduję wyszukiwanie w dokumentach i asystentów, których szkice zatwierdza człowiek, a część modeli uruchamiam lokalnie. Liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
+Łączę modele językowe z systemami firmowymi: buduję wyszukiwanie w dokumentach i asystentów, których szkice zatwierdza człowiek, a część modeli uruchamiam lokalnie. Liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [E-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
@@ -49,7 +49,7 @@ Korekta: wycofałem deklarowane przyspieszenie 3,32x. Dawny opis podawał 0,95x 
 [HSPMN na GitHubie](https://github.com/NetBr3ak/hspmn)
 
 ## Po godzinach
-Poza pracą rozwijam własne oprogramowanie i poprawiam narzędzia open source, z których korzystam. Moje zmiany są w Astro i sherpa-onnx, które mają na GitHubie 64 tysiące i 16 tysięcy gwiazdek (listopad 2026).
+Poza pracą rozwijam własne oprogramowanie i poprawiam narzędzia open source, z których korzystam. Moje zmiany są w Astro i sherpa-onnx, które mają na GitHubie 64 tysiące i 16 tysięcy gwiazdek (listopad 2026).
 ### Voxmill: transkrypcja offline na komputerach Apple
 Program
 Napisałem program w Ruście i TypeScripcie, używając Tauri 2 i whisper.cpp. Program zamienia mowę na tekst bez połączenia z internetem.

@@ -321,6 +321,10 @@ h1 {
   font-weight: 700;
 }
 
+.hero .actions a {
+  background: var(--primary);
+}
+
 .actions a:hover {
   background: var(--on-primary);
   color: var(--primary);
@@ -533,8 +537,8 @@ section > div > p + h3 {
     width: 100%;
     height: 100%;
     /* Wide layout: the rings are clear of the text column, which lies left of the portrait. */
-    mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.3) 50%);
-    -webkit-mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.3) 50%);
+    mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.6) 50%);
+    -webkit-mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.6) 50%);
   }
 
   /* The portrait stretches to the height of the copy. */
