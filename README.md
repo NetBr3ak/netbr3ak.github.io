@@ -11,12 +11,12 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | File | Purpose |
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
-| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) and the CSS motion |
+| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion and the four looping figures of "What I build" (inline SVG in the pages, 9 s CSS loops, finished frame under `prefers-reduced-motion: reduce`) |
 | `docs/media/` | The portrait (AVIF 400 and 800 px, JPEG 640 px fallback) and the grayscale photograph (AVIF 640 and 1280 px, WebP 1280 px) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
-| `checks/text/en.md`, `checks/text/pl.md` | The accepted page text; the visible text of each page must equal it word for word, apart from the language switch label |
+| `checks/text/en.md`, `checks/text/pl.md` | The accepted page text; the visible text of each page must equal it word for word, apart from the language switch label; the text of each figure (title, SVG text, caption) follows its item paragraph |
 
 ## Checks
 
