@@ -320,6 +320,8 @@ h1 {
 /* Proof strip: the number first, its method in the same item. */
 .proof {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 1rem;
   margin-top: 1.5rem;
   padding: 0;
@@ -653,6 +655,8 @@ section > div > p + h3 {
 
 .pr-state {
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.1rem 0.5rem;
   border: 1px solid currentColor;
   border-radius: 999px;
