@@ -859,14 +859,14 @@ section > div > p + h3 {
   }
 }
 
-/* Figures in "What I build": CSS-only loops of 9 s; the base styles are the finished frame, shown under reduced motion. */
+/* Figures in "What I build": CSS-only loops of 11 s; the base styles are the finished frame, shown under reduced motion. */
 .fig { margin: 0; color: inherit; }
 .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
 /* rag */
 .fig-rag { --m: color-mix(in srgb, currentColor 35%, transparent); }
 .fig-rag svg { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
 .fig-rag svg * { vector-effect: non-scaling-stroke; }
-.fig-rag text { fill: currentColor; stroke: none; font: inherit; font-size: 14px; }
+.fig-rag text { fill: currentColor; stroke: none; font: inherit; font-size: 15px; }
 .fig-rag .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .fig-rag .mu { stroke: var(--m); }
 .fig-rag .fm { fill: var(--m); stroke: none; }
@@ -874,33 +874,33 @@ section > div > p + h3 {
 .fig-rag .q, .fig-rag .nr, .fig-rag .kw, .fig-rag .al, .fig-rag .cp { transform-box: fill-box; transform-origin: center; }
 .fig-rag .kw, .fig-rag .al { transform-origin: left center; }
 @media (prefers-reduced-motion: no-preference) {
-.fig-rag [class] { animation: 9s cubic-bezier(.16,1,.3,1) infinite; }
+.fig-rag [class] { animation-duration: 11s; animation-timing-function: cubic-bezier(.16,1,.3,1); animation-iteration-count: infinite; }
 .fig-rag .all,.fig-rag .d1,.fig-rag .d2,.fig-rag .d3,.fig-rag .d4,.fig-rag .d5 { animation-timing-function: linear; }
 .fig-rag .all{animation-name:rag-all}.fig-rag .pr{animation-name:rag-pr}.fig-rag .pt{animation-name:rag-pt}.fig-rag .d1{animation-name:rag-d1}.fig-rag .ll{animation-name:rag-ll}.fig-rag .q{animation-name:rag-q}.fig-rag .nr{animation-name:rag-nr}.fig-rag .d2{animation-name:rag-d2}.fig-rag .kw{animation-name:rag-kw}.fig-rag .d3{animation-name:rag-d3}.fig-rag .rr{animation-name:rag-rr}.fig-rag .rt{animation-name:rag-rt}.fig-rag .d4{animation-name:rag-d4}.fig-rag .rl{animation-name:rag-rl}.fig-rag .wn{animation-name:rag-wn}.fig-rag .d5{animation-name:rag-d5}.fig-rag .ab{animation-name:rag-ab}.fig-rag .al{animation-name:rag-al}.fig-rag .cp{animation-name:rag-cp}.fig-rag .ct{animation-name:rag-ct}.fig-rag .ra{animation-name:rag-ra}.fig-rag .rb{animation-name:rag-rb}.fig-rag .rc{animation-name:rag-rc}.fig-rag .rd{animation-name:rag-rd}
-@keyframes rag-pr{0%,0.5%{opacity:0}6%,97%{opacity:1}97.1%,100%{opacity:0}}
-@keyframes rag-pt{0%,2%{clip-path:inset(0 100% 0 0)}8%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes rag-d1{0%,7%{clip-path:inset(0 -3px 100% -3px)}15%,97%{clip-path:inset(0 -3px 0 -3px)}97.1%,100%{clip-path:inset(0 -3px 100% -3px)}}
-@keyframes rag-ll{0%,12%{clip-path:inset(0 100% 0 0)}17%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes rag-q{0%,12%{scale:0}17%,97%{scale:1}97.1%,100%{scale:0}}
-@keyframes rag-nr{0%,18%{scale:0}23%,97%{scale:1}97.1%,100%{scale:0}}
-@keyframes rag-d2{0%,22%{clip-path:inset(-3px 100% -3px 0)}28%,97%{clip-path:inset(-3px 0 -3px 0)}97.1%,100%{clip-path:inset(-3px 100% -3px 0)}}
-@keyframes rag-kw{0%,20%{scale:0 1}28%,97%{scale:1 1}97.1%,100%{scale:0 1}}
-@keyframes rag-d3{0%,31%{clip-path:inset(0 -3px 100% -3px)}38%,97%{clip-path:inset(0 -3px 0 -3px)}97.1%,100%{clip-path:inset(0 -3px 100% -3px)}}
-@keyframes rag-rr{0%,36%{opacity:0}40%,97%{opacity:1}97.1%,100%{opacity:0}}
-@keyframes rag-rt{0%,38%{clip-path:inset(0 100% 0 0)}43%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes rag-d4{0%,42%{clip-path:inset(0 -3px 100% -3px)}46%,97%{clip-path:inset(0 -3px 0 -3px)}97.1%,100%{clip-path:inset(0 -3px 100% -3px)}}
-@keyframes rag-rl{0%,58%{clip-path:inset(0 100% 0 0)}62%,74%{clip-path:inset(0 0 0 0)}78%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes rag-wn{0%,64%{opacity:0}70%,97%{opacity:1}97.1%,100%{opacity:0}}
-@keyframes rag-d5{0%,68%{clip-path:inset(-3px 100% -3px 0)}73%,97%{clip-path:inset(-3px 0 -3px 0)}97.1%,100%{clip-path:inset(-3px 100% -3px 0)}}
-@keyframes rag-ab{0%,72%{opacity:0}75%,97%{opacity:1}97.1%,100%{opacity:0}}
-@keyframes rag-al{0%,74%{scale:0 1}80%,97%{scale:1 1}97.1%,100%{scale:0 1}}
-@keyframes rag-cp{0%,80%{scale:0}84%,97%{scale:1}97.1%,100%{scale:0}}
-@keyframes rag-ct{0%,82%{clip-path:inset(0 100% 0 0)}86%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes rag-all{0%{opacity:0}1.5%,93.3%{opacity:1}97%,100%{opacity:0}}
-@keyframes rag-ra{0%,46%{opacity:0;translate:-14px 22px}51%,59%{opacity:1;translate:0 22px}62%{opacity:1;translate:8px 11px}65%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px 22px}}
-@keyframes rag-rb{0%,44%{opacity:0;translate:-14px -22px}49%,59%{opacity:1;translate:0 -22px}62%{opacity:1;translate:-8px -11px}65%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px -22px}}
-@keyframes rag-rc{0%,48%{opacity:0;translate:-14px 0px}53%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px 0px}}
-@keyframes rag-rd{0%,50%{opacity:0;translate:-14px 0px}55%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px 0px}}
+@keyframes rag-pr{0%,0.3%{opacity:0}3.6%,97%{opacity:1}97.1%,100%{opacity:0}}
+@keyframes rag-pt{0%,1.2%{clip-path:inset(0 100% 0 0)}4.8%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes rag-d1{0%,4.2%{clip-path:inset(0 -3px 100% -3px)}9%,97%{clip-path:inset(0 -3px 0 -3px)}97.1%,100%{clip-path:inset(0 -3px 100% -3px)}}
+@keyframes rag-ll{0%,7.2%{clip-path:inset(0 100% 0 0)}10.2%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes rag-q{0%,7.2%{scale:0}10.2%,97%{scale:1}97.1%,100%{scale:0}}
+@keyframes rag-nr{0%,10.8%{scale:0}13.8%,97%{scale:1}97.1%,100%{scale:0}}
+@keyframes rag-d2{0%,13.2%{clip-path:inset(-3px 100% -3px 0)}16.8%,97%{clip-path:inset(-3px 0 -3px 0)}97.1%,100%{clip-path:inset(-3px 100% -3px 0)}}
+@keyframes rag-kw{0%,12%{scale:0 1}16.8%,97%{scale:1 1}97.1%,100%{scale:0 1}}
+@keyframes rag-d3{0%,18.6%{clip-path:inset(0 -3px 100% -3px)}22.8%,97%{clip-path:inset(0 -3px 0 -3px)}97.1%,100%{clip-path:inset(0 -3px 100% -3px)}}
+@keyframes rag-rr{0%,21.6%{opacity:0}24%,97%{opacity:1}97.1%,100%{opacity:0}}
+@keyframes rag-rt{0%,22.8%{clip-path:inset(0 100% 0 0)}25.8%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes rag-d4{0%,25.2%{clip-path:inset(0 -3px 100% -3px)}27.6%,97%{clip-path:inset(0 -3px 0 -3px)}97.1%,100%{clip-path:inset(0 -3px 100% -3px)}}
+@keyframes rag-rl{0%,34.8%{clip-path:inset(0 100% 0 0)}37.2%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes rag-wn{0%,38.4%{opacity:0}42%,97%{opacity:1}97.1%,100%{opacity:0}}
+@keyframes rag-d5{0%,40.8%{clip-path:inset(-3px 100% -3px 0)}43.8%,97%{clip-path:inset(-3px 0 -3px 0)}97.1%,100%{clip-path:inset(-3px 100% -3px 0)}}
+@keyframes rag-ab{0%,43.2%{opacity:0}45%,97%{opacity:1}97.1%,100%{opacity:0}}
+@keyframes rag-al{0%,44.4%{scale:0 1}48%,97%{scale:1 1}97.1%,100%{scale:0 1}}
+@keyframes rag-cp{0%,48%{scale:0}50.4%,97%{scale:1}97.1%,100%{scale:0}}
+@keyframes rag-ct{0%,49.2%{clip-path:inset(0 100% 0 0)}51.6%,97%{clip-path:inset(0 0 0 0)}97.1%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes rag-all{0%{opacity:0}0.9%,93.3%{opacity:1}97%,100%{opacity:0}}
+@keyframes rag-ra{0%,27.6%{opacity:0;translate:-14px 22px}30.6%,35.4%{opacity:1;translate:0 22px}37.2%{opacity:1;translate:8px 11px}39%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px 22px}}
+@keyframes rag-rb{0%,26.4%{opacity:0;translate:-14px -22px}29.4%,35.4%{opacity:1;translate:0 -22px}37.2%{opacity:1;translate:-8px -11px}39%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px -22px}}
+@keyframes rag-rc{0%,28.8%{opacity:0;translate:-14px 0px}31.8%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px 0px}}
+@keyframes rag-rd{0%,30%{opacity:0;translate:-14px 0px}33%,97%{opacity:1;translate:0 0}97.1%,100%{opacity:0;translate:-14px 0px}}
 }
 
 .fig-vision{--dim:color-mix(in srgb,currentColor 35%,transparent);--ez:cubic-bezier(.16,1,.3,1)}
@@ -911,16 +911,16 @@ section > div > p + h3 {
 .fig-vision .chip{transform-box:fill-box;transform-origin:center}
 .fig-vision .ind{stroke-width:2}
 .fig-vision .caret{opacity:0}
-.fig-vision text{fill:currentColor;font:inherit;font-size:14px}
+.fig-vision text{fill:currentColor;font:inherit;font-size:15px}
 .fig-vision .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .fig-vision .plate{font-size:20px}
 .fig-vision figcaption{margin-top:.5rem;font-size:.8125rem}
 @media (prefers-reduced-motion: no-preference){
-.fig-vision .veh,.fig-vision .top,.fig-vision .bot{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:linear}
+.fig-vision .veh,.fig-vision .top,.fig-vision .bot{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:linear}
 .fig-vision .v1{animation-name:fv-m1,fv-f}.fig-vision .v2{animation-name:fv-m2,fv-f}
 .fig-vision .top1{animation-name:fv-a1}.fig-vision .top2{animation-name:fv-a2}
 .fig-vision .bot1{animation-name:fv-q1}.fig-vision .bot2{animation-name:fv-q2}
-.fig-vision .box,.fig-vision .conf,.fig-vision .id,.fig-vision .chip,.fig-vision .cls,.fig-vision .pnl,.fig-vision .pid,.fig-vision .plate,.fig-vision .caret,.fig-vision .hl,.fig-vision .ind,.fig-vision .trail{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:var(--ez)}
+.fig-vision .box,.fig-vision .conf,.fig-vision .id,.fig-vision .chip,.fig-vision .cls,.fig-vision .pnl,.fig-vision .pid,.fig-vision .plate,.fig-vision .caret,.fig-vision .hl,.fig-vision .ind,.fig-vision .trail{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:var(--ez)}
 .fig-vision .box{animation-name:fv-b}.fig-vision .conf{animation-name:fv-c}.fig-vision .id{animation-name:fv-i}
 .fig-vision .chip{animation-name:fv-ch}.fig-vision .cls{animation-name:fv-ct}.fig-vision .pnl{animation-name:fv-p}
 .fig-vision .pid{animation-name:fv-pi}.fig-vision .plate{animation-name:fv-pl}.fig-vision .caret{animation-name:fv-ca}
@@ -932,19 +932,19 @@ section > div > p + h3 {
 @keyframes fv-m2{0%{transform:translate(248.3px,158.2px) scale(0.420)}100%{transform:translate(273.6px,204.4px) scale(0.640)}}
 @keyframes fv-a2{0%{transform:translate(248.3px,111.9px)}100%{transform:translate(273.6px,137px)}}
 @keyframes fv-q2{0%{transform:translate(248.3px,164.2px)}100%{transform:translate(273.6px,210.4px)}}
-@keyframes fv-f{0%{opacity:0}5%,93.3%{opacity:1}100%{opacity:0}}
-@keyframes fv-b{0%,6%{opacity:0;transform:scale(1.3)}10%,93.3%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@keyframes fv-c{0%,8%{clip-path:inset(0 100% 0 0);}13%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes fv-i{0%,27%{clip-path:inset(0 100% 0 0);}32%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes fv-ct{0%,48%{clip-path:inset(0 100% 0 0);}53%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes fv-pi{0%,67%{clip-path:inset(0 100% 0 0);}72%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes fv-pl{0%,70%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(8);}83%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
-@keyframes fv-ch{0%,45%{opacity:0;transform:scale(.6)}49%,93.3%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@keyframes fv-p{0%,65%{opacity:0;transform:translateY(8px)}69%,93.3%{opacity:1;transform:none}100%{opacity:0;transform:none}}
-@keyframes fv-h{0%,67%{opacity:0}70%,93.3%{opacity:1}100%{opacity:0}}
-@keyframes fv-ca{0%,70%{opacity:0;transform:none}70.1%{opacity:1;animation-timing-function:steps(8)}83%{opacity:1;transform:translateX(100px)}84%,100%{opacity:0;transform:translateX(100px)}}
-@keyframes fv-n{0%{transform:translateX(-300px);opacity:0}5%{opacity:1}24.5%{transform:translateX(-300px)}27%,44.5%{transform:translateX(-200px)}47%,64.5%{transform:translateX(-100px)}67%,98%{transform:none;opacity:1}99%{transform:none;opacity:0}99.1%,100%{transform:translateX(-300px);opacity:0}}
-@keyframes fv-t{0%,29.8%{opacity:0;clip-path:inset(0 0 100% 0)}29.8%{opacity:1;clip-path:inset(0 0 99.9% 0)}93.3%{opacity:1;clip-path:inset(0 0 36.4% 0)}100%{opacity:0;clip-path:inset(0 0 29.7% 0)}}
+@keyframes fv-f{0%{opacity:0}3%,93.3%{opacity:1}100%{opacity:0}}
+@keyframes fv-b{0%,3.6%{opacity:0;transform:scale(1.3)}6%,93.3%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes fv-c{0%,4.8%{clip-path:inset(0 100% 0 0);}7.8%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes fv-i{0%,16.2%{clip-path:inset(0 100% 0 0);}19.2%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes fv-ct{0%,28.8%{clip-path:inset(0 100% 0 0);}31.8%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes fv-pi{0%,40.2%{clip-path:inset(0 100% 0 0);}43.2%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes fv-pl{0%,42%{clip-path:inset(0 100% 0 0);animation-timing-function:steps(8);}49.8%{clip-path:inset(0)}93.3%{clip-path:inset(0)}100%{clip-path:inset(0 0 0 100%)}}
+@keyframes fv-ch{0%,27%{opacity:0;transform:scale(.6)}29.4%,93.3%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes fv-p{0%,39%{opacity:0;transform:translateY(8px)}41.4%,93.3%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes fv-h{0%,40.2%{opacity:0}42%,93.3%{opacity:1}100%{opacity:0}}
+@keyframes fv-ca{0%,42%{opacity:0;transform:none}42.06%{opacity:1;animation-timing-function:steps(8)}49.8%{opacity:1;transform:translateX(100px)}50.4%,100%{opacity:0;transform:translateX(100px)}}
+@keyframes fv-n{0%{transform:translateX(-300px);opacity:0}3%{opacity:1}14.7%{transform:translateX(-300px)}16.2%,26.7%{transform:translateX(-200px)}28.2%,38.7%{transform:translateX(-100px)}40.2%,98%{transform:none;opacity:1}99%{transform:none;opacity:0}99.1%,100%{transform:translateX(-300px);opacity:0}}
+@keyframes fv-t{0%,17.88%{opacity:0;clip-path:inset(0 0 100% 0)}17.88%{opacity:1;clip-path:inset(0 0 99.9% 0)}93.3%{opacity:1;clip-path:inset(0 0 36.4% 0)}100%{opacity:0;clip-path:inset(0 0 29.7% 0)}}
 }
 
 .fig-local rect,.fig-local line,.fig-local path{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -958,53 +958,53 @@ section > div > p + h3 {
 .fig-local .pc{transform:translateY(-40px)}
 .fig-local .d1,.fig-local .d2{opacity:0}
 @media (prefers-reduced-motion:no-preference){
-.fig-local .a0{animation:lca0 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a1{animation:lca1 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a2{animation:lca2 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a3{animation:lca3 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a4{animation:lca4 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a5{animation:lca5 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a6{animation:lca6 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .a7{animation:lca7 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .ra{animation:lcra 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .lb{animation:lclb 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .g1{animation:lcg1 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .v1{animation:lcv1 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .d1{animation:lcd1 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .g2{animation:lcg2 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .v2{animation:lcv2 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .d2{animation:lcd2 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .sk{animation:lcsk 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .pu{animation:lcpu 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .rb{animation:lcrb 9s cubic-bezier(.16,1,.3,1) infinite}
-.fig-local .pc{animation:lcpc 9s linear infinite}
-.fig-local .st{animation:lcst 9s linear infinite}
-@keyframes lca0{0%,4.44%{clip-path:inset(0 100% 0 0)}6.89%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca1{0%,7.78%{clip-path:inset(0 100% 0 0)}10.22%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca2{0%,11.11%{clip-path:inset(0 100% 0 0)}13.56%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca3{0%,14.44%{clip-path:inset(0 100% 0 0)}16.89%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca4{0%,17.78%{clip-path:inset(0 100% 0 0)}20.22%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca5{0%,21.11%{clip-path:inset(0 100% 0 0)}23.56%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca6{0%,24.44%{clip-path:inset(0 100% 0 0)}26.89%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lca7{0%,27.78%{clip-path:inset(0 100% 0 0)}30.22%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcra{0%,32.22%{clip-path:inset(0 100% 0 0)}36.67%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lclb{0%,38.89%{clip-path:inset(0 100% 0 0)}43.33%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcg1{0%,43.33%{clip-path:inset(0 100% 0 0)}46.11%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcv1{0%,50.0%{opacity:0}52.78%,98%{opacity:1}99.4%,100%{opacity:0}}
-@keyframes lcd1{0%,50.0%{opacity:1}52.78%,98%{opacity:0}99.4%,100%{opacity:1}}
-@keyframes lcg2{0%,54.44%{clip-path:inset(0 100% 0 0)}57.22%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcv2{0%,61.11%{opacity:0}63.89%,98%{opacity:1}99.4%,100%{opacity:0}}
-@keyframes lcd2{0%,61.11%{opacity:1}63.89%,98%{opacity:0}99.4%,100%{opacity:1}}
-@keyframes lcsk{0%,63.89%{clip-path:inset(0 100% 0 0)}66.11%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcpu{0%,67.78%{clip-path:inset(0 100% 0 0)}70.56%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcrb{0%,72.22%{clip-path:inset(0 100% 0 0)}76.67%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
-@keyframes lcpc{0%,54.44%{clip-path:inset(0 100% 0 0);transform:none}57.22%,66.11%{clip-path:inset(0);transform:none}69.44%,98%{clip-path:inset(0);transform:translateY(-40px)}99.4%,100%{clip-path:inset(0 100% 0 0);transform:translateY(-40px)}}
-@keyframes lcst{0%%,92%%{opacity:1}98.5%%,100%%{opacity:0}}
+.fig-local .a0{animation:lca0 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a1{animation:lca1 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a2{animation:lca2 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a3{animation:lca3 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a4{animation:lca4 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a5{animation:lca5 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a6{animation:lca6 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .a7{animation:lca7 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .ra{animation:lcra 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .lb{animation:lclb 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .g1{animation:lcg1 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .v1{animation:lcv1 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .d1{animation:lcd1 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .g2{animation:lcg2 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .v2{animation:lcv2 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .d2{animation:lcd2 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .sk{animation:lcsk 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .pu{animation:lcpu 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .rb{animation:lcrb 11s cubic-bezier(.16,1,.3,1) infinite}
+.fig-local .pc{animation:lcpc 11s linear infinite}
+.fig-local .st{animation:lcst 11s linear infinite}
+@keyframes lca0{0%,2.66%{clip-path:inset(0 100% 0 0)}4.13%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca1{0%,4.67%{clip-path:inset(0 100% 0 0)}6.13%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca2{0%,6.67%{clip-path:inset(0 100% 0 0)}8.14%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca3{0%,8.66%{clip-path:inset(0 100% 0 0)}10.13%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca4{0%,10.67%{clip-path:inset(0 100% 0 0)}12.13%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca5{0%,12.67%{clip-path:inset(0 100% 0 0)}14.14%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca6{0%,14.66%{clip-path:inset(0 100% 0 0)}16.13%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lca7{0%,16.67%{clip-path:inset(0 100% 0 0)}18.13%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcra{0%,19.33%{clip-path:inset(0 100% 0 0)}22%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lclb{0%,23.33%{clip-path:inset(0 100% 0 0)}26%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcg1{0%,26%{clip-path:inset(0 100% 0 0)}27.67%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcv1{0%,30%{opacity:0}31.67%,98%{opacity:1}99.4%,100%{opacity:0}}
+@keyframes lcd1{0%,30%{opacity:1}31.67%,98%{opacity:0}99.4%,100%{opacity:1}}
+@keyframes lcg2{0%,32.66%{clip-path:inset(0 100% 0 0)}34.33%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcv2{0%,36.67%{opacity:0}38.33%,98%{opacity:1}99.4%,100%{opacity:0}}
+@keyframes lcd2{0%,36.67%{opacity:1}38.33%,98%{opacity:0}99.4%,100%{opacity:1}}
+@keyframes lcsk{0%,38.33%{clip-path:inset(0 100% 0 0)}39.67%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcpu{0%,40.67%{clip-path:inset(0 100% 0 0)}42.34%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcrb{0%,43.33%{clip-path:inset(0 100% 0 0)}46%,98%{clip-path:inset(0)}99.4%,100%{clip-path:inset(0 100% 0 0)}}
+@keyframes lcpc{0%,32.66%{clip-path:inset(0 100% 0 0);transform:none}34.33%,39.67%{clip-path:inset(0);transform:none}41.66%,98%{clip-path:inset(0);transform:translateY(-40px)}99.4%,100%{clip-path:inset(0 100% 0 0);transform:translateY(-40px)}}
+@keyframes lcst{0%,93.3%{opacity:1}98.5%,100%{opacity:0}}
 }
 
 .fig-proof svg { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
 .fig-proof :is(rect, path) { vector-effect: non-scaling-stroke; }
-.fig-proof text { fill: currentColor; stroke: none; font: inherit; font-size: 14px; text-anchor: middle; }
+.fig-proof text { fill: currentColor; stroke: none; font: inherit; font-size: 15px; text-anchor: middle; }
 .fig-proof .l text { text-anchor: start; }
 .fig-proof .l .m { text-anchor: end; }
 .fig-proof .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
@@ -1014,26 +1014,30 @@ section > div > p + h3 {
 .fig-proof .b1 { fill: color-mix(in srgb, currentColor 35%, transparent); stroke: currentColor; }
 .fig-proof .b2 { fill: currentColor; }
 @media (prefers-reduced-motion: no-preference) {
-.fig-proof .f { animation: proof-f 9s infinite; }
-.fig-proof .h { animation: proof-h 9s infinite; }
-.fig-proof .r1 { animation: proof-r1 9s infinite; }
-.fig-proof .r2 { animation: proof-r2 9s infinite; }
-.fig-proof .r3 { animation: proof-r3 9s infinite; }
-.fig-proof .r4 { animation: proof-r4 9s infinite; }
-.fig-proof .r5 { animation: proof-r5 9s infinite; }
-.fig-proof .n { animation: proof-n 9s infinite; }
-.fig-proof .b1 { animation: proof-b1 9s infinite; }
-.fig-proof .b2 { animation: proof-b2 9s infinite; }
-@keyframes proof-f{0%{opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}5%,93.33%{opacity:1}100%{opacity:0}}
-@keyframes proof-h{0%,1%{clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:cubic-bezier(.16,1,.3,1)}6%,93.33%{clip-path:inset(0) fill-box}100%{clip-path:inset(0 0 0 100%) fill-box}}
-@keyframes proof-r1{0%,8%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}12.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
-@keyframes proof-r2{0%,13%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}17.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
-@keyframes proof-r3{0%,18%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}22.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
-@keyframes proof-r4{0%,23%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}27.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
-@keyframes proof-r5{0%,28%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}32.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
-@keyframes proof-n{0%,34%{clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:cubic-bezier(.16,1,.3,1)}38.5%,93.33%{clip-path:inset(0) fill-box}100%{clip-path:inset(0 0 0 100%) fill-box}}
-@keyframes proof-b1{0%,40%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}40.1%{opacity:1;transform:scaleX(0)}50%,93.33%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
-@keyframes proof-b2{0%,48%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}48.1%{opacity:1;transform:scaleX(0)}62%,93.33%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+.fig-proof .f { animation: proof-f 11s infinite; }
+.fig-proof .h { animation: proof-h 11s infinite; }
+.fig-proof .r1 { animation: proof-r1 11s infinite; }
+.fig-proof .r2 { animation: proof-r2 11s infinite; }
+.fig-proof .r3 { animation: proof-r3 11s infinite; }
+.fig-proof .r4 { animation: proof-r4 11s infinite; }
+.fig-proof .r5 { animation: proof-r5 11s infinite; }
+.fig-proof .n { animation: proof-n 11s infinite; }
+.fig-proof .b1 { animation: proof-b1 11s infinite; }
+.fig-proof .b2 { animation: proof-b2 11s infinite; }
+.fig-proof .v1 { animation: proof-v1 11s infinite; }
+.fig-proof .v2 { animation: proof-v2 11s infinite; }
+@keyframes proof-f{0%{opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}3%,93.33%{opacity:1}100%{opacity:0}}
+@keyframes proof-h{0%,0.6%{clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:cubic-bezier(.16,1,.3,1)}3.6%,93.33%{clip-path:inset(0) fill-box}100%{clip-path:inset(0 0 0 100%) fill-box}}
+@keyframes proof-r1{0%,4.8%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}7.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
+@keyframes proof-r2{0%,7.8%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}10.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
+@keyframes proof-r3{0%,10.8%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}13.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
+@keyframes proof-r4{0%,13.8%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}16.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
+@keyframes proof-r5{0%,16.8%{opacity:1;clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:linear}19.5%,93.33%{opacity:1;clip-path:inset(0) fill-box}100%{opacity:0;clip-path:inset(0) fill-box}}
+@keyframes proof-n{0%,20.4%{clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:cubic-bezier(.16,1,.3,1)}23.1%,93.33%{clip-path:inset(0) fill-box}100%{clip-path:inset(0 0 0 100%) fill-box}}
+@keyframes proof-v1{0%,24%{clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:cubic-bezier(.16,1,.3,1)}30%,93.33%{clip-path:inset(0) fill-box}100%{clip-path:inset(0 0 0 100%) fill-box}}
+@keyframes proof-v2{0%,28.8%{clip-path:inset(0 100% 0 0) fill-box;animation-timing-function:cubic-bezier(.16,1,.3,1)}37.2%,93.33%{clip-path:inset(0) fill-box}100%{clip-path:inset(0 0 0 100%) fill-box}}
+@keyframes proof-b1{0%,24%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}24.06%{opacity:1;transform:scaleX(0)}30%,93.33%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes proof-b2{0%,28.8%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}28.86%{opacity:1;transform:scaleX(0)}37.2%,93.33%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 }
 
 @media print {

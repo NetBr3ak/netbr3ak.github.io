@@ -128,11 +128,11 @@
         <div>
           <h3>Document search (RAG)</h3>
           <p>At work I combine search by meaning (dense vectors) with keyword search (BM25), fuse the results with RRF in Qdrant, and a reranker re-scores the top hits. In my demo, the answer quotes the sentence and links the PDF page it came from. When the evidence is too thin, the assistant says so.</p>
-          <figure class="fig fig-rag"><svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-rag-title"><title id="fig-rag-title">Search diagram: the query splits into a meaning lane and a BM25 lane, RRF fuses the results, a reranker reorders them, and the answer cites a source page.</title>
+          <figure class="fig fig-rag"><svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-rag-title"><title id="fig-rag-title">Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF fuses the results, a reranker sets the order and the answer cites its source page.</title>
 <g class="all">
-<rect class="mu" x="10" y="58" width="180" height="88" rx="6"/><rect class="mu" x="210" y="58" width="180" height="88" rx="6"/>
-<rect class="mu" x="168" y="162" width="64" height="26" rx="13"/><rect class="mu" x="218" y="206" width="172" height="58" rx="6"/>
-<rect class="pr" x="90" y="6" width="220" height="30" rx="15"/><text class="pt" x="200" y="26" text-anchor="middle">service contract: deadline</text>
+<rect class="mu" x="10" y="58" width="180" height="88" rx="0"/><rect class="mu" x="210" y="58" width="180" height="88" rx="0"/>
+<rect class="mu" x="168" y="162" width="64" height="26" rx="13"/><rect class="mu" x="218" y="206" width="172" height="58" rx="0"/>
+<rect class="pr" x="80" y="6" width="240" height="30" rx="15"/><text class="pt" x="200" y="26" text-anchor="middle">service contract: deadline</text>
 <path class="d1" d="M170,36C170,48 100,44 100,58"/><path class="d1" d="M230,36C230,48 300,44 300,58"/>
 <text class="ll" x="20" y="76">meaning</text>
 <text class="ll mono" x="220" y="76">BM25</text>
@@ -141,12 +141,12 @@
 <path class="d3" d="M100,146C100,160 150,172 168,175"/><path class="d3" d="M300,146C300,160 250,172 232,175"/>
 <rect class="rr" x="168" y="162" width="64" height="26" rx="13"/><text class="rt mono" x="200" y="180" text-anchor="middle">RRF</text>
 <path class="d4" d="M200,188C200,198 100,194 100,206"/>
-<g class="rd"><rect class="mu" x="10" y="272" width="140" height="18" rx="4"/><rect class="fm" x="20" y="276" width="96" height="4" rx="2"/><rect class="fm" x="20" y="283" width="62" height="4" rx="2"/></g><g class="rc"><rect class="mu" x="10" y="250" width="140" height="18" rx="4"/><rect class="fm" x="20" y="254" width="96" height="4" rx="2"/><rect class="fm" x="20" y="261" width="62" height="4" rx="2"/></g><g class="rb"><rect class="mu" x="10" y="228" width="140" height="18" rx="4"/><rect class="fm" x="20" y="232" width="96" height="4" rx="2"/><rect class="fm" x="20" y="239" width="62" height="4" rx="2"/></g><g class="ra"><rect class="mu" x="10" y="206" width="140" height="18" rx="4"/><rect class="fm" x="20" y="210" width="96" height="4" rx="2"/><rect class="fm" x="20" y="217" width="62" height="4" rx="2"/></g><g class="wn"><rect x="10" y="206" width="140" height="18" rx="4"/><rect class="fs" x="20" y="210" width="96" height="4" rx="2"/></g>
+<g class="rd"><rect class="mu" x="10" y="272" width="140" height="18" rx="0"/><rect class="fm" x="20" y="276" width="96" height="4" rx="2"/><rect class="fm" x="20" y="283" width="62" height="4" rx="2"/></g><g class="rc"><rect class="mu" x="10" y="250" width="140" height="18" rx="0"/><rect class="fm" x="20" y="254" width="96" height="4" rx="2"/><rect class="fm" x="20" y="261" width="62" height="4" rx="2"/></g><g class="rb"><rect class="mu" x="10" y="228" width="140" height="18" rx="0"/><rect class="fm" x="20" y="232" width="96" height="4" rx="2"/><rect class="fm" x="20" y="239" width="62" height="4" rx="2"/></g><g class="ra"><rect class="mu" x="10" y="206" width="140" height="18" rx="0"/><rect class="fm" x="20" y="210" width="96" height="4" rx="2"/><rect class="fm" x="20" y="217" width="62" height="4" rx="2"/></g><g class="wn"><rect x="10" y="206" width="140" height="18" rx="0"/><rect class="fs" x="20" y="210" width="96" height="4" rx="2"/></g>
 <text class="rl" x="158" y="237">rerank</text>
 <path class="d5" d="M150,215H218"/>
-<rect class="ab" x="218" y="206" width="172" height="58" rx="6"/>
+<rect class="ab" x="218" y="206" width="172" height="58" rx="0"/>
 <rect class="fs al" x="230" y="222" width="140" height="7" rx="3.5"/>
-<rect class="cp" x="318" y="238" width="62" height="18" rx="9"/><text class="ct mono" x="349" y="251" text-anchor="middle">p.&#160;12</text>
+<rect class="cp" x="318" y="236" width="62" height="22" rx="11"/><text class="ct mono" x="349" y="251.5" text-anchor="middle">p.&#160;12</text>
 </g></svg></figure>
         </div>
         <div>
@@ -157,19 +157,19 @@
 <title id="fig-vision-title">Illustration of a computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read.</title>
 <path class="dim" d="M0,70H400M184.9,76.3L0,153.3M215.1,76.3L400,153.3M200,76.3V82.6M200,88.9V99.4M200,107.8V122.5M200,135.1V156.1M200,172.9V204.4M200,225.4V269.5"/>
 <path class="trail" d="M165.5,109.2L103.4,179.9"/>
-<g class="veh v1" transform="translate(121.8 212.8) scale(0.816)"><path d="M-55,-8L-55,-28Q-55,-36 -46,-38L-36,-40L-26,-58Q-23,-62 -17,-62L17,-62Q23,-62 26,-58L36,-40L46,-38Q55,-36 55,-28L55,-8ZM-24,-42L-18,-56L18,-56L24,-42ZM-50,-30H-34M34,-30H50M-52,-9H-38V0H-52ZM38,-9H52V0H38Z"/><rect x="-14" y="-24" width="28" height="11" rx="1.5"/><rect class="box" x="-60" y="-66" width="120" height="70" rx="3"/><rect class="hl" x="-19" y="-29" width="38" height="20" rx="2"/></g>
-<g class="veh v2" transform="translate(259.8 179.2) scale(0.520)"><path d="M-60,-8L-60,-58L-52,-88Q-50,-92 -44,-92L44,-92Q50,-92 52,-88L60,-58L60,-8ZM-46,-86L46,-86L52,-56L-52,-56ZM-54,-40H-38M38,-40H54M-56,-9H-41V0H-56ZM41,-9H56V0H41Z"/><rect x="-14" y="-24" width="28" height="11" rx="1.5"/><rect class="box" x="-64" y="-96" width="128" height="100" rx="3"/></g>
+<g class="veh v1" transform="translate(121.8 212.8) scale(0.816)"><path d="M-55,-8L-55,-28Q-55,-36 -46,-38L-36,-40L-26,-58Q-23,-62 -17,-62L17,-62Q23,-62 26,-58L36,-40L46,-38Q55,-36 55,-28L55,-8ZM-24,-42L-18,-56L18,-56L24,-42ZM-50,-30H-34M34,-30H50M-52,-9H-38V0H-52ZM38,-9H52V0H38Z"/><rect x="-14" y="-24" width="28" height="11" rx="0"/><rect class="box" x="-60" y="-66" width="120" height="70" rx="0"/><rect class="hl" x="-19" y="-29" width="38" height="20" rx="0"/></g>
+<g class="veh v2" transform="translate(259.8 179.2) scale(0.520)"><path d="M-60,-8L-60,-58L-52,-88Q-50,-92 -44,-92L44,-92Q50,-92 52,-88L60,-58L60,-8ZM-46,-86L46,-86L52,-56L-52,-56ZM-54,-40H-38M38,-40H54M-56,-9H-41V0H-56ZM41,-9H56V0H41Z"/><rect x="-14" y="-24" width="28" height="11" rx="0"/><rect class="box" x="-64" y="-96" width="128" height="100" rx="0"/></g>
 <g class="top top1" transform="translate(121.8 152.9)"><text class="mono conf" x="-2">0.94</text>
 <text class="mono id" x="-38">#07</text>
 </g>
 <g class="top top2" transform="translate(259.8 123.3)"><text class="mono conf" x="6">0.91</text>
 <text class="mono id" x="-30">#12</text>
 </g>
-<g class="bot bot1" transform="translate(121.8 218.8)"><rect class="chip" x="-18" width="36" height="20" rx="10"/><text class="cls" y="14.5" text-anchor="middle">car</text>
+<g class="bot bot1" transform="translate(121.8 218.8)"><rect class="chip" x="-18" width="36" height="22" rx="11"/><text class="cls" y="15.5" text-anchor="middle">car</text>
 </g>
-<g class="bot bot2" transform="translate(259.8 185.2)"><rect class="chip" x="-18" width="36" height="20" rx="10"/><text class="cls" y="14.5" text-anchor="middle">van</text>
+<g class="bot bot2" transform="translate(259.8 185.2)"><rect class="chip" x="-18" width="36" height="22" rx="11"/><text class="cls" y="15.5" text-anchor="middle">van</text>
 </g>
-<g class="pnl"><rect x="8" y="6" width="172" height="54" rx="4"/><rect x="58" y="14" width="114" height="38" rx="3"/></g><text class="mono pid" x="18" y="38">#07</text>
+<g class="pnl"><rect x="8" y="6" width="172" height="54" rx="0"/><rect x="58" y="14" width="114" height="38" rx="0"/></g><text class="mono pid" x="18" y="38">#07</text>
 <text class="mono plate" x="65" y="40" textLength="100" lengthAdjust="spacing">XX 2026A</text>
 <path class="caret" d="M65,19V47"/>
 <g class="stages">
@@ -185,26 +185,24 @@
           <h3>Models on local hardware</h3>
           <p>I run Qwen3.8-27B locally on llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.</p>
           <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Text generation speed of the Qwen3.8-27B model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122.</title>
-<rect class="frame" x="4" y="4" width="392" height="292" rx="12"/><text class="m" x="20" y="34">llama.cpp · Qwen3.8-27B</text>
-<line class="rule" x1="4" y1="46" x2="396" y2="46"/><g class="st"><g class="a0"><rect class="ok" x="20" y="62" width="41" height="30" rx="4"/><text class="m" x="40.5" y="82" text-anchor="middle">Mod</text>
-</g><g class="a1"><rect class="ok" x="65" y="62" width="41" height="30" rx="4"/><text class="m" x="85.5" y="82" text-anchor="middle">els</text>
-</g><g class="a2"><rect class="ok" x="110" y="62" width="41" height="30" rx="4"/><text class="m" x="130.5" y="82" text-anchor="middle">run</text>
-</g><g class="a3"><rect class="ok" x="155" y="62" width="32" height="30" rx="4"/><text class="m" x="171" y="82" text-anchor="middle">on</text>
-</g><g class="a4"><rect class="ok" x="191" y="62" width="32" height="30" rx="4"/><text class="m" x="207" y="82" text-anchor="middle">my</text>
-</g><g class="a5"><rect class="ok" x="227" y="62" width="41" height="30" rx="4"/><text class="m" x="247.5" y="82" text-anchor="middle">own</text>
-</g><g class="a6"><rect class="ok" x="272" y="62" width="32" height="30" rx="4"/><text class="m" x="288" y="82" text-anchor="middle">G</text>
-</g><g class="a7"><rect class="ok" x="308" y="62" width="32" height="30" rx="4"/><text class="m" x="324" y="82" text-anchor="middle">PU</text>
+<rect class="frame" x="4" y="4" width="392" height="292" rx="0"/><text class="m" x="20" y="34">llama.cpp · Qwen3.8-27B</text>
+<line class="rule" x1="4" y1="46" x2="396" y2="46"/><g class="st"><g class="a0"><rect class="ok" x="20" y="62" width="41" height="30" rx="0"/><text class="m" x="40.5" y="82" text-anchor="middle">Mod</text>
+</g><g class="a1"><rect class="ok" x="65" y="62" width="41" height="30" rx="0"/><text class="m" x="85.5" y="82" text-anchor="middle">els</text>
+</g><g class="a2"><rect class="ok" x="110" y="62" width="41" height="30" rx="0"/><text class="m" x="130.5" y="82" text-anchor="middle">run</text>
+</g><g class="a3"><rect class="ok" x="155" y="62" width="32" height="30" rx="0"/><text class="m" x="171" y="82" text-anchor="middle">on</text>
+</g><g class="a4"><rect class="ok" x="191" y="62" width="41" height="30" rx="0"/><text class="m" x="211.5" y="82" text-anchor="middle">one</text>
+</g><g class="a5"><rect class="ok" x="236" y="62" width="32" height="30" rx="0"/><text class="m" x="252" y="82" text-anchor="middle">G</text>
+</g><g class="a6"><rect class="ok" x="272" y="62" width="32" height="30" rx="0"/><text class="m" x="288" y="82" text-anchor="middle">PU</text>
 </g><text class="m r ra" x="20" y="126">63–75 <tspan class="m" font-size="15">tok/s</tspan></text>
 <text class="lb" x="20" y="170">speculative decoding</text>
-<g class="g1"><g class="d1"><rect class="dr" x="20" y="192" width="41" height="30" rx="4"/><rect class="dr" x="65" y="192" width="41" height="30" rx="4"/><rect class="dr" x="110" y="192" width="41" height="30" rx="4"/><rect class="dr" x="155" y="192" width="32" height="30" rx="4"/></g><g class="v1"><rect class="ok" x="20" y="192" width="41" height="30" rx="4"/><rect class="ok" x="65" y="192" width="41" height="30" rx="4"/><rect class="ok" x="110" y="192" width="41" height="30" rx="4"/><rect class="ok" x="155" y="192" width="32" height="30" rx="4"/></g><text class="m" x="40.5" y="212" text-anchor="middle">Mod</text>
+<g class="g1"><g class="d1"><rect class="dr" x="20" y="192" width="41" height="30" rx="0"/><rect class="dr" x="65" y="192" width="41" height="30" rx="0"/><rect class="dr" x="110" y="192" width="41" height="30" rx="0"/><rect class="dr" x="155" y="192" width="32" height="30" rx="0"/></g><g class="v1"><rect class="ok" x="20" y="192" width="41" height="30" rx="0"/><rect class="ok" x="65" y="192" width="41" height="30" rx="0"/><rect class="ok" x="110" y="192" width="41" height="30" rx="0"/><rect class="ok" x="155" y="192" width="32" height="30" rx="0"/></g><text class="m" x="40.5" y="212" text-anchor="middle">Mod</text>
 <text class="m" x="85.5" y="212" text-anchor="middle">els</text>
 <text class="m" x="130.5" y="212" text-anchor="middle">run</text>
 <text class="m" x="171" y="212" text-anchor="middle">on</text>
-</g><g class="g2"><g class="d2"><rect class="dr" x="191" y="192" width="32" height="30" rx="4"/><rect class="dr" x="227" y="192" width="41" height="30" rx="4"/><rect class="dr" x="272" y="192" width="32" height="30" rx="4"/></g><g class="v2"><rect class="ok" x="191" y="192" width="32" height="30" rx="4"/><rect class="ok" x="227" y="192" width="41" height="30" rx="4"/><rect class="ok" x="272" y="192" width="32" height="30" rx="4"/></g><text class="m" x="207" y="212" text-anchor="middle">my</text>
-<text class="m" x="247.5" y="212" text-anchor="middle">own</text>
-<text class="m" x="288" y="212" text-anchor="middle">G</text>
-</g><g class="pc"><rect class="dr" x="308" y="192" width="32" height="30" rx="4"/><text class="m" x="324" y="212" text-anchor="middle">PC</text>
-<g class="sk"><line x1="305" y1="207.0" x2="343" y2="207.0"/></g></g><g class="pu"><path d="M324 183V190M321 187L324 190L327 187"/><rect class="ok" x="308" y="192" width="32" height="30" rx="4"/><text class="m" x="324" y="212" text-anchor="middle">PU</text>
+</g><g class="g2"><g class="d2"><rect class="dr" x="191" y="192" width="41" height="30" rx="0"/><rect class="dr" x="236" y="192" width="32" height="30" rx="0"/></g><g class="v2"><rect class="ok" x="191" y="192" width="41" height="30" rx="0"/><rect class="ok" x="236" y="192" width="32" height="30" rx="0"/></g><text class="m" x="211.5" y="212" text-anchor="middle">one</text>
+<text class="m" x="252" y="212" text-anchor="middle">G</text>
+</g><g class="pc"><rect class="dr" x="272" y="192" width="32" height="30" rx="0"/><text class="m" x="288" y="212" text-anchor="middle">PC</text>
+<g class="sk"><line x1="269" y1="207.0" x2="307" y2="207.0"/></g></g><g class="pu"><path d="M288 183V190M285 187L288 190L291 187"/><rect class="ok" x="272" y="192" width="32" height="30" rx="0"/><text class="m" x="288" y="212" text-anchor="middle">PU</text>
 </g><text class="m b rb" x="20" y="268">97–122 <tspan class="m" font-size="15" font-weight="400">tok/s</tspan></text>
 </g></svg></figure>
         </div>
@@ -212,7 +210,7 @@
           <h3>MCP servers in Rust</h3>
           <p>I ported 4 MCP servers from Python to Rust. AI assistants use them to read company data. Each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).</p>
           <figure class="fig fig-proof"><svg role="img" aria-labelledby="fig-proof-title" viewBox="0 0 400 300"><title id="fig-proof-title">Python and Rust server replies match in 97 of 97 cases, and a result cache raises throughput from 283 to 427 requests per second.</title>
-<g class="d f"><rect x="24" y="34" width="96" height="20" rx="3"/><rect x="280" y="34" width="96" height="20" rx="3"/><path d="M120 44H184M216 44H280"/><rect x="24" y="60" width="96" height="20" rx="3"/><rect x="280" y="60" width="96" height="20" rx="3"/><path d="M120 70H184M216 70H280"/><rect x="24" y="86" width="96" height="20" rx="3"/><rect x="280" y="86" width="96" height="20" rx="3"/><path d="M120 96H184M216 96H280"/><rect x="24" y="112" width="96" height="20" rx="3"/><rect x="280" y="112" width="96" height="20" rx="3"/><path d="M120 122H184M216 122H280"/><rect x="24" y="138" width="96" height="20" rx="3"/><rect x="280" y="138" width="96" height="20" rx="3"/><path d="M120 148H184M216 148H280"/><rect x="24" y="230" width="352" height="12"/><rect x="24" y="270" width="352" height="12"/></g><g class="r r1"><rect x="24" y="34" width="96" height="20" rx="3"/><rect x="280" y="34" width="96" height="20" rx="3"/><path d="M120 44H184M189 44l6.5 7l14-15.5M216 44H280"/></g><g class="r r2"><rect x="24" y="60" width="96" height="20" rx="3"/><rect x="280" y="60" width="96" height="20" rx="3"/><path d="M120 70H184M189 70l6.5 7l14-15.5M216 70H280"/></g><g class="r r3"><rect x="24" y="86" width="96" height="20" rx="3"/><rect x="280" y="86" width="96" height="20" rx="3"/><path d="M120 96H184M189 96l6.5 7l14-15.5M216 96H280"/></g><g class="r r4"><rect x="24" y="112" width="96" height="20" rx="3"/><rect x="280" y="112" width="96" height="20" rx="3"/><path d="M120 122H184M189 122l6.5 7l14-15.5M216 122H280"/></g><g class="r r5"><rect x="24" y="138" width="96" height="20" rx="3"/><rect x="280" y="138" width="96" height="20" rx="3"/><path d="M120 148H184M189 148l6.5 7l14-15.5M216 148H280"/></g><g class="t"><text x="72" y="22">Python</text>
+<g class="d f"><rect x="24" y="34" width="96" height="20" rx="0"/><rect x="280" y="34" width="96" height="20" rx="0"/><path d="M120 44H184M216 44H280"/><rect x="24" y="60" width="96" height="20" rx="0"/><rect x="280" y="60" width="96" height="20" rx="0"/><path d="M120 70H184M216 70H280"/><rect x="24" y="86" width="96" height="20" rx="0"/><rect x="280" y="86" width="96" height="20" rx="0"/><path d="M120 96H184M216 96H280"/><rect x="24" y="112" width="96" height="20" rx="0"/><rect x="280" y="112" width="96" height="20" rx="0"/><path d="M120 122H184M216 122H280"/><rect x="24" y="138" width="96" height="20" rx="0"/><rect x="280" y="138" width="96" height="20" rx="0"/><path d="M120 148H184M216 148H280"/><rect x="24" y="230" width="352" height="12"/><rect x="24" y="270" width="352" height="12"/></g><g class="r r1"><rect x="24" y="34" width="96" height="20" rx="0"/><rect x="280" y="34" width="96" height="20" rx="0"/><path d="M120 44H184M189 44l6.5 7l14-15.5M216 44H280"/></g><g class="r r2"><rect x="24" y="60" width="96" height="20" rx="0"/><rect x="280" y="60" width="96" height="20" rx="0"/><path d="M120 70H184M189 70l6.5 7l14-15.5M216 70H280"/></g><g class="r r3"><rect x="24" y="86" width="96" height="20" rx="0"/><rect x="280" y="86" width="96" height="20" rx="0"/><path d="M120 96H184M189 96l6.5 7l14-15.5M216 96H280"/></g><g class="r r4"><rect x="24" y="112" width="96" height="20" rx="0"/><rect x="280" y="112" width="96" height="20" rx="0"/><path d="M120 122H184M189 122l6.5 7l14-15.5M216 122H280"/></g><g class="r r5"><rect x="24" y="138" width="96" height="20" rx="0"/><rect x="280" y="138" width="96" height="20" rx="0"/><path d="M120 148H184M189 148l6.5 7l14-15.5M216 148H280"/></g><g class="t"><text x="72" y="22">Python</text>
 <text x="328" y="22">Rust</text>
 <text class="m h" x="72" y="49">9f3a…c1</text>
 <text class="m h" x="328" y="49">9f3a…c1</text>
@@ -226,9 +224,9 @@
 <text class="m h" x="328" y="153">c3b9…06</text>
 <text class="m n" x="200" y="186">97 / 97</text>
 </g><g class="bars"><rect class="d b b1" x="24" y="230" width="233.3" height="12"/><rect class="b b2" x="24" y="270" width="352" height="12"/></g><g class="l"><text x="24" y="224">no cache</text>
-<text class="m" x="376" y="224">283 req/s</text>
+<text class="m v1" x="376" y="224">283 req/s</text>
 <text x="24" y="264">with cache</text>
-<text class="m" x="376" y="264">427 req/s</text>
+<text class="m v2" x="376" y="264">427 req/s</text>
 </g></svg></figure>
         </div>
       </div>

@@ -11,7 +11,7 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | File | Purpose |
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
-| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion and the four looping figures of "What I build" (inline SVG in the pages, 9 s CSS loops, finished frame under `prefers-reduced-motion: reduce`) |
+| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion and the four looping figures of "What I build" (inline SVG in the pages, 11 s CSS loops, finished frame under `prefers-reduced-motion: reduce`) |
 | `docs/media/` | The portrait (AVIF 400 and 800 px, JPEG 640 px fallback) and the grayscale photograph (AVIF 640 and 1280 px, WebP 1280 px) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
