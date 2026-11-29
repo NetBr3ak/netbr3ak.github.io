@@ -1105,8 +1105,8 @@ section > div > p + :is(h3, .project-head) {
     /* The pause in "What I build": each item is a track with 65svh of spare room under its sticky pin, so the figure builds with the
        scroll, holds its finished frame for about a third of a screen, and the next item pushes it away. The ranges are lengths of
        scroll since the track entered the screen ("cover"), not shares of the track: the track is taller than the screen on phones.
-       Short screens (landscape, large text) keep the plain flow. */
-    @media (min-height: 30em) {
+       Short screens (landscape, large text, phones under 40em) keep the plain flow. */
+    @media (min-height: 30em) and (min-width: 48rem), (min-height: 40em) {
       .build > div {
         view-timeline: --build;
       }
