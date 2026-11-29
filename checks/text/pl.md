@@ -1,23 +1,24 @@
 Przejdź do treści
 # Szymon Jędryczko
-AI Engineer: LLM, RAG, MCP, computer vision
+AI Engineer w Krakowie: projekty AI w Emitel S.A. od kwietnia 2025
 Tworzę aplikacje AI i mierzę, czy działają.
-Buduję i utrzymuję produkcyjne aplikacje LLM: wyszukiwanie w dokumentach (RAG), serwery MCP i modele uruchamiane lokalnie. Tworzę też systemy wizyjne na RF-DETR. Piszę w Pythonie i Ruście, a liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
-- [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
-- [E-mail](mailto:szymonjedryczko1@gmail.com)
+Moje aplikacje działają produkcyjnie w firmie: asystent zgłoszeń IT, aplikacja, która z głosu lub tekstu tworzy szkic wydatku, i aplikacja do analizy ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.
+Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp i wizja komputerowa na RF-DETR. W pracach R&D wybieram modele i ustawienia według wyników benchmarków i pomiarów, a odpowiedzi modeli sprawdzam w kodzie. Piszę w Pythonie i Ruście.
+- [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
+- [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 ## Co buduję
 ### Wyszukiwanie w dokumentach (RAG)
-W pracy łączę wyszukiwanie po znaczeniu (wektory gęste) z wyszukiwaniem po słowach kluczowych (BM25), scalam wyniki metodą RRF w Qdrant, a reranker ponownie ocenia najlepsze trafienia. W moim demo odpowiedź cytuje zdanie i podaje stronę PDF, z której pochodzi. Gdy dowodów jest za mało, asystent mówi to wprost.
+W [moim demo](https://tenzanlogic.com/desk/ask/) asystent odpowiada na pytanie na podstawie dokumentów, cytuje zdanie i podaje stronę PDF, z której pochodzi. Gdy dowodów jest za mało, mówi to wprost. W pracy łączę wyszukiwanie po znaczeniu z wyszukiwaniem po słowach kluczowych (BM25), a reranker ustala ostateczną kolejność wyników.
 Schemat wyszukiwania hybrydowego: zapytanie trafia do wyszukiwania po znaczeniu i do BM25, RRF scala wyniki, reranker ustala kolejność, a odpowiedź podaje stronę źródła. umowa serwisowa: termin znaczenie BM25 RRF rerank s. 12
 ### Systemy wizyjne na RF-DETR
-Zbudowałem na RF-DETR system wizyjny, który analizuje obraz z kamer: wykrywa obiekty, śledzi każdy z nich pod stałym identyfikatorem, klasyfikuje je i odczytuje tablice rejestracyjne. Przy innym zadaniu dostroiłem RF-DETR Large na 1439 zdjęciach: 77,2% mAP@50 (średnia precyzja wykrywania) na 147 zdjęciach testowych, których model nie widział w treningu.
+Zbudowałem na RF-DETR system, który analizuje obraz z kamer: wykrywa obiekty, śledzi każdy z nich pod stałym identyfikatorem, klasyfikuje je i odczytuje tablice rejestracyjne.
 Scena wygenerowana komputerowo: dwa pojazdy na drodze są wykrywane, śledzone pod stałym numerem, klasyfikowane, a tablica jednego z nich zostaje odczytana. 0.94 #07 0.91 #12 osobowy dostawczy #07 XX 2026A wykrycie śledzenie klasa tablica Ilustracja: scena wygenerowana komputerowo.
 ### Modele na lokalnym sprzęcie
-Uruchamiam Qwen3.8-27B lokalnie w llama.cpp. Dekodowanie spekulatywne, w którym model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu, podniosło szybkość generowania z 63–75 do 97–122 tokenów na sekundę na jednej karcie graficznej. Mój program Voxmill zamienia mowę na tekst bez internetu.
-Szybkość generowania tekstu przez model Qwen3.8-27B w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp · Qwen3.8-27B Mod ele dzia łają na jednym G PU 63–75 tok/s dekodowanie spekulatywne Mod ele dzia łają na jednym G PC PU 97–122 tok/s
+Uruchamiam otwarty model językowy lokalnie, na jednej karcie graficznej, bez wysyłania danych do chmury. Dekodowanie spekulatywne w llama.cpp, w którym model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu, podniosło szybkość generowania z 63–75 do 97–122 tokenów na sekundę (pomiar przed zmianą i po niej). Mój program Voxmill zamienia mowę na tekst bez internetu.
+Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp · otwarty model językowy Mod ele dzia łają na jednym G PU 63–75 tok/s dekodowanie spekulatywne Mod ele dzia łają na jednym G PC PU 97–122 tok/s
 ### Serwery MCP w Ruście
-Przepisałem z Pythona na Rusta 4 serwery MCP, przez które asystenci AI czytają dane firmy. Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Po strojeniu jeden z serwerów obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia).
+Serwery MCP dają asystentom AI dostęp do danych firmy tylko do odczytu. Większość z nich przepisałem z Pythona na Rusta, a każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Po strojeniu jeden z serwerów obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia).
 Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadków, a pamięć podręczna podnosi przepustowość z 283 do 427 żądań na sekundę. Python Rust 9f3a…c1 9f3a…c1 4be0…7d 4be0…7d d71c…2a d71c…2a 08ae…f5 08ae…f5 c3b9…06 c3b9…06 97 / 97 bez cache 283 req/s z cache 427 req/s
 
 ## Czego używam
@@ -26,28 +27,31 @@ Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadk
 - vLLM
 - Qwen
 - Gemini API
-- Open WebUI
 - Qdrant
 - BM25
 - RRF
 - rerankery
+- embeddingi
+- dekodowanie spekulatywne
 - MCP
 - pydantic
 ### ML i computer vision
 - PyTorch
 - RF-DETR
 - RT-DETR
-- YOLO
 - ONNX
 - TensorRT
 - TensorRT-LLM
 - kwantyzacja FP16 i INT8
+- kernele Triton
+- OpenCV
 - whisper.cpp
 - sherpa-onnx
 ### Kod i dane
 - Python (FastAPI, pytest, uv)
 - Rust (tokio, hyper, Tauri)
 - TypeScript (React, Next.js)
+- WebAssembly
 - SQL
 - PostgreSQL
 - DuckDB
@@ -55,6 +59,7 @@ Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadk
 - Docker
 - Linux
 - CI/CD
+- Playwright
 ### Bezpieczeństwo
 - obrona przed prompt injection
 - OpenID Connect
@@ -65,15 +70,17 @@ Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadk
 ### Enterprise IT System Analyst
 Emitel S.A.
 od kwietnia 2025
-- Jestem jedynym specjalistą AI w firmie i prowadzę projekty AI od pomysłu do wdrożenia: aplikacje LLM, RAG, serwery MCP i lokalną inferencję.
-- Zbudowałem i utrzymuję firmowy czat AI: Open WebUI w Dockerze, Gemini w chmurze i lokalny Qwen w llama.cpp, RAG na dokumentach firmy, serwery MCP jako narzędzia i przetestowane wycofanie każdej aktualizacji.
-- Zbudowałem lokalne wyszukiwanie hybrydowe: wektory gęste i BM25 scalam metodą RRF w Qdrant, a reranker ustala ostateczną kolejność. Gdy 74,6% zmierzonych fragmentów przekraczało limit 512 tokenów, przeszedłem na dzielenie tekstu według tokenów modelu.
-- Dekodowanie spekulatywne w llama.cpp przyspieszyło Qwen3.8-27B na jednej karcie graficznej z 63–75 do 97–122 tokenów na sekundę. Każde ustawienie wybierałem według zmierzonej szybkości i zajętości pamięci GPU.
-- Zbudowałem 5 serwerów MCP z dostępem tylko do odczytu i przepisałem 4 z nich z Pythona na Rusta (tokio, hyper). Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. W teście obciążeniowym jeden serwer po strojeniu obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (2 rdzenie, 64 równoczesne połączenia). Narzędzia korzystające z baz mają ograniczone generowanie SQL, filtr prompt injection i limit długości odpowiedzi.
-- Zbudowałem produkcyjnego asystenta wsparcia IT: z opisu po polsku tworzy szkic zgłoszenia (Gemini, function calling). Kontrole w kodzie sprawdzają odpowiedź modelu: dozwolone kategorie, reguły wysokiego priorytetu i kompletność. Zgłoszenie trafia do systemu dopiero po potwierdzeniu przez użytkownika.
+- Prowadzę projekty AI od pomysłu do wdrożenia: aplikacje LLM, RAG, serwery MCP, lokalną inferencję, wizję komputerową i prace R&D. Produkcyjnie działają zbudowane przeze mnie asystent zgłoszeń IT, mobilna aplikacja, która z głosu lub tekstu tworzy szkic wydatku do zatwierdzenia, oraz aplikacja do analizy ryzyka.
 - Zbudowałem system wizyjny na RF-DETR dla strumieni z kamer (RTSP): wykrywa, śledzi i klasyfikuje obiekty oraz odczytuje tablice rejestracyjne. Model RF-DETR Seg-Large segmentuje klatkę 2560 × 1440 w 80–120 ms na jednej karcie graficznej. Osobny detektor RF-DETR Large, dostrojony na 1439 zdjęciach, osiąga 77,2% mAP@50 na 147 osobnych zdjęciach testowych.
-- W 2025 roku uruchamiałem produkcyjnie otwarte modele językowe w TensorRT-LLM oraz modele wizyjne (YOLO, RT-DETR) jako silniki TensorRT na CUDA. Przyspieszałem je kompilacją w PyTorch, eksportem do ONNX i kwantyzacją FP16 oraz INT8.
 - Prowadzę szkolenia z AI i występuję na wewnętrznych konferencjach firmy.
+- Zbudowałem serwery MCP z dostępem tylko do odczytu i większość z nich przepisałem z Pythona na Rusta (tokio, hyper). Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Strojenie i pamięć podręczna wyników podniosły przepustowość jednego serwera w Ruście ze 198 do 427 żądań na sekundę, a bez pamięci podręcznej do 283 (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia, 1751 przypadków). Narzędzia korzystające z baz mają ograniczone generowanie SQL, filtr prompt injection i limit długości odpowiedzi.
+- Napisałem w czystym Pythonie atrapę serwera bazy danych, która obsługuje protokół sieciowy tej bazy i wstrzykuje wybrane awarie, np. błąd logowania, brak kolumny lub zawieszenie. Dzięki niej testuję pełne odświeżanie danych w serwerze MCP w Ruście bez prawdziwej bazy.
+- Dzięki dekodowaniu spekulatywnemu w llama.cpp przyspieszyłem otwarty model językowy na jednej karcie graficznej z 63–75 do 97–122 tokenów na sekundę (pomiar przed zmianą i po niej). Każde ustawienie wybierałem według zmierzonej szybkości i zajętości pamięci GPU.
+- Zbudowałem produkcyjnego asystenta zgłoszeń IT: z opisu po polsku tworzy szkic zgłoszenia (LLM, function calling). Kontrole w kodzie sprawdzają odpowiedź modelu: dozwolone kategorie, reguły wysokiego priorytetu i kompletność. Zgłoszenie trafia do systemu dopiero po potwierdzeniu przez użytkownika.
+- Zbudowałem agenta LLM, który opiera podsumowania na wynikach narzędzi i sprawdza wygenerowane zdania względem danych wejściowych. W generatorze dokumentów model wypełnia schemat JSON (pydantic), a deterministyczny renderer tworzy z niego PDF, DOCX, XLSX lub PPTX i nie wykonuje kodu napisanego przez model.
+- Zbudowałem i utrzymuję wewnętrzny czat AI z wyszukiwaniem w dokumentach (RAG) i narzędziami MCP. Korzysta z modelu w chmurze i z modelu uruchamianego lokalnie, a każdą aktualizację mogę wycofać według przetestowanej procedury.
+- Zbudowałem lokalne wyszukiwanie hybrydowe: wektory gęste i BM25 scalam metodą RRF w Qdrant, a reranker ustala ostateczną kolejność. Gdy 74,6% zmierzonych fragmentów przekraczało limit 512 tokenów, przeszedłem na dzielenie tekstu według tokenów modelu. Model embeddingów wybrałem według wyników polskiego benchmarku PIRB i licencji.
+- W 2025 roku uruchamiałem produkcyjnie otwarte modele językowe w TensorRT-LLM oraz modele wizyjne (YOLO, RT-DETR) jako silniki TensorRT na CUDA. Przyspieszałem je kompilacją w PyTorch, eksportem do ONNX i kwantyzacją FP16 oraz INT8.
 ### Mid-Level IT Systems and Applications Maintenance Specialist
 Emitel S.A.
 styczeń–kwiecień 2025
@@ -85,7 +92,7 @@ czerwiec–październik 2024
 ### Software Engineer
 Eminus Systems
 lipiec 2023 – czerwiec 2024, freelance
-- Budowałem usługi backendowe. Dodałem do CI/CD kontrole bezpieczeństwa i analizę statyczną kodu.
+- Budowałem usługi backendowe. Dodałem do CI/CD kontrole bezpieczeństwa i analizę statyczną kodu oraz ustaliłem zasady code review.
 ### Penetration Tester
 Eminus Systems
 styczeń–lipiec 2023, freelance
@@ -94,13 +101,11 @@ styczeń–lipiec 2023, freelance
 
 ## Badania
 ### HSPMN: hybrydowe modele językowe, 2026
-W nierecenzowanym szkicu artykułu opisałem model, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention.
-Podczas sprawdzania wyników wykryłem błędne przesunięcie celu treningu i odczyt przyszłych tokenów. Wersja 5.1.0 poprawia kod referencyjny. Nie powtórzyłem jeszcze treningów w pierwotnej skali.
-Korekta: wycofałem deklarowane przyspieszenie 3,32x. Dawny opis podawał 0,95x dla HSPMN v3.0 względem skompilowanego modelu gęstego. To nie jest wynik po poprawkach.
+Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention, z gęstymi modelami bazowymi do porównań i testami uruchamianymi na CPU.
 [HSPMN na GitHubie](https://github.com/NetBr3ak/hspmn)
 
-## Po godzinach
-Poza pracą rozwijam własne oprogramowanie i poprawiam narzędzia open source, z których korzystam. Moje zmiany są w Astro i sherpa-onnx, które mają na GitHubie 64 tysiące i 16 tysięcy gwiazdek (listopad 2026).
+## Projekty i open source
+Poza pracą buduję własne programy i poprawiam narzędzia open source, z których korzystam. Projekty Astro i sherpa-onnx przyjęły moje poprawki razem z testami, które do nich napisałem.
 ### Voxmill: transkrypcja offline na komputerach Apple
 Program
 Napisałem program w Ruście i TypeScripcie, używając Tauri 2 i whisper.cpp. Program zamienia mowę na tekst bez połączenia z internetem.
@@ -111,30 +116,47 @@ We wrześniu 2026 roku zmierzyłem wskaźnik błędów słów (WER) modelu Pro 
 Dostępność
 Program wydałem we wrześniu 2026 roku.
 [Voxmill na tenzanlogic.com](https://tenzanlogic.com/voxmill/)
-### Inne projekty i wkład w open source
-- [Astro](https://github.com/withastro/astro/pull/18660), 2026
+### Wkład w open source i inne projekty
+- [Astro #18660](https://github.com/withastro/astro/pull/18660), przyjęte 16.11.2026
   Odtworzyłem błąd ładowania fontu zmiennego dla zakresu grubości. Projekt Astro przyjął moją poprawkę i test, który wykrywa powrót błędu.
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171), 2026
+- [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171), przyjęte 27.11.2026
   Dodałem do API w Ruście informację o postępie przy oznaczaniu mówców (kto mówił kiedy). Wcześniej przy godzinnym nagraniu mój program do końca analizy nie pokazywał postępu. Projekt przyjął zmianę razem z testem.
-- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337), 2026
+- [num2words #697](https://github.com/savoirfairelinux/num2words/pull/697), otwarte, czeka na przegląd
+  W bibliotece, która zamienia liczby na słowa, polskie liczebniki porządkowe, takie jak 110 000, kończyły się błędem, a dla 121 000 powstawała zła forma. Poprawka buduje poprawną formę złożoną i dodaje testy regresji.
+- [pyhdf #89](https://github.com/fhs/pyhdf/pull/89), otwarte, czeka na przegląd
+  Biblioteka pyhdf do plików HDF4 odrzucała odczyt i zapis liczbowych zbiorów danych SDS, gdy ich typ miał flagę little-endian. Poprawka pomija tę flagę przy wyborze typu bufora i dodaje testy.
+- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337), komentarz w zgłoszeniu
   W zgłoszeniu o tym, dlaczego zapytania do Amazon Bedrock nie trafiały w pamięć podręczną promptów, opisałem, które zmiany w zapytaniu ją unieważniają i ile kosztuje każde chybienie. Poparłem sortowanie narzędzi po nazwie. Tę poprawkę napisał ktoś inny. Weszła do wydania 2026.10.5, a notatki wydania dziękują jej autorowi, mnie i jeszcze jednej osobie.
+- [KSeF Guard](https://tenzanlogic.com/ksefguard/), 2026
+  Rejestr faktur wystawionych poza KSeF. Liczy ustawowy termin dosłania każdej faktury w dniach roboczych, z uwzględnieniem świąt, i tworzy PDF z dowodem dotrzymania terminu. Dane faktur zostają w przeglądarce.
+- [Ask](https://tenzanlogic.com/desk/ask/), 2026
+  Odpowiada po polsku i angielsku na pytania o dokumenty fikcyjnej firmy. Cytuje zdanie, podaje stronę PDF, z której pochodzi, i odmawia, gdy dowodów jest za mało. Wyszukiwanie działa w przeglądarce.
+- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/), 2026
+  Mały model językowy działa w przeglądarce na karcie graficznej (WebGPU), bez serwera. Siedem widoków pokazuje, co model robi przy każdym tokenie, w tym prefill i decode, pamięć podręczną KV i dekodowanie spekulatywne.
+- [Paste Shield](https://tenzanlogic.com/paste-shield/), 2026
+  Zamienia imiona, adresy e-mail, numery, klucze API i hasła na etykiety, zanim wkleisz tekst do czatbota, a potem wstawia prawdziwe wartości z powrotem do odpowiedzi. Model AI działa w przeglądarce i tekst nie opuszcza karty.
 - [AstrOS](https://tenzanlogic.com/astros/), 2026
-  Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz. Spośród nich 16 738 to prawdziwe obiekty z katalogu CelesTrak (październik 2026), a reszta jest wygenerowana.
+  Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz. Spośród nich 16 738 to prawdziwe obiekty z katalogu CelesTrak (październik 2026), a reszta jest wygenerowana.
 - [hdfour](https://github.com/NetBr3ak/hdfour), 2026
   Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2 z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy podają mu losowe i celowo uszkodzone pliki: ma wtedy zgłosić błąd, a nie ulec awarii. Prace trwają.
 - [BETON](https://github.com/NetBr3ak/beton), 2026
-  Napisałem wtyczkę do Claude Code. Po edycji uruchamia zainstalowane lintery, kontrolę typów i powiązane testy. W Pythonie śledzi lokalne importy, żeby znaleźć testy związane ze zmianą.
+  Napisałem wtyczkę do Claude Code. Po edycji uruchamia zainstalowane lintery, kontrolę typów i powiązane testy. W Pythonie śledzi lokalne importy, żeby znaleźć testy związane ze zmianą. Odrzuca też obejścia, np. komentarze noqa i pominięte testy.
+- [Release Field Skills](https://github.com/NetBr3ak/release-field-skills), 2026
+  Trzy umiejętności (skills) dla agentów AI na czas wydania. Sprawdzają, czy wydaną wersję da się zainstalować, czy opublikowana liczba opisuje wydany program i czy starsza wersja klienta oraz istniejące pliki nadal działają.
+- [Millwright](https://tenzanlogic.com/millwright/), 2025
+  Symulator hali produkcyjnej w przeglądarce. Osiem maszyn przyjmuje zlecenia, psuje się i wraca do pracy, a algorytm planowania przydziela kolejne zlecenia. Pulpity liczą OEE, czyli udział czasu pracy maszyn, który daje dobre wyroby.
 
 ## Wykształcenie
 - Od października 2026 studiuję zarządzanie międzynarodowe na Uniwersytecie Ekonomicznym w Krakowie. To niestacjonarne studia magisterskie.
 - W lutym 2025 ukończyłem informatykę i ekonometrię na Uniwersytecie Andrzeja Frycza Modrzewskiego w Krakowie. Uzyskałem tytuł inżyniera. Specjalizowałem się w bezpieczeństwie informacji.
 - W listopadzie 2024 zdobyłem certyfikat Cisco Ethical Hacker.
-- W maju 2024 w konkursie Proggy-Buggy firmy DataArt napisałem najkrótsze poprawne rozwiązanie na poziomie Superheroes.
+- W 2024 roku w konkursie Proggy-Buggy firmy DataArt napisałem najkrótsze poprawne rozwiązanie na poziomie Superheroes.
 - Polski to mój język ojczysty. Swój angielski oceniam na poziomie C1.
 
 ## Kontakt
-Napisz do mnie na LinkedInie lub e-mailem.
+Napisz do mnie w sprawie systemów AI, RAG, wizji komputerowej lub lokalnej inferencji.
 [szymonjedryczko1@gmail.com](mailto:szymonjedryczko1@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
+- [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
+- [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 [szymonjedryczko.vercel.app](https://szymonjedryczko.vercel.app/)

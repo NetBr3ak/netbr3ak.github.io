@@ -82,6 +82,11 @@
       "@type": "SoftwareSourceCode",
       "name": "hdfour",
       "codeRepository": "https://github.com/NetBr3ak/hdfour"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Release Field Skills",
+      "codeRepository": "https://github.com/NetBr3ak/release-field-skills"
     }
   ]
 }
@@ -103,14 +108,15 @@
       </svg>
       <div class="hero-copy">
         <div class="mask"><h1>Szymon Jędryczko</h1></div>
-        <p class="role">AI Engineer: LLM, RAG, MCP, computer vision</p>
+        <p class="role">AI Engineer in Kraków: AI projects at Emitel S.A. since April 2025</p>
         <div class="intro">
           <p class="headline">I build AI applications and measure whether they work.</p>
-          <p>I ship LLM applications to production: document search (RAG), MCP servers and locally hosted models. I also build computer vision systems on RF-DETR. I write Python and Rust, and I publish my numbers with the method used to measure them. The open-source projects Astro and sherpa-onnx merged my changes.</p>
+          <p>Apps I built run in production at work: an IT service desk assistant, an app that drafts expenses from voice or text, and a risk analysis app. I also run an internal AI chat that answers from documents. I built a system that detects objects and reads licence plates in camera streams. I publish my numbers with the method used to measure them.</p>
+          <p>Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp and computer vision on RF-DETR. In R&amp;D work I pick models and settings by benchmark scores and measurements, and I check model output in code. I write Python and Rust.</p>
           <ul class="actions">
-            <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
-            <li><a href="mailto:szymonjedryczko1@gmail.com">Email</a></li>
+            <li><a href="mailto:szymonjedryczko1@gmail.com">Email me</a></li>
             <li><a href="https://github.com/NetBr3ak">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
           </ul>
         </div>
       </div>
@@ -127,7 +133,7 @@
       <div class="build">
         <div>
           <h3>Document search (RAG)</h3>
-          <p>At work I combine search by meaning (dense vectors) with keyword search (BM25), fuse the results with RRF in Qdrant, and a reranker re-scores the top hits. In my demo, the answer quotes the sentence and links the PDF page it came from. When the evidence is too thin, the assistant says so.</p>
+          <p>In <a href="https://tenzanlogic.com/desk/en/ask/">my demo</a>, the assistant answers a question from documents, quotes the sentence and links the PDF page it came from. When the evidence is too thin, it says so. At work I combine search by meaning with keyword search (BM25), and a reranker sets the final order of results.</p>
           <figure class="fig fig-rag"><svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-rag-title"><title id="fig-rag-title">Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF fuses the results, a reranker sets the order and the answer cites its source page.</title>
 <g class="all">
 <rect class="mu" x="10" y="58" width="180" height="88" rx="0"/><rect class="mu" x="210" y="58" width="180" height="88" rx="0"/>
@@ -151,7 +157,7 @@
         </div>
         <div>
           <h3>Computer vision on RF-DETR</h3>
-          <p>I built a vision system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates. For another task I fine-tuned RF-DETR Large on 1,439 images: 77.2% mAP@50 (mean average precision of detection) on 147 test images the model never saw in training.</p>
+          <p>I built a system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates.</p>
           <figure class="fig fig-vision">
 <svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-vision-title">
 <title id="fig-vision-title">Computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read.</title>
@@ -183,9 +189,9 @@
         </div>
         <div>
           <h3>Models on local hardware</h3>
-          <p>I run Qwen3.8-27B locally on llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.</p>
-          <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Text generation speed of the Qwen3.8-27B model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122.</title>
-<rect class="frame" x="4" y="4" width="392" height="292" rx="0"/><text class="m" x="20" y="34">llama.cpp · Qwen3.8-27B</text>
+          <p>I run an open language model locally on one graphics card, without sending data to the cloud. Speculative decoding in llama.cpp, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second (measured before and after the change). My app Voxmill turns speech into text with no internet connection.</p>
+          <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122.</title>
+<rect class="frame" x="4" y="4" width="392" height="292" rx="0"/><text class="m" x="20" y="34">llama.cpp · open language model</text>
 <line class="rule" x1="4" y1="46" x2="396" y2="46"/><g class="st"><g class="a0"><rect class="ok" x="20" y="62" width="41" height="30" rx="0"/><text class="m" x="40.5" y="82" text-anchor="middle">Mod</text>
 </g><g class="a1"><rect class="ok" x="65" y="62" width="41" height="30" rx="0"/><text class="m" x="85.5" y="82" text-anchor="middle">els</text>
 </g><g class="a2"><rect class="ok" x="110" y="62" width="41" height="30" rx="0"/><text class="m" x="130.5" y="82" text-anchor="middle">run</text>
@@ -208,7 +214,7 @@
         </div>
         <div>
           <h3>MCP servers in Rust</h3>
-          <p>I ported 4 MCP servers from Python to Rust. AI assistants use them to read company data. Each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).</p>
+          <p>MCP servers give AI assistants read-only access to company data. I ported most of them from Python to Rust, and each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).</p>
           <figure class="fig fig-proof"><svg role="img" aria-labelledby="fig-proof-title" viewBox="0 0 400 300"><title id="fig-proof-title">Python and Rust server replies match in 97 of 97 cases, and a result cache raises throughput from 283 to 427 requests per second.</title>
 <g class="d f"><rect x="24" y="34" width="96" height="20" rx="0"/><rect x="280" y="34" width="96" height="20" rx="0"/><path d="M120 44H184M216 44H280"/><rect x="24" y="60" width="96" height="20" rx="0"/><rect x="280" y="60" width="96" height="20" rx="0"/><path d="M120 70H184M216 70H280"/><rect x="24" y="86" width="96" height="20" rx="0"/><rect x="280" y="86" width="96" height="20" rx="0"/><path d="M120 96H184M216 96H280"/><rect x="24" y="112" width="96" height="20" rx="0"/><rect x="280" y="112" width="96" height="20" rx="0"/><path d="M120 122H184M216 122H280"/><rect x="24" y="138" width="96" height="20" rx="0"/><rect x="280" y="138" width="96" height="20" rx="0"/><path d="M120 148H184M216 148H280"/><rect x="24" y="230" width="352" height="12"/><rect x="24" y="270" width="352" height="12"/></g><g class="r r1"><rect x="24" y="34" width="96" height="20" rx="0"/><rect x="280" y="34" width="96" height="20" rx="0"/><path d="M120 44H184M189 44l6.5 7l14-15.5M216 44H280"/></g><g class="r r2"><rect x="24" y="60" width="96" height="20" rx="0"/><rect x="280" y="60" width="96" height="20" rx="0"/><path d="M120 70H184M189 70l6.5 7l14-15.5M216 70H280"/></g><g class="r r3"><rect x="24" y="86" width="96" height="20" rx="0"/><rect x="280" y="86" width="96" height="20" rx="0"/><path d="M120 96H184M189 96l6.5 7l14-15.5M216 96H280"/></g><g class="r r4"><rect x="24" y="112" width="96" height="20" rx="0"/><rect x="280" y="112" width="96" height="20" rx="0"/><path d="M120 122H184M189 122l6.5 7l14-15.5M216 122H280"/></g><g class="r r5"><rect x="24" y="138" width="96" height="20" rx="0"/><rect x="280" y="138" width="96" height="20" rx="0"/><path d="M120 148H184M189 148l6.5 7l14-15.5M216 148H280"/></g><g class="t"><text x="72" y="22">Python</text>
 <text x="328" y="22">Rust</text>
@@ -241,11 +247,12 @@
             <li>vLLM</li>
             <li>Qwen</li>
             <li>Gemini API</li>
-            <li>Open WebUI</li>
             <li>Qdrant</li>
             <li>BM25</li>
             <li>RRF</li>
             <li>rerankers</li>
+            <li>embeddings</li>
+            <li>speculative decoding</li>
             <li>MCP</li>
             <li>pydantic</li>
           </ul>
@@ -256,11 +263,12 @@
             <li>PyTorch</li>
             <li>RF-DETR</li>
             <li>RT-DETR</li>
-            <li>YOLO</li>
             <li>ONNX</li>
             <li>TensorRT</li>
             <li>TensorRT-LLM</li>
             <li>FP16 and INT8 quantization</li>
+            <li>Triton kernels</li>
+            <li>OpenCV</li>
             <li>whisper.cpp</li>
             <li>sherpa-onnx</li>
           </ul>
@@ -271,6 +279,7 @@
             <li>Python (FastAPI, pytest, uv)</li>
             <li>Rust (tokio, hyper, Tauri)</li>
             <li>TypeScript (React, Next.js)</li>
+            <li>WebAssembly</li>
             <li>SQL</li>
             <li>PostgreSQL</li>
             <li>DuckDB</li>
@@ -278,6 +287,7 @@
             <li>Docker</li>
             <li>Linux</li>
             <li>CI/CD</li>
+            <li>Playwright</li>
           </ul>
         </div>
         <div>
@@ -300,15 +310,17 @@
             <p class="employer">Emitel S.A.</p>
             <p class="period">since April 2025</p>
             <ul>
-              <li>I am the company's only AI specialist and take AI projects from idea to production: LLM applications, RAG, MCP servers and local inference.</li>
-              <li>I built and run the company AI chat: Open WebUI in Docker, Gemini in the cloud and a local Qwen on llama.cpp, RAG over company documents, MCP servers as tools and a tested rollback for every update.</li>
-              <li>I built local hybrid search: I fuse dense and BM25 vectors with RRF in Qdrant, and a reranker sets the final order. When 74.6% of measured chunks exceeded the 512-token limit, I switched to chunking by model tokens.</li>
-              <li>Speculative decoding in llama.cpp took Qwen3.8-27B on one graphics card from 63–75 to 97–122 tokens per second. I chose each setting by measured speed and GPU memory use.</li>
-              <li>I built 5 read-only MCP servers and ported 4 of them from Python to Rust (tokio, hyper). Each of the 97 reference replies matches the Python version byte for byte. In a load test, one tuned server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 concurrent connections). The database tools use constrained SQL generation, prompt-injection filtering and bounded replies.</li>
-              <li>I built a production IT service desk assistant: it drafts tickets from Polish descriptions (Gemini function calling). Checks in code validate the model's output: allowed categories, high-priority rules and completeness. A ticket is submitted only after the user confirms it.</li>
+              <li>I take AI projects from idea to production: LLM applications, RAG, MCP servers, local inference, computer vision and R&amp;D. Apps I built run in production: an IT service desk assistant, a mobile app that drafts expenses from voice or text for approval, and a risk analysis app.</li>
               <li>I built an RF-DETR vision system for camera streams (RTSP): it detects, tracks and classifies objects and reads licence plates. RF-DETR Seg-Large segments a 2560 × 1440 frame in 80–120 ms on one graphics card. A separate RF-DETR Large detector, fine-tuned on 1,439 images, reaches 77.2% mAP@50 on 147 held-out test images.</li>
-              <li>In 2025 I served open LLMs in production with TensorRT-LLM, and vision models (YOLO, RT-DETR) as TensorRT engines on CUDA. I sped them up with PyTorch compilation, ONNX export and FP16 and INT8 quantization.</li>
               <li>I run AI training sessions and give talks at the company's internal conferences.</li>
+              <li>I built read-only MCP servers and ported most of them from Python to Rust (tokio, hyper). Each of the 97 reference replies matches the Python version byte for byte. Tuning and a result cache raised the throughput of one Rust server from 198 to 427 requests per second, and to 283 without the cache (load test: 2 cores, 64 concurrent connections, 1,751 cases). The database tools use constrained SQL generation, prompt-injection filtering and bounded replies.</li>
+              <li>I wrote a mock database server in plain Python that speaks the database's network protocol and injects chosen faults, such as a failed login, a missing column or a hang. With it I test the full data refresh of the Rust MCP server without a real database.</li>
+              <li>With speculative decoding in llama.cpp, I sped up an open language model on one graphics card from 63–75 to 97–122 tokens per second (measured before and after the change). I chose each setting by measured speed and GPU memory use.</li>
+              <li>I built a production IT service desk assistant: it drafts tickets from Polish descriptions (LLM function calling). Checks in code validate the model's output: allowed categories, high-priority rules and completeness. A ticket is submitted only after the user confirms it.</li>
+              <li>I built an LLM agent that grounds its summaries in tool results and checks the generated sentences against the input. In a document generator, the model fills a JSON schema (pydantic) and a deterministic renderer turns it into PDF, DOCX, XLSX or PPTX without running code the model wrote.</li>
+              <li>I built and run an internal AI chat with document search (RAG) and MCP tools. It uses a cloud model and a locally hosted model, and every update can be rolled back with a tested procedure.</li>
+              <li>I built local hybrid search: I fuse dense and BM25 vectors with RRF in Qdrant, and a reranker sets the final order. When 74.6% of measured chunks exceeded the 512-token limit, I switched to chunking by model tokens. I chose the embedding model by Polish PIRB benchmark scores and its licence.</li>
+              <li>In 2025 I served open LLMs in production with TensorRT-LLM, and vision models (YOLO, RT-DETR) as TensorRT engines on CUDA. I sped them up with PyTorch compilation, ONNX export and FP16 and INT8 quantization.</li>
             </ul>
           </article>
           <article>
@@ -332,7 +344,7 @@
             <p class="employer">Eminus Systems</p>
             <p class="period">July 2023 to June 2024, freelance</p>
             <ul>
-              <li>I built backend services and added security checks and static analysis to CI/CD.</li>
+              <li>I built backend services, added security checks and static analysis to CI/CD, and set the code review rules.</li>
             </ul>
           </article>
           <article>
@@ -351,9 +363,7 @@
       <h2 id="research">Research</h2>
       <div>
         <h3>HSPMN: hybrid language models, 2026</h3>
-        <p>In an unreviewed draft paper, I described a model that routes tokens to Gated DeltaNet or Native Sparse Attention.</p>
-        <p>When reviewing the results, I found incorrectly shifted training targets and access to future tokens. Version 5.1.0 fixes the reference code. I have not repeated training at the original scale.</p>
-        <p class="correction"><strong>Correction:</strong> I retracted the claimed 3.32x speedup. An earlier report listed 0.95x for HSPMN v3.0 against a compiled dense model. That comparison predates the fixes.</p>
+        <p>Research code in PyTorch for an unreviewed draft paper on a model that routes tokens to Gated DeltaNet or Native Sparse Attention, with dense baselines for comparison and tests that run on a CPU.</p>
         <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN on GitHub</a></p>
       </div>
     </section>
@@ -364,9 +374,9 @@
       </picture>
     </div>
     <section aria-labelledby="after-hours">
-      <h2 id="after-hours">After hours</h2>
+      <h2 id="after-hours">Projects and open source</h2>
       <div>
-        <p>Outside work, I build my own software and fix the open-source tools I use. My changes are part of Astro and sherpa-onnx, projects with 64,000 and 16,000 GitHub stars (November 2026).</p>
+        <p>Outside work, I build my own software and fix the open-source tools I use. Astro and sherpa-onnx merged my fixes and the tests I wrote for them.</p>
         <h3>Voxmill: offline transcription on Apple computers</h3>
         <dl class="facts">
           <div>
@@ -387,19 +397,43 @@
           </div>
         </dl>
         <p><a href="https://tenzanlogic.com/en/voxmill/" class="text-link">Voxmill on tenzanlogic.com</a></p>
-        <h3>Other projects and open-source contributions</h3>
+        <h3>Open-source contributions and other projects</h3>
         <ul class="projects">
           <li>
-            <a href="https://github.com/withastro/astro/pull/18660" class="text-link">Astro</a><span class="period">, 2026</span>
+            <a href="https://github.com/withastro/astro/pull/18660" class="text-link">Astro #18660</a><span class="period">, merged 16 Nov 2026</span>
             <p>I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.</p>
           </li>
           <li>
-            <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171" class="text-link">sherpa-onnx</a><span class="period">, 2026</span>
+            <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171" class="text-link">sherpa-onnx #4171</a><span class="period">, merged 27 Nov 2026</span>
             <p>I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, my app showed no progress on an hour-long recording until the analysis ended. The project merged the change with a test.</p>
           </li>
           <li>
-            <a href="https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337" class="text-link">OpenClaw</a><span class="period">, 2026</span>
+            <a href="https://github.com/savoirfairelinux/num2words/pull/697" class="text-link">num2words #697</a><span class="period">, open, awaiting review</span>
+            <p>In a library that turns numbers into words, Polish ordinals such as 110,000 raised an error and 121,000 came out in a wrong form. The fix builds the correct compound form and adds regression tests.</p>
+          </li>
+          <li>
+            <a href="https://github.com/fhs/pyhdf/pull/89" class="text-link">pyhdf #89</a><span class="period">, open, awaiting review</span>
+            <p>The pyhdf library for HDF4 files refused to read or write numeric SDS datasets when their type carried the little-endian flag. The fix clears that flag when it picks the buffer type, and adds tests.</p>
+          </li>
+          <li>
+            <a href="https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337" class="text-link">OpenClaw #127562</a><span class="period">, issue comment</span>
             <p>In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. Another contributor wrote that fix. It shipped in release 2026.10.5, whose notes thank the author, me and one other person.</p>
+          </li>
+          <li>
+            <a href="https://tenzanlogic.com/ksefguard/" class="text-link">KSeF Guard</a><span class="period">, 2026</span>
+            <p>A register of invoices issued outside KSeF, Poland's e-invoicing system. It counts the legal deadline for sending each invoice in business days, holidays included, and produces a PDF proof that the deadline was met. Invoice data stays in the browser.</p>
+          </li>
+          <li>
+            <a href="https://tenzanlogic.com/desk/en/ask/" class="text-link">Ask</a><span class="period">, 2026</span>
+            <p>Answers questions in Polish and English about a fictional company's documents. It quotes a sentence, links the PDF page it came from and refuses when the evidence is too thin. Search runs in the browser.</p>
+          </li>
+          <li>
+            <a href="https://tinyserve.tenzanlogic.com/tinyserve/" class="text-link">TinyServe</a><span class="period">, 2026</span>
+            <p>A small language model runs in the browser on the graphics card (WebGPU), with no server. Seven views show what the model does at each token, including prefill against decode, the KV cache and speculative decoding.</p>
+          </li>
+          <li>
+            <a href="https://tenzanlogic.com/paste-shield/" class="text-link">Paste Shield</a><span class="period">, 2026</span>
+            <p>It replaces names, email addresses, numbers, API keys and passwords with labels before you paste a text into a chatbot, then puts the real values back into the reply. The AI model runs in the browser, and the text never leaves the tab.</p>
           </li>
           <li>
             <a href="https://tenzanlogic.com/astros/" class="text-link">AstrOS</a><span class="period">, 2026</span>
@@ -411,7 +445,15 @@
           </li>
           <li>
             <a href="https://github.com/NetBr3ak/beton" class="text-link">BETON</a><span class="period">, 2026</span>
-            <p>I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change.</p>
+            <p>I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change. It also rejects shortcuts such as noqa comments and skipped tests.</p>
+          </li>
+          <li>
+            <a href="https://github.com/NetBr3ak/release-field-skills" class="text-link">Release Field Skills</a><span class="period">, 2026</span>
+            <p>Three agent skills for release time. They check whether the shipped build installs, whether a published number describes the shipped program, and whether an older client or an existing file still works.</p>
+          </li>
+          <li>
+            <a href="https://tenzanlogic.com/millwright/" class="text-link">Millwright</a><span class="period">, 2025</span>
+            <p>A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE, the share of machine time that turns into good parts.</p>
           </li>
         </ul>
       </div>
@@ -423,7 +465,7 @@
           <li>I started a part-time master’s programme in International Management at Krakow University of Economics in October 2026.</li>
           <li>I graduated in Computer Science and Econometrics from Andrzej Frycz Modrzewski Krakow University in February 2025. I earned an engineering degree with a specialisation in information security.</li>
           <li>I earned the Cisco Ethical Hacker certificate in November 2024.</li>
-          <li>In May 2024, I wrote the shortest correct solution in the Superheroes tier of DataArt’s Proggy-Buggy contest.</li>
+          <li>In 2024, I wrote the shortest correct solution in the Superheroes tier of DataArt’s Proggy-Buggy contest.</li>
           <li>Polish is my first language. I rate my English at C1.</li>
         </ul>
       </div>
@@ -431,11 +473,12 @@
     <section aria-labelledby="contact">
       <h2 id="contact">Contact</h2>
       <div>
-        <p>Write to me on LinkedIn or by email.</p>
+        <p>Write to me about AI systems, RAG, computer vision or local inference.</p>
         <p><a href="mailto:szymonjedryczko1@gmail.com" class="text-link">szymonjedryczko1@gmail.com</a></p>
         <ul class="actions">
-          <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
+          <li><a href="mailto:szymonjedryczko1@gmail.com">Email me</a></li>
           <li><a href="https://github.com/NetBr3ak">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
         </ul>
         <p><a href="https://szymonjedryczko.vercel.app/en" class="text-link">szymonjedryczko.vercel.app</a></p>
       </div>
