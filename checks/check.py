@@ -131,7 +131,7 @@ files = [p for p in Path(".").rglob("*") if p.is_file() and not {".git", "test-r
 for path in files:
     if path.name.lower() == "llms.txt":
         problems.append(f"{path}: llms.txt must not exist")
-    if path.suffix != ".png":
+    if path.suffix not in {".png", ".avif", ".jpg", ".webp"}:  # binary images hold no text to scan
         check_file(path)
 for card in (Path("docs/og.png"), Path("docs/pl/og.png")):
     png = card.read_bytes()[:24] if card.exists() else b""
