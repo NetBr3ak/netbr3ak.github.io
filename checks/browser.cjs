@@ -87,7 +87,7 @@ function getLineLengths(page, selector) {
           const families = [...(await getFonts(context, page, 'h1')), ...(await getFonts(context, page, '.intro p + p'))];
           notes.push(`${lang} fonts in h1 and intro: ${[...new Set(families)].join(', ')}`);
           if (new Set(families).size !== 1) problems.push(`${label}: h1 and intro use more than one font`);
-          for (const sel of ['.intro p + p', 'section:nth-of-type(3) p']) {
+          for (const sel of ['.intro p + p', 'section[aria-labelledby="research"] p']) {
             const lengths = await getLineLengths(page, sel);
             notes.push(`${lang} ${sel}: ${Math.min(...lengths)} to ${Math.max(...lengths)} characters per line`);
           }
