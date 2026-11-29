@@ -1,6 +1,6 @@
 Przejdź do treści
 # Szymon Jędryczko
-AI Engineer · LLM, RAG, MCP, computer vision
+AI Engineer: LLM, RAG, MCP, computer vision
 Tworzę aplikacje AI i mierzę, czy działają.
 Buduję i utrzymuję produkcyjne aplikacje LLM: wyszukiwanie w dokumentach (RAG), serwery MCP i modele uruchamiane lokalnie. Tworzę też systemy wizyjne na RF-DETR. Piszę w Pythonie i Ruście, a liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
@@ -84,11 +84,11 @@ czerwiec–październik 2024
 - Pisałem skrypty VBA do przetwarzania danych. W Excelu tworzyłem prognozy przychodów i pulpity KPI.
 ### Software Engineer
 Eminus Systems
-lipiec 2023 – czerwiec 2024 · freelance
+lipiec 2023 – czerwiec 2024, freelance
 - Budowałem usługi backendowe. Dodałem do CI/CD kontrole bezpieczeństwa i analizę statyczną kodu.
 ### Penetration Tester
 Eminus Systems
-styczeń–lipiec 2023 · freelance
+styczeń–lipiec 2023, freelance
 - Testowałem bezpieczeństwo aplikacji internetowych, API i infrastruktury (Burp Suite, Metasploit, Nmap).
 - Sprawdzałem kod pod kątem bezpieczeństwa. W testach dynamicznych korzystałem z listy OWASP Top 10.
 
@@ -112,17 +112,17 @@ Dostępność
 Program wydałem we wrześniu 2026 roku.
 [Voxmill na tenzanlogic.com](https://tenzanlogic.com/voxmill/)
 ### Inne projekty i wkład w open source
-- [Astro](https://github.com/withastro/astro/pull/18660) · 2026
+- [Astro](https://github.com/withastro/astro/pull/18660), 2026
   Odtworzyłem błąd ładowania fontu zmiennego dla zakresu grubości. Projekt Astro przyjął moją poprawkę i test, który wykrywa powrót błędu.
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171) · 2026
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171), 2026
   Dodałem do API w Ruście informację o postępie przy oznaczaniu mówców (kto mówił kiedy). Wcześniej przy godzinnym nagraniu mój program do końca analizy nie pokazywał postępu. Projekt przyjął zmianę razem z testem.
-- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) · 2026
+- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337), 2026
   W zgłoszeniu o tym, dlaczego zapytania do Amazon Bedrock nie trafiały w pamięć podręczną promptów, opisałem, które zmiany w zapytaniu ją unieważniają i ile kosztuje każde chybienie. Poparłem sortowanie narzędzi po nazwie. Tę poprawkę napisał ktoś inny. Weszła do wydania 2026.10.5, a notatki wydania dziękują jej autorowi, mnie i jeszcze jednej osobie.
-- [AstrOS](https://tenzanlogic.com/astros/) · 2026
+- [AstrOS](https://tenzanlogic.com/astros/), 2026
   Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz. Spośród nich 16 738 to prawdziwe obiekty z katalogu CelesTrak (październik 2026), a reszta jest wygenerowana.
-- [hdfour](https://github.com/NetBr3ak/hdfour) · 2026
+- [hdfour](https://github.com/NetBr3ak/hdfour), 2026
   Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2 z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy podają mu losowe i celowo uszkodzone pliki: ma wtedy zgłosić błąd, a nie ulec awarii. Prace trwają.
-- [BETON](https://github.com/NetBr3ak/beton) · 2026
+- [BETON](https://github.com/NetBr3ak/beton), 2026
   Napisałem wtyczkę do Claude Code. Po edycji uruchamia zainstalowane lintery, kontrolę typów i powiązane testy. W Pythonie śledzi lokalne importy, żeby znaleźć testy związane ze zmianą.
 
 ## Wykształcenie

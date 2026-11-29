@@ -1,6 +1,6 @@
 Skip to content
 # Szymon Jędryczko
-AI Engineer · LLM, RAG, MCP, computer vision
+AI Engineer: LLM, RAG, MCP, computer vision
 I build AI applications and measure whether they work.
 I ship LLM applications to production: document search (RAG), MCP servers and locally hosted models. I also build computer vision systems on RF-DETR. I write Python and Rust, and I publish my numbers with the method used to measure them. The open-source projects Astro and sherpa-onnx merged my changes.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
@@ -84,11 +84,11 @@ June to October 2024
 - I wrote VBA scripts to process data. In Excel, I built revenue forecasts and KPI dashboards.
 ### Software Engineer
 Eminus Systems
-July 2023 to June 2024 · Freelance
+July 2023 to June 2024, freelance
 - I built backend services and added security checks and static analysis to CI/CD.
 ### Penetration Tester
 Eminus Systems
-January to July 2023 · Freelance
+January to July 2023, freelance
 - I tested the security of web applications, APIs and infrastructure (Burp Suite, Metasploit, Nmap).
 - I reviewed code for security issues and used the OWASP Top 10 in dynamic tests.
 
@@ -112,17 +112,17 @@ Availability
 I released the app in September 2026.
 [Voxmill on tenzanlogic.com](https://tenzanlogic.com/en/voxmill/)
 ### Other projects and open-source contributions
-- [Astro](https://github.com/withastro/astro/pull/18660) · 2026
+- [Astro](https://github.com/withastro/astro/pull/18660), 2026
   I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.
-- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171) · 2026
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171), 2026
   I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, my app showed no progress on an hour-long recording until the analysis ended. The project merged the change with a test.
-- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) · 2026
+- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337), 2026
   In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. Another contributor wrote that fix. It shipped in release 2026.10.5, whose notes thank the author, me and one other person.
-- [AstrOS](https://tenzanlogic.com/astros/) · 2026
+- [AstrOS](https://tenzanlogic.com/astros/), 2026
   A Rust engine computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser. Of these, 16,738 are real objects from the CelesTrak catalogue (October 2026); the rest are generated.
-- [hdfour](https://github.com/NetBr3ak/hdfour) · 2026
+- [hdfour](https://github.com/NetBr3ak/hdfour), 2026
   I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. NASA publishes some satellite data in these formats. Tests feed it random and deliberately corrupted files, and it must report an error instead of crashing. Work is ongoing.
-- [BETON](https://github.com/NetBr3ak/beton) · 2026
+- [BETON](https://github.com/NetBr3ak/beton), 2026
   I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change.
 
 ## Education
