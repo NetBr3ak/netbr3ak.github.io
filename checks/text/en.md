@@ -1,9 +1,9 @@
 Skip to content
 # Szymon Jędryczko
-AI Engineer in Kraków: AI projects at Emitel S.A. since April 2025
+AI Engineer in Kraków, almost 4 years in IT (since January 2023): AI projects at Emitel S.A. since April 2025
 I build AI applications and measure whether they work.
-Apps I built run in production at work: an IT service desk assistant, an app that drafts expenses from voice or text, and a risk analysis app. I also run an internal AI chat that answers from documents. I built a system that detects objects and reads licence plates in camera streams. I publish my numbers with the method used to measure them.
-Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp and computer vision on RF-DETR. In R&D work I pick models and settings by benchmark scores and measurements, and I check model output in code. I write Python and Rust.
+Three AI apps I built run in production at the company: IT service desk, expenses and risk analysis. I also run an internal AI chat that answers from documents. I built a system that detects objects in camera video and reads licence plates. Every number comes with its measurement method.
+Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp, computer vision on RF-DETR and R&D work. I write Python and Rust.
 - [80–120 ms per 2560 × 1440 frame: RF-DETR Seg-Large segmentation on one graphics card](#experience)
 - 2 changes merged into open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16 Nov 2026) and [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27 Nov 2026), both with tests
 - [97–122 tokens/s instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change](#build)
@@ -12,7 +12,7 @@ Technical scope: LLM and RAG applications with hybrid search, MCP servers (servi
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 ## How I work
 - I measure before I choose: the embedding model by Polish PIRB benchmark scores, model-serving settings by measured speed and GPU memory use.
-- I check model output in code (allowed categories, priority rules, completeness), and a ticket goes ahead only after the user confirms it.
+- The model proposes, a person approves: an IT ticket or an expense draft goes ahead only after the user confirms it. In the service desk assistant, code also checks the model's output: allowed categories, priority rules, completeness.
 - I test a rewrite against the original: in differential tests the Rust MCP servers return the same replies as the Python versions, byte for byte.
 - Every release has a way back: a rollback point, a database backup and a smoke test with production settings.
 
@@ -24,7 +24,7 @@ Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF f
 I built a system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates.
 Computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read. 0.94 #07 0.91 #12 car van #07 XX 2026A XX 2026A detect track classify plate Illustration: a computer-generated scene.
 ### Models on local hardware
-I run an open language model locally on one graphics card, without sending data to the cloud. Speculative decoding in llama.cpp, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second (measured before and after the change). My app Voxmill turns speech into text with no internet connection.
+I run an open language model locally on one graphics card, without sending data to the cloud. I sped it up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass. The chart shows the measurement before and after the change. My app Voxmill turns speech into text with no internet connection.
 Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU 63–75 tok/s Mod els run on one G PC PU 97–122 tok/s
 ### MCP servers in Rust
 MCP servers give AI assistants read-only access to company data. I ported most of them from Python to Rust, and each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).
@@ -109,7 +109,7 @@ January to July 2023, freelance
 - I reviewed code for security issues and used the OWASP Top 10 in dynamic tests.
 
 ## Projects and open source
-Outside work, I build my own software and fix the open-source tools I use. Astro and sherpa-onnx merged my fixes and the tests I wrote for them.
+Outside work, I build my own software and fix the open-source tools I use. Astro and sherpa-onnx merged my changes and the tests I wrote for them.
 ### Voxmill: offline transcription on Apple computers
 App
 I wrote the app in Rust and TypeScript using Tauri 2 and whisper.cpp. It turns speech into text without an internet connection.
@@ -142,7 +142,7 @@ I released the app in September 2026.
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
   A Rust engine computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser. Of these, 16,738 are real objects from the CelesTrak catalogue (October 2026); the rest are generated.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
-  I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. NASA publishes some satellite data in these formats. Tests feed it random and deliberately corrupted files, and it must report an error instead of crashing. Work is ongoing.
+  I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. NASA publishes some satellite data in these formats. Golden tests compare every value with the HDF4 C library, byte for byte. Release v0.1.0, work in progress.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
   I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change. It also rejects shortcuts such as noqa comments and skipped tests.
 - [Release Field Skills](https://github.com/NetBr3ak/release-field-skills) 2026

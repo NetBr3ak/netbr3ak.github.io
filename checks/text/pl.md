@@ -1,9 +1,9 @@
 Przejdź do treści
 # Szymon Jędryczko
-AI Engineer w Krakowie: projekty AI w Emitel S.A. od kwietnia 2025
+AI Engineer w Krakowie, prawie 4 lata w IT (od stycznia 2023): projekty AI w Emitel S.A. od kwietnia 2025
 Tworzę aplikacje AI i mierzę, czy działają.
-Moje aplikacje działają produkcyjnie w firmie: asystent zgłoszeń IT, aplikacja, która z głosu lub tekstu tworzy szkic wydatku, i aplikacja do analizy ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.
-Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp i wizja komputerowa na RF-DETR. W pracach R&D wybieram modele i ustawienia według wyników benchmarków i pomiarów, a odpowiedzi modeli sprawdzam w kodzie. Piszę w Pythonie i Ruście.
+Trzy moje aplikacje AI działają produkcyjnie w firmie: obsługa zgłoszeń IT, rozliczanie wydatków i analiza ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.
+Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
 - [80–120 ms na klatkę 2560 × 1440: segmentacja RF-DETR Seg-Large na jednej karcie graficznej](#experience)
 - 2 zmiany przyjęte do open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16.11.2026) i [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27.11.2026), obie z testami
 - [97–122 tokenów/s zamiast 63–75: dekodowanie spekulatywne w llama.cpp, otwarty model językowy na jednej karcie graficznej, pomiar przed zmianą i po niej](#build)
@@ -12,7 +12,7 @@ Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 ## Jak pracuję
 - Najpierw mierzę, potem wybieram: model embeddingów według wyników benchmarku PIRB dla języka polskiego, ustawienia serwowania modeli według zmierzonej szybkości i zajętości pamięci GPU.
-- Odpowiedź modelu sprawdzam w kodzie (dozwolone kategorie, reguły priorytetu, kompletność), a zgłoszenie idzie dalej dopiero po potwierdzeniu przez użytkownika.
+- Model proponuje, człowiek zatwierdza: zgłoszenie IT i szkic wydatku idą dalej dopiero po potwierdzeniu przez użytkownika. W asystencie zgłoszeń odpowiedź modelu sprawdza też kod: dozwolone kategorie, reguły priorytetu, kompletność.
 - Przepisany kod porównuję z oryginałem: w testach różnicowych serwery MCP w Ruście zwracają te same odpowiedzi co wersje w Pythonie, bajt w bajt.
 - Każde wydanie ma drogę powrotu: punkt wycofania, kopię bazy danych i test po wdrożeniu z ustawieniami produkcji.
 
@@ -24,7 +24,7 @@ Schemat wyszukiwania hybrydowego: zapytanie trafia do wyszukiwania po znaczeniu 
 Zbudowałem na RF-DETR system, który analizuje obraz z kamer: wykrywa obiekty, śledzi każdy z nich pod stałym identyfikatorem, klasyfikuje je i odczytuje tablice rejestracyjne.
 Scena wygenerowana komputerowo: dwa pojazdy na drodze są wykrywane, śledzone pod stałym numerem, klasyfikowane, a tablica jednego z nich zostaje odczytana. 0.94 #07 0.91 #12 osobowy dostawczy #07 XX 2026A XX 2026A wykrycie śledzenie klasyfikacja tablica Ilustracja: scena wygenerowana komputerowo.
 ### Modele na lokalnym sprzęcie
-Uruchamiam otwarty model językowy lokalnie, na jednej karcie graficznej, bez wysyłania danych do chmury. Dekodowanie spekulatywne w llama.cpp, w którym model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu, podniosło szybkość generowania z 63–75 do 97–122 tokenów na sekundę (pomiar przed zmianą i po niej). Mój program Voxmill zamienia mowę na tekst bez internetu.
+Uruchamiam otwarty model językowy lokalnie, na jednej karcie graficznej, bez wysyłania danych do chmury. Przyspieszyłem go dekodowaniem spekulatywnym w llama.cpp: model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu. Wykres pokazuje pomiar przed zmianą i po niej. Mój program Voxmill zamienia mowę na tekst bez internetu.
 Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp, otwarty model językowy zwykłe dekodowanie dekodowanie spekulatywne Mod ele dzia łają na jednym G PU 63–75 tok/s Mod ele dzia łają na jednym G PC PU 97–122 tok/s
 ### Serwery MCP w Ruście
 Serwery MCP dają asystentom AI dostęp do danych firmy tylko do odczytu. Większość z nich przepisałem z Pythona na Rusta, a każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Po strojeniu jeden z serwerów obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia).
@@ -109,7 +109,7 @@ styczeń–lipiec 2023, freelance
 - Sprawdzałem kod pod kątem bezpieczeństwa. W testach dynamicznych korzystałem z listy OWASP Top 10.
 
 ## Projekty i open source
-Poza pracą buduję własne programy i poprawiam narzędzia open source, z których korzystam. Projekty Astro i sherpa-onnx przyjęły moje poprawki razem z testami, które do nich napisałem.
+Poza pracą buduję własne programy i poprawiam narzędzia open source, z których korzystam. Projekty Astro i sherpa-onnx przyjęły moje zmiany razem z testami, które do nich napisałem.
 ### Voxmill: transkrypcja offline na komputerach Apple
 Program
 Napisałem program w Ruście i TypeScripcie, używając Tauri 2 i whisper.cpp. Program zamienia mowę na tekst bez połączenia z internetem.
@@ -142,7 +142,7 @@ Program wydałem we wrześniu 2026 roku.
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
   Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz. Spośród nich 16 738 to prawdziwe obiekty z katalogu CelesTrak (październik 2026), a reszta jest wygenerowana.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
-  Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2 z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy podają mu losowe i celowo uszkodzone pliki: ma wtedy zgłosić błąd, a nie ulec awarii. Prace trwają.
+  Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2 z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy porównują każdą wartość z biblioteką HDF4 w C, bajt po bajcie. Wydanie v0.1.0, prace trwają.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
   Napisałem wtyczkę do Claude Code. Po edycji uruchamia zainstalowane lintery, kontrolę typów i powiązane testy. W Pythonie śledzi lokalne importy, żeby znaleźć testy związane ze zmianą. Odrzuca też obejścia, np. komentarze noqa i pominięte testy.
 - [Release Field Skills](https://github.com/NetBr3ak/release-field-skills) 2026
@@ -156,7 +156,7 @@ Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który k
 [HSPMN na GitHubie](https://github.com/NetBr3ak/hspmn)
 
 ## Wykształcenie
-- 10.2026, w trakcie
+- 10.2026, w trakcie
   Od października 2026 studiuję zarządzanie międzynarodowe na Uniwersytecie Ekonomicznym w Krakowie. To niestacjonarne studia magisterskie.
 - 10.2021–02.2025
   W lutym 2025 ukończyłem informatykę i ekonometrię na Uniwersytecie Andrzeja Frycza Modrzewskiego w Krakowie. Uzyskałem tytuł inżyniera. Specjalizowałem się w bezpieczeństwie informacji.

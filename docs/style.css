@@ -312,6 +312,11 @@ h1 {
   max-width: 32rem;
 }
 
+/* A hyphenated name stays on one line; the hyphen is a real one, so the copied text and search stay plain. */
+.nowrap {
+  white-space: nowrap;
+}
+
 .summary-tech {
   font-size: 0.9375rem;
   color: color-mix(in srgb, currentColor 80%, transparent);
@@ -351,7 +356,7 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
-.proof span {
+.proof span:not(.nowrap) {
   display: block;
   margin-top: 0.35rem;
   font-size: 0.875rem;
