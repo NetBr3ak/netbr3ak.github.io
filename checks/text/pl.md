@@ -12,7 +12,7 @@ Trzy moje aplikacje AI działają produkcyjnie w firmie: obsługa zgłoszeń IT
 Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
 ## Jak pracuję
 - Najpierw mierzę, potem wybieram: model embeddingów według wyników benchmarku PIRB dla języka polskiego, ustawienia serwowania modeli według zmierzonej szybkości i zajętości pamięci GPU.
-- Model proponuje, człowiek zatwierdza: zgłoszenie IT i szkic wydatku idą dalej dopiero po potwierdzeniu przez użytkownika. W asystencie zgłoszeń odpowiedź modelu sprawdza też kod: dozwolone kategorie, reguły priorytetu, kompletność.
+- Model proponuje, człowiek zatwierdza: zgłoszenie IT i szkic wydatku idą dalej dopiero po potwierdzeniu przez użytkownika. W asystencie zgłoszeń kod sprawdza też odpowiedź modelu: dozwolone kategorie, reguły priorytetu, kompletność.
 - Przepisany kod porównuję z oryginałem: w testach różnicowych serwery MCP w Ruście zwracają te same odpowiedzi co wersje w Pythonie, bajt w bajt.
 - Każde wydanie ma drogę powrotu: punkt wycofania, kopię bazy danych i test po wdrożeniu z ustawieniami produkcji.
 
