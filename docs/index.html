@@ -7,14 +7,14 @@
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
 <title>Szymon Jędryczko | AI Applications and Integration</title>
-<meta name="description" content="I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.">
+<meta name="description" content="I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.">
 <link rel="canonical" href="https://netbr3ak.github.io/">
 <link rel="alternate" hreflang="en" href="https://netbr3ak.github.io/">
 <link rel="alternate" hreflang="pl" href="https://netbr3ak.github.io/pl/">
 <link rel="alternate" hreflang="x-default" href="https://netbr3ak.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Szymon Jędryczko | AI Applications and Integration">
-<meta property="og:description" content="I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.">
+<meta property="og:description" content="I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.">
 <meta property="og:url" content="https://netbr3ak.github.io/">
 <meta property="og:site_name" content="Szymon Jędryczko">
 <meta property="og:locale" content="en_GB">
@@ -28,7 +28,7 @@
 <meta property="profile:username" content="NetBr3ak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Szymon Jędryczko | AI Applications and Integration">
-<meta name="twitter:description" content="I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.">
+<meta name="twitter:description" content="I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.">
 <meta name="twitter:image" content="https://netbr3ak.github.io/og.png">
 <meta name="twitter:image:alt" content="Szymon Jędryczko, Enterprise IT System Analyst">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,10 +40,10 @@
   "@id": "https://netbr3ak.github.io/#profilepage",
   "url": "https://netbr3ak.github.io/",
   "name": "Szymon Jędryczko | AI Applications and Integration",
-  "description": "I build AI applications for employees and customers: document search, integrations with company systems and locally hosted language models.",
+  "description": "I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.",
   "inLanguage": "en",
   "dateCreated": "2026-11-16T18:48:00+01:00",
-  "dateModified": "2026-11-29T12:00:00+01:00",
+  "dateModified": "2026-11-29T18:00:00+01:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://netbr3ak.github.io/#person",
@@ -98,8 +98,8 @@
         <div class="mask"><h1>Szymon Jędryczko</h1></div>
         <p class="role">Enterprise IT System Analyst</p>
         <div class="intro">
-          <p class="headline">I build AI applications for employees and customers.</p>
-          <p>I connect language models to company systems. I build document search and assistants whose proposals a person approves. I run some models locally.</p>
+          <p class="headline">I build AI applications and measure whether they work.</p>
+          <p>I connect language models to company systems: document search, assistants whose drafts a person approves, and models on local hardware. I publish every number with its method. The open source projects Astro and sherpa-onnx merged my fixes.</p>
           <ul class="actions">
             <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
             <li><a href="mailto:szymonjedryczko1@gmail.com">Email</a></li>
@@ -119,16 +119,16 @@
       <h2 id="build">What I build</h2>
       <div class="build">
         <div>
-          <h3>Document search</h3>
-          <p>I combine search by meaning with keyword matching. The model sees only passages that pass a second relevance check.</p>
+          <h3>Search that does not guess</h3>
+          <p>I combine search by meaning with keyword matching and check each passage's relevance a second time. The answer quotes the sentence and links the page it came from. When the evidence is too weak, the assistant says so. I test this on questions I never used for tuning.</p>
         </div>
         <div>
-          <h3>Assistants with approval</h3>
-          <p>The model proposes, the application checks the rules and a person approves. Nothing reaches the system without that approval.</p>
+          <h3>Models on the user's device</h3>
+          <p>My app turns speech into text on an Apple computer with no internet connection. A small language model answers in the browser, on the graphics card. Another tool removes names, email addresses and keys from text before it reaches an AI chat. Recordings and text stay on the device.</p>
         </div>
         <div>
-          <h3>Local models and integration</h3>
-          <p>I run models on local hardware and connect them to company systems. I write the integration services in Python and Rust.</p>
+          <h3>Results you can check</h3>
+          <p>In Helio, an analytics tool for solar farms, the language model never supplies its own numbers: each one comes from a logged query, and a check rejects the report when a number does not match. My reader for HDF4 satellite files must return the same bytes as the reference C library. When I found a bug in my own research code, I withdrew the speedup I had announced.</p>
         </div>
       </div>
     </section>
@@ -203,7 +203,7 @@
     <section aria-labelledby="after-hours">
       <h2 id="after-hours">After hours</h2>
       <div>
-        <p>Outside work, I build my own software and contribute to open source projects.</p>
+        <p>Outside work, I build my own software and fix the open source tools I use. My changes are part of Astro and sherpa-onnx, projects with 64,000 and 16,000 GitHub stars (November 2026).</p>
         <h3>Voxmill: offline transcription on Apple computers</h3>
         <dl class="facts">
           <div>
@@ -231,8 +231,20 @@
             <p>I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.</p>
           </li>
           <li>
+            <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171" class="text-link">sherpa-onnx</a><span class="period"> · 2026</span>
+            <p>I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, an hour-long recording froze the app window until the analysis ended. The project merged the change with a test.</p>
+          </li>
+          <li>
+            <a href="https://docs.openclaw.ai/releases/2026.10.5" class="text-link">OpenClaw</a><span class="period"> · 2026</span>
+            <p>In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. That fix shipped in release 2026.10.5, whose notes thank me and two other people.</p>
+          </li>
+          <li>
+            <a href="https://tenzanlogic.com/astros/" class="text-link">AstrOS</a><span class="period"> · 2026</span>
+            <p>A Rust engine that computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser, including 16,738 real ones from the CelesTrak catalogue (October 2026).</p>
+          </li>
+          <li>
             <a href="https://github.com/NetBr3ak/hdfour" class="text-link">hdfour</a><span class="period"> · 2026</span>
-            <p>I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. Tests compare its output with the reference HDF4 C library. Work is ongoing.</p>
+            <p>I wrote a Rust reader for HDF4 and HDF-EOS2, formats NASA uses for some satellite data, with Python and WebAssembly bindings. Tests include random and deliberately corrupted files. Work is ongoing.</p>
           </li>
           <li>
             <a href="https://github.com/NetBr3ak/beton" class="text-link">BETON</a><span class="period"> · 2026</span>

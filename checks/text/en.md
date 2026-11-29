@@ -1,18 +1,18 @@
 Skip to content
 # Szymon Jędryczko
 Enterprise IT System Analyst
-I build AI applications for employees and customers.
-I connect language models to company systems. I build document search and assistants whose proposals a person approves. I run some models locally.
+I build AI applications and measure whether they work.
+I connect language models to company systems: document search, assistants whose drafts a person approves, and models on local hardware. I publish every number with its method. The open source projects Astro and sherpa-onnx merged my fixes.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [Email](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 ## What I build
-### Document search
-I combine search by meaning with keyword matching. The model sees only passages that pass a second relevance check.
-### Assistants with approval
-The model proposes, the application checks the rules and a person approves. Nothing reaches the system without that approval.
-### Local models and integration
-I run models on local hardware and connect them to company systems. I write the integration services in Python and Rust.
+### Search that does not guess
+I combine search by meaning with keyword matching and check each passage's relevance a second time. The answer quotes the sentence and links the page it came from. When the evidence is too weak, the assistant says so. I test this on questions I never used for tuning.
+### Models on the user's device
+My app turns speech into text on an Apple computer with no internet connection. A small language model answers in the browser, on the graphics card. Another tool removes names, email addresses and keys from text before it reaches an AI chat. Recordings and text stay on the device.
+### Results you can check
+In Helio, an analytics tool for solar farms, the language model never supplies its own numbers: each one comes from a logged query, and a check rejects the report when a number does not match. My reader for HDF4 satellite files must return the same bytes as the reference C library. When I found a bug in my own research code, I withdrew the speedup I had announced.
 
 ## Experience
 ### Enterprise IT System Analyst
@@ -49,7 +49,7 @@ Correction: I retracted the claimed 3.32x speedup. An earlier report listed 0.95
 [HSPMN on GitHub](https://github.com/NetBr3ak/hspmn)
 
 ## After hours
-Outside work, I build my own software and contribute to open source projects.
+Outside work, I build my own software and fix the open source tools I use. My changes are part of Astro and sherpa-onnx, projects with 64,000 and 16,000 GitHub stars (November 2026).
 ### Voxmill: offline transcription on Apple computers
 App
 I wrote the app in Rust and TypeScript using Tauri 2 and whisper.cpp. It turns speech into text without an internet connection.
@@ -63,8 +63,14 @@ I released the app in September 2026.
 ### Other projects and open source contributions
 - [Astro](https://github.com/withastro/astro/pull/18660) · 2026
   I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.
+- [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171) · 2026
+  I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, an hour-long recording froze the app window until the analysis ended. The project merged the change with a test.
+- [OpenClaw](https://docs.openclaw.ai/releases/2026.10.5) · 2026
+  In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. That fix shipped in release 2026.10.5, whose notes thank me and two other people.
+- [AstrOS](https://tenzanlogic.com/astros/) · 2026
+  A Rust engine that computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser, including 16,738 real ones from the CelesTrak catalogue (October 2026).
 - [hdfour](https://github.com/NetBr3ak/hdfour) · 2026
-  I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. Tests compare its output with the reference HDF4 C library. Work is ongoing.
+  I wrote a Rust reader for HDF4 and HDF-EOS2, formats NASA uses for some satellite data, with Python and WebAssembly bindings. Tests include random and deliberately corrupted files. Work is ongoing.
 - [BETON](https://github.com/NetBr3ak/beton) · 2026
   I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change.
 
