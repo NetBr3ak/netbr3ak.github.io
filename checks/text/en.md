@@ -10,6 +10,12 @@ Technical scope: LLM and RAG applications with hybrid search, MCP servers (servi
 - [Email me](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
+## How I work
+- I measure before I choose: the embedding model by Polish PIRB benchmark scores, model-serving settings by measured speed and GPU memory use.
+- I check model output in code (allowed categories, priority rules, completeness), and a ticket goes ahead only after the user confirms it.
+- I test a rewrite against the original: in differential tests the Rust MCP servers return the same replies as the Python versions, byte for byte.
+- Every release has a way back: a rollback point, a database backup and a smoke test with production settings.
+
 ## What I build
 ### Document search (RAG)
 In [my demo](https://tenzanlogic.com/desk/en/ask/), the assistant answers a question from documents, quotes the sentence and links the PDF page it came from. When the evidence is too thin, it says so. At work I combine search by meaning with keyword search (BM25), and a reranker sets the final order of results.
@@ -102,11 +108,6 @@ January to July 2023, freelance
 - I tested the security of web applications, APIs and infrastructure (Burp Suite, Metasploit, Nmap).
 - I reviewed code for security issues and used the OWASP Top 10 in dynamic tests.
 
-## Research
-### HSPMN: hybrid language models, 2026
-Research code in PyTorch for an unreviewed draft paper on a model that routes tokens to Gated DeltaNet or Native Sparse Attention, with dense baselines for comparison and tests that run on a CPU.
-[HSPMN on GitHub](https://github.com/NetBr3ak/hspmn)
-
 ## Projects and open source
 Outside work, I build my own software and fix the open-source tools I use. Astro and sherpa-onnx merged my fixes and the tests I wrote for them.
 ### Voxmill: offline transcription on Apple computers
@@ -148,6 +149,11 @@ I released the app in September 2026.
   Three agent skills for release time. They check whether the shipped build installs, whether a published number describes the shipped program, and whether an older client or an existing file still works.
 - [Millwright](https://tenzanlogic.com/millwright/), 2025
   A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE, the share of machine time that turns into good parts.
+
+## Research
+### HSPMN: hybrid language models, 2026
+Research code in PyTorch for an unreviewed draft paper on a model that routes tokens to Gated DeltaNet or Native Sparse Attention, with dense baselines for comparison and tests that run on a CPU.
+[HSPMN on GitHub](https://github.com/NetBr3ak/hspmn)
 
 ## Education
 - I started a part-time master’s programme in International Management at Krakow University of Economics in October 2026.

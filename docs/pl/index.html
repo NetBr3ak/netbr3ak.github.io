@@ -133,6 +133,17 @@
       </div>
     </div>
 
+    <section aria-labelledby="how" data-label="Jak pracuję">
+      <h2 id="how">Jak pracuję</h2>
+      <div>
+        <ol class="how">
+          <li data-label="Najpierw pomiar">Najpierw mierzę, potem wybieram: model embeddingów według wyników benchmarku PIRB dla języka polskiego, ustawienia serwowania modeli według zmierzonej szybkości i zajętości pamięci GPU.</li>
+          <li data-label="Kontrola w kodzie">Odpowiedź modelu sprawdzam w kodzie (dozwolone kategorie, reguły priorytetu, kompletność), a zgłoszenie idzie dalej dopiero po potwierdzeniu przez użytkownika.</li>
+          <li data-label="Port zgodny z oryginałem">Przepisany kod porównuję z oryginałem: w testach różnicowych serwery MCP w Ruście zwracają te same odpowiedzi co wersje w Pythonie, bajt w bajt.</li>
+          <li data-label="Wydanie z drogą powrotu">Każde wydanie ma drogę powrotu: punkt wycofania, kopię bazy danych i test po wdrożeniu z ustawieniami produkcji.</li>
+        </ol>
+      </div>
+    </section>
     <section aria-labelledby="build">
       <h2 id="build">Co buduję</h2>
       <div class="build">
@@ -366,15 +377,7 @@
         </div>
       </div>
     </section>
-    <section aria-labelledby="research">
-      <h2 id="research">Badania</h2>
-      <div>
-        <h3>HSPMN: hybrydowe modele językowe, 2026</h3>
-        <p>Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention, z gęstymi modelami bazowymi do porównań i testami uruchamianymi na CPU.</p>
-        <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN na GitHubie</a></p>
-      </div>
-    </section>
-    <section aria-labelledby="after-hours">
+    <section aria-labelledby="after-hours" data-label="Projekty i open source">
       <h2 id="after-hours">Projekty i open source</h2>
       <div>
         <p>Poza pracą buduję własne programy i poprawiam narzędzia open source, z których korzystam. Projekty Astro i sherpa-onnx przyjęły moje poprawki razem z testami, które do nich napisałem.</p>
@@ -459,7 +462,15 @@
         </ul>
       </div>
     </section>
-    <section aria-labelledby="education">
+    <section aria-labelledby="research" data-label="HSPMN: kod badawczy">
+      <h2 id="research">Badania</h2>
+      <div>
+        <h3>HSPMN: hybrydowe modele językowe, 2026</h3>
+        <p>Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention, z gęstymi modelami bazowymi do porównań i testami uruchamianymi na CPU.</p>
+        <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN na GitHubie</a></p>
+      </div>
+    </section>
+    <section aria-labelledby="education" data-label="Wykształcenie na osi czasu">
       <h2 id="education">Wykształcenie</h2>
       <div>
         <ul class="education">
@@ -471,7 +482,7 @@
         </ul>
       </div>
     </section>
-    <section aria-labelledby="contact">
+    <section aria-labelledby="contact" data-label="Kontakt: e-mail">
       <h2 id="contact">Kontakt</h2>
       <div>
         <p>Napisz do mnie w sprawie systemów AI, RAG, wizji komputerowej lub lokalnej inferencji.</p>

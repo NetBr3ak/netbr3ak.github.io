@@ -10,6 +10,12 @@ Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP
 - [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
+## Jak pracuję
+- Najpierw mierzę, potem wybieram: model embeddingów według wyników benchmarku PIRB dla języka polskiego, ustawienia serwowania modeli według zmierzonej szybkości i zajętości pamięci GPU.
+- Odpowiedź modelu sprawdzam w kodzie (dozwolone kategorie, reguły priorytetu, kompletność), a zgłoszenie idzie dalej dopiero po potwierdzeniu przez użytkownika.
+- Przepisany kod porównuję z oryginałem: w testach różnicowych serwery MCP w Ruście zwracają te same odpowiedzi co wersje w Pythonie, bajt w bajt.
+- Każde wydanie ma drogę powrotu: punkt wycofania, kopię bazy danych i test po wdrożeniu z ustawieniami produkcji.
+
 ## Co buduję
 ### Wyszukiwanie w dokumentach (RAG)
 W [moim demo](https://tenzanlogic.com/desk/ask/) asystent odpowiada na pytanie na podstawie dokumentów, cytuje zdanie i podaje stronę PDF, z której pochodzi. Gdy dowodów jest za mało, mówi to wprost. W pracy łączę wyszukiwanie po znaczeniu z wyszukiwaniem po słowach kluczowych (BM25), a reranker ustala ostateczną kolejność wyników.
@@ -102,11 +108,6 @@ styczeń–lipiec 2023, freelance
 - Testowałem bezpieczeństwo aplikacji internetowych, API i infrastruktury (Burp Suite, Metasploit, Nmap).
 - Sprawdzałem kod pod kątem bezpieczeństwa. W testach dynamicznych korzystałem z listy OWASP Top 10.
 
-## Badania
-### HSPMN: hybrydowe modele językowe, 2026
-Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention, z gęstymi modelami bazowymi do porównań i testami uruchamianymi na CPU.
-[HSPMN na GitHubie](https://github.com/NetBr3ak/hspmn)
-
 ## Projekty i open source
 Poza pracą buduję własne programy i poprawiam narzędzia open source, z których korzystam. Projekty Astro i sherpa-onnx przyjęły moje poprawki razem z testami, które do nich napisałem.
 ### Voxmill: transkrypcja offline na komputerach Apple
@@ -148,6 +149,11 @@ Program wydałem we wrześniu 2026 roku.
   Trzy umiejętności (skills) dla agentów AI na czas wydania. Sprawdzają, czy wydaną wersję da się zainstalować, czy opublikowana liczba opisuje wydany program i czy starsza wersja klienta oraz istniejące pliki nadal działają.
 - [Millwright](https://tenzanlogic.com/millwright/), 2025
   Symulator hali produkcyjnej w przeglądarce. Osiem maszyn przyjmuje zlecenia, psuje się i wraca do pracy, a algorytm planowania przydziela kolejne zlecenia. Pulpity liczą OEE, czyli udział czasu pracy maszyn, który daje dobre wyroby.
+
+## Badania
+### HSPMN: hybrydowe modele językowe, 2026
+Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention, z gęstymi modelami bazowymi do porównań i testami uruchamianymi na CPU.
+[HSPMN na GitHubie](https://github.com/NetBr3ak/hspmn)
 
 ## Wykształcenie
 - Od października 2026 studiuję zarządzanie międzynarodowe na Uniwersytecie Ekonomicznym w Krakowie. To niestacjonarne studia magisterskie.

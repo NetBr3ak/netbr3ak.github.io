@@ -1,5 +1,5 @@
 /* The light sibling of szymonjedryczko.vercel.app: the same ink and paper palette, a dark opening band with a small square portrait,
-   ruled sections and looping glyphs. System fonts only: Helvetica Neue on Apple devices, its metric clones elsewhere.
+   ruled sections and looping figures. System fonts only: Helvetica Neue on Apple devices, its metric clones elsewhere.
    No JavaScript: the motion is CSS, at the end of this file, and every state outside it is the finished state. */
 
 :root {
@@ -561,6 +561,14 @@ li::marker {
   font-size: 0.9em;
 }
 
+.how {
+  padding: 0 0 0 1.5em;
+}
+
+.how li {
+  padding-left: 0.35em;
+}
+
 .roles article + article {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
@@ -857,6 +865,7 @@ section > div > p + h3 {
     }
 
     h2,
+    .how li,
     .roles article,
     .build > div {
       animation: lift linear both;
@@ -870,8 +879,7 @@ section > div > p + h3 {
         animation: draw 0.9s var(--ease) 0.45s both;
       }
 
-      main > section:first-of-type h2,
-      .build > div {
+      main > section:first-of-type h2 {
         animation: rise 0.7s var(--ease) 0.5s both;
       }
     }

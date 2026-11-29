@@ -133,6 +133,17 @@
       </div>
     </div>
 
+    <section aria-labelledby="how" data-label="How I work">
+      <h2 id="how">How I work</h2>
+      <div>
+        <ol class="how">
+          <li data-label="Measure first">I measure before I choose: the embedding model by Polish PIRB benchmark scores, model-serving settings by measured speed and GPU memory use.</li>
+          <li data-label="Checks in code">I check model output in code (allowed categories, priority rules, completeness), and a ticket goes ahead only after the user confirms it.</li>
+          <li data-label="Port matches the original">I test a rewrite against the original: in differential tests the Rust MCP servers return the same replies as the Python versions, byte for byte.</li>
+          <li data-label="Release with a way back">Every release has a way back: a rollback point, a database backup and a smoke test with production settings.</li>
+        </ol>
+      </div>
+    </section>
     <section aria-labelledby="build">
       <h2 id="build">What I build</h2>
       <div class="build">
@@ -364,15 +375,7 @@
         </div>
       </div>
     </section>
-    <section aria-labelledby="research">
-      <h2 id="research">Research</h2>
-      <div>
-        <h3>HSPMN: hybrid language models, 2026</h3>
-        <p>Research code in PyTorch for an unreviewed draft paper on a model that routes tokens to Gated DeltaNet or Native Sparse Attention, with dense baselines for comparison and tests that run on a CPU.</p>
-        <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN on GitHub</a></p>
-      </div>
-    </section>
-    <section aria-labelledby="after-hours">
+    <section aria-labelledby="after-hours" data-label="Projects and open source">
       <h2 id="after-hours">Projects and open source</h2>
       <div>
         <p>Outside work, I build my own software and fix the open-source tools I use. Astro and sherpa-onnx merged my fixes and the tests I wrote for them.</p>
@@ -457,7 +460,15 @@
         </ul>
       </div>
     </section>
-    <section aria-labelledby="education">
+    <section aria-labelledby="research" data-label="HSPMN: research code">
+      <h2 id="research">Research</h2>
+      <div>
+        <h3>HSPMN: hybrid language models, 2026</h3>
+        <p>Research code in PyTorch for an unreviewed draft paper on a model that routes tokens to Gated DeltaNet or Native Sparse Attention, with dense baselines for comparison and tests that run on a CPU.</p>
+        <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN on GitHub</a></p>
+      </div>
+    </section>
+    <section aria-labelledby="education" data-label="Education on a timeline">
       <h2 id="education">Education</h2>
       <div>
         <ul class="education">
@@ -469,7 +480,7 @@
         </ul>
       </div>
     </section>
-    <section aria-labelledby="contact">
+    <section aria-labelledby="contact" data-label="Contact: email">
       <h2 id="contact">Contact</h2>
       <div>
         <p>Write to me about AI systems, RAG, computer vision or local inference.</p>
