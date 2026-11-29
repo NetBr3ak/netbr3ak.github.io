@@ -102,7 +102,7 @@
         <ellipse class="o4" cx="580" cy="330" rx="820" ry="220" transform="rotate(-3 580 330)"/>
         <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)"/>
       </svg>
-      <div class="hero-copy" data-label="AI Engineer in Kraków">
+      <div class="hero-copy">
         <div class="identity">
           <div class="portrait">
             <picture>
@@ -123,9 +123,9 @@
             <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
           </ul>
           <ul class="proof" aria-label="Results with their method">
-            <li data-label="RF-DETR: 80–120 ms per frame"><a href="#experience"><strong>80–120 ms</strong> <span>per 2560 × 1440 frame: <span class="nowrap">RF-DETR Seg-Large</span> segmentation on one graphics card</span></a></li>
-            <li data-label="Merged: Astro, sherpa-onnx"><strong>2 changes merged</strong> <span>into open source: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> (16 Nov 2026) and <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171"><span class="nowrap">sherpa-onnx #4171</span></a> (27 Nov 2026), both with tests</span></li>
-            <li data-label="LLM: 97–122 tokens/s"><a href="#build"><strong>97–122 tokens/s</strong> <span>instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change</span></a></li>
+            <li><a href="#experience"><strong>80–120 ms</strong> <span>per 2560 × 1440 frame: <span class="nowrap">RF-DETR Seg-Large</span> segmentation on one graphics card</span></a></li>
+            <li><strong>2 changes merged</strong> <span>into open source: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> (16 Nov 2026) and <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171"><span class="nowrap">sherpa-onnx #4171</span></a> (27 Nov 2026), both with tests</span></li>
+            <li><a href="#build"><strong>97–122 tokens/s</strong> <span>instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change</span></a></li>
           </ul>
           <p class="summary">Three AI apps I built run in production at the company: IT service desk, expenses and risk analysis. I also run an internal AI chat that answers from documents. I built a system that detects objects in camera video and reads licence plates. Every number comes with its measurement method.</p>
           <p class="summary summary-tech">Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp, computer vision on <span class="nowrap">RF-DETR</span> and R&amp;D work. I write Python and Rust.</p>
@@ -133,14 +133,14 @@
       </div>
     </div>
 
-    <section aria-labelledby="how" data-label="How I work">
+    <section aria-labelledby="how">
       <h2 id="how">How I work</h2>
       <div>
         <ol class="how">
-          <li data-label="Measure first">I measure before I choose: the embedding model by Polish PIRB benchmark scores, model-serving settings by measured speed and GPU memory use.</li>
-          <li data-label="Checks in code">The model proposes, a person approves: an IT ticket or an expense draft goes ahead only after the user confirms it. In the service desk assistant, code also checks the model's output: allowed categories, priority rules, completeness.</li>
-          <li data-label="Port matches the original">I test a rewrite against the original: in differential tests the Rust MCP servers return the same replies as the Python versions, byte for byte.</li>
-          <li data-label="Release with a way back">Every release has a way back: a rollback point, a database backup and a smoke test with production settings.</li>
+          <li>I measure before I choose: the embedding model by Polish PIRB benchmark scores, model-serving settings by measured speed and GPU memory use.</li>
+          <li>The model proposes, a person approves: an IT ticket or an expense draft goes ahead only after the user confirms it. In the service desk assistant, code also checks the model's output: allowed categories, priority rules, completeness.</li>
+          <li>I test a rewrite against the original: in differential tests the Rust MCP servers return the same replies as the Python versions, byte for byte.</li>
+          <li>Every release has a way back: a rollback point, a database backup and a smoke test with production settings.</li>
         </ol>
       </div>
     </section>
@@ -400,7 +400,7 @@
         </div>
       </div>
     </section>
-    <section aria-labelledby="after-hours" data-label="Projects and open source">
+    <section aria-labelledby="after-hours">
       <h2 id="after-hours">Projects and open source</h2>
       <div>
         <p>Outside work, I build my own software and fix the open-source tools I use. Astro and sherpa-onnx merged my changes and the tests I wrote for them.</p>
@@ -429,74 +429,74 @@
         <p><a href="https://tenzanlogic.com/en/voxmill/" class="text-link">Voxmill on tenzanlogic.com</a></p>
         <h3>Open-source contributions and other projects</h3>
         <ul class="oss">
-          <li data-state="merged" data-label="Astro #18660: font preload">
+          <li data-state="merged">
             <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V60"/><path d="M18 14C18 22 42 18 42 26V36C42 44 18 40 18 48"/><circle class="ink dim git-step" cx="18" cy="8" r="2.5" style="--at:.13"/><circle class="ink git-step" cx="42" cy="28" r="3.5" style="--at:.44"/><circle class="ink git-step" cx="42" cy="36" r="3.5" style="--at:.56"/><circle class="ink git-step" cx="18" cy="48" r="4.5" style="--at:.75"/><circle class="git-ring" cx="18" cy="48" r="4.5" style="--at:.75"/><circle class="ink dim git-step" cx="18" cy="56" r="2.5" style="--at:.88"/></svg></span>
             <p class="row-head"><a href="https://github.com/withastro/astro/pull/18660" class="text-link">Astro #18660</a> <span class="pr-state">merged 16 Nov 2026</span></p>
             <p>I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.</p>
           </li>
-          <li data-state="merged" data-label="sherpa-onnx #4171: progress">
+          <li data-state="merged">
             <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V60"/><path d="M18 14C18 22 42 18 42 26V36C42 44 18 40 18 48"/><circle class="ink dim git-step" cx="18" cy="8" r="2.5" style="--at:.13"/><circle class="ink git-step" cx="42" cy="28" r="3.5" style="--at:.44"/><circle class="ink git-step" cx="42" cy="36" r="3.5" style="--at:.56"/><circle class="ink git-step" cx="18" cy="48" r="4.5" style="--at:.75"/><circle class="git-ring" cx="18" cy="48" r="4.5" style="--at:.75"/><circle class="ink dim git-step" cx="18" cy="56" r="2.5" style="--at:.88"/></svg></span>
             <p class="row-head"><a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171" class="text-link">sherpa-onnx #4171</a> <span class="pr-state">merged 27 Nov 2026</span></p>
             <p>I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, my app showed no progress on an hour-long recording until the analysis ended. The project merged the change with a test.</p>
           </li>
-          <li data-state="open" data-label="num2words #697: ordinals">
+          <li data-state="open">
             <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V60"/><path d="M18 14C18 22 42 18 42 26V40"/><path class="dim git-pending" d="M42 48C42 54 18 52 18 58"/><circle class="ink dim git-step" cx="18" cy="8" r="2.5" style="--at:.13"/><circle class="ink git-step" cx="42" cy="28" r="3.5" style="--at:.44"/><circle class="ink git-step" cx="42" cy="36" r="3.5" style="--at:.56"/><circle class="git-head git-step" cx="42" cy="44" r="4" style="--at:.69"/><circle class="git-pulse" cx="42" cy="44" r="4"/></svg></span>
             <p class="row-head"><a href="https://github.com/savoirfairelinux/num2words/pull/697" class="text-link">num2words #697</a> <span class="pr-state">open, awaiting review</span></p>
             <p>In a library that turns numbers into words, Polish ordinals such as 110,000 raised an error and 121,000 came out in a wrong form. The fix builds the correct compound form and adds regression tests.</p>
           </li>
-          <li data-state="open" data-label="pyhdf #89: little-endian">
+          <li data-state="open">
             <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V60"/><path d="M18 14C18 22 42 18 42 26V40"/><path class="dim git-pending" d="M42 48C42 54 18 52 18 58"/><circle class="ink dim git-step" cx="18" cy="8" r="2.5" style="--at:.13"/><circle class="ink git-step" cx="42" cy="28" r="3.5" style="--at:.44"/><circle class="ink git-step" cx="42" cy="36" r="3.5" style="--at:.56"/><circle class="git-head git-step" cx="42" cy="44" r="4" style="--at:.69"/><circle class="git-pulse" cx="42" cy="44" r="4"/></svg></span>
             <p class="row-head"><a href="https://github.com/fhs/pyhdf/pull/89" class="text-link">pyhdf #89</a> <span class="pr-state">open, awaiting review</span></p>
             <p>The pyhdf library for HDF4 files refused to read or write numeric SDS datasets when their type carried the little-endian flag. The fix clears that flag when it picks the buffer type, and adds tests.</p>
           </li>
-          <li data-state="comment" data-label="OpenClaw: prompt cache">
+          <li data-state="comment">
             <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V54"/><path class="dim" d="M18 14C18 22 42 18 42 26V36C42 44 18 40 18 48"/><path class="git-tie" d="M50 21L44.5 27"/><rect class="ink git-step" x="48" y="11" width="11" height="9" style="--at:.24"/><circle class="ink dim git-step" cx="42" cy="30" r="3" style="--at:.47"/><circle class="ink git-step" cx="18" cy="48" r="4.5" style="--at:.75"/><circle class="git-ring" cx="18" cy="48" r="4.5" style="--at:.75"/><path class="git-step" d="M11 54H22L25 57L22 60H11Z" style="--at:.9"/></svg></span>
             <p class="row-head"><a href="https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337" class="text-link">OpenClaw #127562</a> <span class="pr-state">issue comment</span></p>
             <p>In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. Another contributor wrote that fix. It shipped in release 2026.10.5, whose notes thank the author, me and one other person.</p>
           </li>
         </ul>
         <ul class="projects">
-          <li data-label="KSeF Guard: deadlines">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-deadline" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M4 50H60M10 47V53M18 47V53M26 47V53M34 47V53M42 47V53"/><g class="t d-doc"><path d="M6 8H20V30H6Z"/><path class="dim" d="M9 14H17M9 18H17M9 22H14"/></g><rect class="ink dim tl d-span" x="10" y="42" width="42" height="3"/><path class="d-flag" d="M52 34V54M52 34H60L57.5 37.5L60 41H52"/><rect class="ink d-sent" x="7.5" y="47.5" width="5" height="5"/><path class="d-ok" d="M31 39L33.5 41.5L38 36.5"/><g class="t d-proof"><path d="M38 6H54V30H38Z"/><path class="dim" d="M41 11H51M41 15H48"/><circle cx="46" cy="23" r="3.5"/></g></svg></span>
             <p class="row-head"><a href="https://tenzanlogic.com/ksefguard/" class="text-link">KSeF Guard</a> <span class="period">2026</span></p>
             <p>A register of invoices issued outside KSeF, Poland's e-invoicing system. It counts the legal deadline for sending each invoice in business days, holidays included, and produces a PDF proof that the deadline was met. Invoice data stays in the browser.</p>
           </li>
-          <li data-label="Ask: RAG with citations">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-ask" viewBox="0 0 64 64" focusable="false"><path d="M6 8H30V56H6Z"/><path class="dim" d="M10 16H26M10 22H26M10 28H26M10 34H26M10 40H26M10 46H20"/><rect class="ink tl q-hl" x="10" y="26.5" width="16" height="3"/><path class="q-link" d="M28 28H40"/><path d="M40 14H58V44H40Z"/><rect class="ink tl q-a1" x="43.5" y="19" width="11" height="2.5"/><rect class="ink tl q-a2" x="43.5" y="25" width="8" height="2.5"/><rect class="ink tl q-a3" x="43.5" y="31" width="10" height="2.5"/><rect class="ink t q-tag" x="43.5" y="37" width="4" height="3.5"/></svg></span>
             <p class="row-head"><a href="https://tenzanlogic.com/desk/en/ask/" class="text-link">Ask</a> <span class="period">2026</span></p>
             <p>Answers questions in Polish and English about a fictional company's documents. It quotes a sentence, links the PDF page it came from and refuses when the evidence is too thin. Search runs in the browser.</p>
           </li>
-          <li data-label="TinyServe: an LLM on WebGPU">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-tokens" viewBox="0 0 64 64" focusable="false"><rect class="ink tb tk-b1 dim" x="50.5" y="26" width="3" height="8"/><rect class="ink tb tk-b2 dim" x="55" y="16" width="3" height="18"/><rect class="ink tb tk-b3 dim" x="59.5" y="22" width="3" height="12"/><rect class="ink tb tk-pick" x="55" y="16" width="3" height="18"/><rect class="ink tl tk-c1" x="4" y="40" width="9" height="12"/><rect class="ink tl tk-c2" x="16" y="40" width="9" height="12"/><rect class="ink tl tk-c3" x="28" y="40" width="9" height="12"/><rect class="ink tl tk-c4" x="40" y="40" width="9" height="12"/><rect class="ink tl tk-c5" x="52" y="40" width="9" height="12"/></svg></span>
             <p class="row-head"><a href="https://tinyserve.tenzanlogic.com/tinyserve/" class="text-link">TinyServe</a> <span class="period">2026</span></p>
             <p>A small language model runs in the browser on the graphics card (WebGPU), with no server. Seven views show what the model does at each token, including prefill against decode, the KV cache and speculative decoding.</p>
           </li>
-          <li data-label="Paste Shield: PII redaction">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-redact" viewBox="0 0 64 64" focusable="false"><path class="dim p-line" d="M6 14H58M6 26H52M6 38H58M6 50H40"/><rect class="ink tl p1" x="20" y="10.5" width="18" height="7"/><rect class="ink tl p2" x="30" y="22.5" width="22" height="7"/><rect class="ink tl p3" x="6" y="46.5" width="20" height="7"/></svg></span>
             <p class="row-head"><a href="https://tenzanlogic.com/paste-shield/" class="text-link">Paste Shield</a> <span class="period">2026</span></p>
             <p>It replaces names, email addresses, numbers, API keys and passwords with labels before you paste a text into a chatbot, then puts the real values back into the reply. The AI model runs in the browser, and the text never leaves the tab.</p>
           </li>
-          <li data-label="AstrOS: orbits on the GPU">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-orbit" viewBox="0 0 64 64" focusable="false"><ellipse class="dim" cx="32" cy="32" rx="26" ry="10" transform="rotate(-24 32 32)"/><ellipse class="dim" cx="32" cy="32" rx="22" ry="8" transform="rotate(34 32 32)"/><circle class="dim" cx="32" cy="32" r="13"/><circle class="ink" cx="32" cy="32" r="4"/><ellipse class="sat o1" cx="32" cy="32" rx="26" ry="10" transform="rotate(-24 32 32)"/><ellipse class="sat o2" cx="32" cy="32" rx="22" ry="8" transform="rotate(34 32 32)"/><circle class="sat o3" cx="32" cy="32" r="13"/></svg></span>
             <p class="row-head"><a href="https://tenzanlogic.com/astros/" class="text-link">AstrOS</a> <span class="period">2026</span></p>
             <p>A Rust engine computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser. Of these, 16,738 are real objects from the CelesTrak catalogue (October 2026); the rest are generated.</p>
           </li>
-          <li data-label="hdfour: HDF4 reader in Rust">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-reader" viewBox="0 0 64 64" focusable="false"><path d="M6 8H22L28 14V56H6ZM22 8V14H28"/><path class="dim" d="M10 20H24M10 27H24M10 34H24M10 48H24"/><path d="M14 38.5L19 43.5M19 38.5L14 43.5"/><path class="r-scan" d="M3 20H31"/><g class="ink tl r1"><rect x="36" y="17" width="9" height="6"/><rect x="47" y="17" width="9" height="6"/></g><g class="ink tl r2"><rect x="36" y="24" width="9" height="6"/><rect x="47" y="24" width="9" height="6"/></g><g class="ink tl r3"><rect x="36" y="31" width="9" height="6"/><rect x="47" y="31" width="9" height="6"/></g><g class="tl r4"><rect class="r-err" x="36" y="38" width="20" height="6"/><path d="M46 39.4V41.2"/><circle class="ink" cx="46" cy="42.6" r=".7"/></g><g class="ink tl r5"><rect x="36" y="45" width="9" height="6"/><rect x="47" y="45" width="9" height="6"/></g></svg></span>
             <p class="row-head"><a href="https://github.com/NetBr3ak/hdfour" class="text-link">hdfour</a> <span class="period">2026</span></p>
             <p>I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. NASA publishes some satellite data in these formats. Golden tests compare every value with the HDF4 C library, byte for byte. Release v0.1.0, work in progress.</p>
           </li>
-          <li data-label="BETON: checks after AI edits">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-checks" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M6 10H31"/><path class="tl b-edit" d="M34 10H47"/><path d="M51 5V15"/><path class="dim" d="M6 26H28M6 39H22M6 52H26"/><rect x="35" y="20" width="13" height="12"/><rect x="35" y="33" width="13" height="12"/><rect x="35" y="46" width="13" height="12"/><path class="k1" d="M38 26.5L40.5 29L45 23.5"/><path class="k2" d="M38 39.5L40.5 42L45 36.5"/><path class="t b-no" d="M38.5 49.5L44.5 55.5M44.5 49.5L38.5 55.5"/><path class="k3" d="M38 52.5L40.5 55L45 49.5"/><path class="dim b-back" d="M48 52H57V10H54.5M56.5 7.5L54 10L56.5 12.5"/></svg></span>
             <p class="row-head"><a href="https://github.com/NetBr3ak/beton" class="text-link">BETON</a> <span class="period">2026</span></p>
             <p>I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change. It also rejects shortcuts such as noqa comments and skipped tests.</p>
           </li>
-          <li data-label="Release Field Skills">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-release" viewBox="0 0 64 64" focusable="false"><path d="M6 7H20V21H6ZM13 10V17M10 14.5L13 17.5L16 14.5"/><rect class="ink" x="6" y="29" width="14" height="2"/><rect class="ink" x="6" y="34" width="14" height="2"/><path d="M6 43H15L20 48V57H6ZM15 43V48H20"/><path class="dim tl rl-s1" d="M26 14H44"/><path class="dim tl rl-s2" d="M26 32H44"/><path class="dim tl rl-s3" d="M26 50H44"/><path class="rl-v1" d="M50 14L53.5 17.5L59 10.5"/><path class="rl-v2" d="M50 32L53.5 35.5L59 28.5"/><path class="rl-v3" d="M50 50L53.5 53.5L59 46.5"/></svg></span>
             <p class="row-head"><a href="https://github.com/NetBr3ak/release-field-skills" class="text-link">Release Field Skills</a> <span class="period">2026</span></p>
             <p>Three agent skills for release time. They check whether the shipped build installs, whether a published number describes the shipped program, and whether an older client or an existing file still works.</p>
           </li>
-          <li data-label="Millwright: shop-floor sim">
+          <li>
             <span class="row-glyph" aria-hidden="true"><svg class="glyph g-schedule" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M14 12H60M14 26H60M14 40H60M14 54H60"/><path d="M4 9H10V15H4ZM4 23H10V29H4ZM4 37H10V43H4ZM4 51H10V57H4Z"/><rect class="ink" x="16" y="9" width="16" height="6"/><rect class="ink" x="16" y="23" width="10" height="6"/><rect class="ink" x="16" y="37" width="8" height="6"/><rect class="ink" x="16" y="51" width="12" height="6"/><path class="t m-down" d="M2 35L12 45M12 35L2 45"/><path class="dim m-path" d="M40 44.5V49.5"/><rect class="ink m-order" x="30" y="51" width="12" height="6"/></svg></span>
             <p class="row-head"><a href="https://tenzanlogic.com/millwright/" class="text-link">Millwright</a> <span class="period">2025</span></p>
             <p>A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE, the share of machine time that turns into good parts.</p>
@@ -504,7 +504,7 @@
         </ul>
       </div>
     </section>
-    <section aria-labelledby="research" data-label="HSPMN: research code">
+    <section aria-labelledby="research">
       <h2 id="research">Research</h2>
       <div>
         <h3>HSPMN: hybrid language models, 2026</h3>
@@ -512,23 +512,23 @@
         <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN on GitHub</a></p>
       </div>
     </section>
-    <section aria-labelledby="education" data-label="Education on a timeline">
+    <section aria-labelledby="education">
       <h2 id="education">Education</h2>
       <div>
         <ol class="edu">
-          <li class="edu-item" data-kind="programme" data-ongoing data-label="International Management">
+          <li class="edu-item" data-kind="programme" data-ongoing>
             <time class="edu-date" datetime="2026-10">Oct 2026, in progress</time>
             <p>I started a part-time master’s programme in International Management at Krakow University of Economics in October 2026.</p>
           </li>
-          <li class="edu-item" data-kind="programme" data-label="CS and Econometrics">
+          <li class="edu-item" data-kind="programme">
             <time class="edu-date" datetime="2025-02">Oct 2021–Feb 2025</time>
             <p>I graduated in Computer Science and Econometrics from Andrzej Frycz Modrzewski Krakow University in February 2025. I earned an engineering degree with a specialisation in information security.</p>
           </li>
-          <li class="edu-item" data-kind="certificate" data-label="Cisco Ethical Hacker">
+          <li class="edu-item" data-kind="certificate">
             <time class="edu-date" datetime="2024-11">Nov 2024</time>
             <p>I earned the Cisco Ethical Hacker certificate in November 2024.</p>
           </li>
-          <li class="edu-item" data-kind="award" data-label="Proggy-Buggy: Superheroes">
+          <li class="edu-item" data-kind="award">
             <time class="edu-date" datetime="2024">2024</time>
             <p>In 2024, I wrote the shortest correct solution in the Superheroes tier of DataArt’s Proggy-Buggy contest.</p>
           </li>
@@ -538,7 +538,7 @@
         </ol>
       </div>
     </section>
-    <section aria-labelledby="contact" data-label="Contact: email">
+    <section aria-labelledby="contact">
       <h2 id="contact">Contact</h2>
       <div>
         <p>Write to me about AI systems, RAG, computer vision or local inference.</p>
