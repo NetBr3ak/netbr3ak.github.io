@@ -9,8 +9,8 @@
   --stage: light-dark(#e8e8e6, #252524);
   --text: light-dark(#191919, #f1f1ef);
   --text-2: light-dark(#555554, #b4b4b1);
-  --primary: light-dark(#191919, #f1f1ef);
-  --on-primary: light-dark(#fafaf8, #151515);
+  --primary: light-dark(#191919, #252524);
+  --on-primary: light-dark(#fafaf8, #f1f1ef);
   --rule: light-dark(#c7c7c3, #454543);
   --leading: 1.55;
 
@@ -425,11 +425,11 @@ li::marker {
   margin-top: 0.4rem;
 }
 
-/* Each item is a figure and its text: the figure above on phones, beside the text from 48rem. */
+/* Each item is a heading, a figure and its text: the figure sits below the heading on phones, beside the text from 48rem. */
 .build > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "fig" "head" "text";
+  grid-template-areas: "head" "fig" "text";
 }
 
 .build h3 {
@@ -443,7 +443,7 @@ li::marker {
 .build .fig {
   grid-area: fig;
   max-width: 28rem;
-  margin-bottom: 1rem;
+  margin-block: 0.75rem 1rem;
 }
 
 @media (min-width: 48rem) {
@@ -460,7 +460,7 @@ li::marker {
 
   .build .fig {
     align-self: center;
-    margin-bottom: 0;
+    margin-block: 0;
   }
 }
 
@@ -631,6 +631,17 @@ section > div > p + h3 {
 
   h2 {
     margin-bottom: 0;
+  }
+
+  /* Between 56rem and 72rem the label column would leave the build text under 20 characters a line: stack the heading above. */
+  @media (max-width: 72rem) {
+    main > section[aria-labelledby="build"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    main > section[aria-labelledby="build"] h2 {
+      margin-bottom: 0.75rem;
+    }
   }
 
   /* Bullets hang in the gutter so item text lines up with the paragraphs. */
