@@ -156,10 +156,14 @@ Research code in PyTorch for an unreviewed draft paper on a model that routes to
 [HSPMN on GitHub](https://github.com/NetBr3ak/hspmn)
 
 ## Education
-- I started a part-time master’s programme in International Management at Krakow University of Economics in October 2026.
-- I graduated in Computer Science and Econometrics from Andrzej Frycz Modrzewski Krakow University in February 2025. I earned an engineering degree with a specialisation in information security.
-- I earned the Cisco Ethical Hacker certificate in November 2024.
-- In 2024, I wrote the shortest correct solution in the Superheroes tier of DataArt’s Proggy-Buggy contest.
+- Oct 2026, in progress
+  I started a part-time master’s programme in International Management at Krakow University of Economics in October 2026.
+- Oct 2021–Feb 2025
+  I graduated in Computer Science and Econometrics from Andrzej Frycz Modrzewski Krakow University in February 2025. I earned an engineering degree with a specialisation in information security.
+- Nov 2024
+  I earned the Cisco Ethical Hacker certificate in November 2024.
+- 2024
+  In 2024, I wrote the shortest correct solution in the Superheroes tier of DataArt’s Proggy-Buggy contest.
 - Polish is my first language. I rate my English at C1.
 
 ## Contact

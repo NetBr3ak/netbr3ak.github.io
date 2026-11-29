@@ -156,10 +156,14 @@ Kod badawczy w PyTorch do nierecenzowanego szkicu artykułu o modelu, który k
 [HSPMN na GitHubie](https://github.com/NetBr3ak/hspmn)
 
 ## Wykształcenie
-- Od października 2026 studiuję zarządzanie międzynarodowe na Uniwersytecie Ekonomicznym w Krakowie. To niestacjonarne studia magisterskie.
-- W lutym 2025 ukończyłem informatykę i ekonometrię na Uniwersytecie Andrzeja Frycza Modrzewskiego w Krakowie. Uzyskałem tytuł inżyniera. Specjalizowałem się w bezpieczeństwie informacji.
-- W listopadzie 2024 zdobyłem certyfikat Cisco Ethical Hacker.
-- W 2024 roku w konkursie Proggy-Buggy firmy DataArt napisałem najkrótsze poprawne rozwiązanie na poziomie Superheroes.
+- 10.2026, w trakcie
+  Od października 2026 studiuję zarządzanie międzynarodowe na Uniwersytecie Ekonomicznym w Krakowie. To niestacjonarne studia magisterskie.
+- 10.2021–02.2025
+  W lutym 2025 ukończyłem informatykę i ekonometrię na Uniwersytecie Andrzeja Frycza Modrzewskiego w Krakowie. Uzyskałem tytuł inżyniera. Specjalizowałem się w bezpieczeństwie informacji.
+- 11.2024
+  W listopadzie 2024 zdobyłem certyfikat Cisco Ethical Hacker.
+- 2024
+  W 2024 roku w konkursie Proggy-Buggy firmy DataArt napisałem najkrótsze poprawne rozwiązanie na poziomie Superheroes.
 - Polski to mój język ojczysty. Swój angielski oceniam na poziomie C1.
 
 ## Kontakt

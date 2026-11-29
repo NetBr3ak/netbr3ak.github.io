@@ -598,15 +598,9 @@ section > div > p + h3 {
 }
 
 .facts > div,
-:is(.projects, .oss) > li,
-.education li {
+:is(.projects, .oss) > li {
   padding-block: 0.65rem;
   border-top: 1px solid var(--rule);
-}
-
-.education li:first-child {
-  padding-top: 0;
-  border-top: 0;
 }
 
 .facts dt,
@@ -615,8 +609,7 @@ section > div > p + h3 {
 }
 
 .projects,
-.oss,
-.education {
+.oss {
   padding: 0;
   list-style: none;
 }
@@ -627,8 +620,7 @@ section > div > p + h3 {
   min-height: 44px;
 }
 
-:is(.projects, .oss) > li + li,
-.education li + li {
+:is(.projects, .oss) > li + li {
   margin-top: 0;
 }
 
@@ -683,6 +675,108 @@ section > div > p + h3 {
     --glyph: 4.5rem;
     grid-template-areas: "glyph head" "glyph text";
     column-gap: 1.25rem;
+  }
+}
+
+/* Education: a spine with one node per dated item. Filled square: finished programme, hollow: still running, diamond:
+   certificate or award. The sentences carry every fact; the spine and nodes only draw their order. */
+.edu {
+  --spine: 0.375rem;
+  --node: 12px;
+  --node-top: 0.2rem;
+  --dim: color-mix(in srgb, currentColor 35%, transparent);
+  max-width: 70ch;
+  padding: 0;
+  list-style: none;
+}
+
+.edu-item {
+  position: relative;
+  padding: 0 0 1.75rem calc(var(--spine) + 1.5rem);
+}
+
+.edu-item + .edu-item {
+  margin-top: 0;
+}
+
+.edu-item::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  left: calc(var(--spine) - var(--node) / 2);
+  top: var(--node-top);
+  width: var(--node);
+  height: var(--node);
+  background: currentColor;
+}
+
+.edu-item:is([data-kind="certificate"], [data-kind="award"])::before {
+  rotate: 45deg;
+  scale: 0.85;
+}
+
+.edu-item[data-ongoing]::before {
+  border: 1.5px solid currentColor;
+  background: var(--bg);
+}
+
+/* The segment down to the next node. */
+.edu-item::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--spine) - 0.5px);
+  top: calc(var(--node-top) + var(--node) + 4px);
+  bottom: 0;
+  width: 1px;
+  background: var(--dim);
+  transform-origin: top;
+}
+
+.edu-item:is(:last-child, :has(+ [data-kind="language"]))::after,
+.edu-item[data-kind="language"]::before {
+  content: none;
+}
+
+.edu-item[data-kind="language"] {
+  padding-block-start: 0.5rem;
+}
+
+.edu-date {
+  display: block;
+  color: var(--text-2);
+  font: 400 0.8125rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pulse ring of the running programme; the item is its containing block. */
+.edu-item[data-ongoing] .edu-date::before {
+  content: "";
+  position: absolute;
+  box-sizing: border-box;
+  left: calc(var(--spine) - var(--node) / 2);
+  top: var(--node-top);
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid currentColor;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .edu-item[data-ongoing] .edu-date::before {
+    animation: edu-pulse 2.4s var(--ease) infinite;
+  }
+}
+
+@keyframes edu-pulse {
+  0% {
+    opacity: 0.8;
+    scale: 1;
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    scale: 2.2;
   }
 }
 
@@ -985,6 +1079,35 @@ section > div > p + h3 {
       animation: git-ring linear both;
       animation-timeline: --row;
       animation-range: cover 24% cover 36%;
+    }
+
+    /* Education: each node lands as its item scrolls in, the segment to the next node is drawn as the item passes. */
+    @keyframes edu-node {
+      from {
+        scale: 0;
+      }
+    }
+
+    @keyframes edu-seg {
+      from {
+        scale: 1 0;
+      }
+    }
+
+    .edu-item {
+      view-timeline: --edu block;
+    }
+
+    .edu-item::before {
+      animation: edu-node linear both;
+      animation-timeline: --edu;
+      animation-range: cover 10% cover 16%;
+    }
+
+    .edu-item::after {
+      animation: edu-seg linear both;
+      animation-timeline: --edu;
+      animation-range: cover 14% cover 45%;
     }
 
     /* Difference blend: white on the dark band shows light, white on paper shows dark. */
