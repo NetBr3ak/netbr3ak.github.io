@@ -685,6 +685,12 @@ section > div > p + :is(h3, .project-head) {
   min-width: 0;
 }
 
+.projects .row-head .text-link::after {
+  content: "↗" / "";
+  margin-inline-start: 0.2em;
+  font-size: 0.55em;
+}
+
 .pr-state {
   display: inline-block;
   max-width: 100%;
