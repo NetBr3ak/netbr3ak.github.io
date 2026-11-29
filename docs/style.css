@@ -909,9 +909,11 @@ section > div > p + :is(h3, .project-head) {
     column-gap: 2rem;
   }
 
+  /* A row stretched to its taller neighbour keeps its content at the top. */
   .projects > li {
     --glyph: 3.5rem;
     grid-template-areas: "glyph head" "text text";
+    align-content: start;
     column-gap: 0.9rem;
   }
 
