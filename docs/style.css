@@ -440,7 +440,7 @@ main > section:last-of-type {
   color: var(--on-primary);
 }
 
-main > section:last-of-type a[href^="mailto:"] {
+main > section:last-of-type .text-link[href^="mailto:"] {
   font-size: clamp(1.25rem, 0.9rem + 2vw, 2.5rem);
   font-weight: 700;
   letter-spacing: -0.02em;
