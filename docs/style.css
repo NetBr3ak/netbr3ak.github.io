@@ -1105,10 +1105,11 @@ section > div > p + :is(h3, .project-head) {
         view-timeline: --build;
       }
 
+      /* On a phone the pin sticks lower (see below), which would shorten the hold by the same distance; the track grows to keep it. */
       .build > div::after {
         content: "";
         display: block;
-        block-size: 65svh;
+        block-size: calc(65svh + max(0px, 50svh - 19rem));
       }
 
       /* On a phone the stage is centred in the screen, so the spare height splits above and below the figure. */
@@ -1141,6 +1142,10 @@ section > div > p + :is(h3, .project-head) {
       }
 
       @media (min-width: 48rem) {
+        .build > div::after {
+          block-size: 65svh;
+        }
+
         /* The pin is 16 to 19rem tall here, so this centres it within about 1rem. */
         .build .pin {
           top: calc(50svh - 9rem);
