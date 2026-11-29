@@ -121,33 +121,33 @@ Dostępność
 Program wydałem we wrześniu 2026 roku.
 [Voxmill na tenzanlogic.com](https://tenzanlogic.com/voxmill/)
 ### Wkład w open source i inne projekty
-- [Astro #18660](https://github.com/withastro/astro/pull/18660), przyjęte 16.11.2026
+- [Astro #18660](https://github.com/withastro/astro/pull/18660) przyjęte 16.11.2026
   Odtworzyłem błąd ładowania fontu zmiennego dla zakresu grubości. Projekt Astro przyjął moją poprawkę i test, który wykrywa powrót błędu.
-- [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171), przyjęte 27.11.2026
+- [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) przyjęte 27.11.2026
   Dodałem do API w Ruście informację o postępie przy oznaczaniu mówców (kto mówił kiedy). Wcześniej przy godzinnym nagraniu mój program do końca analizy nie pokazywał postępu. Projekt przyjął zmianę razem z testem.
-- [num2words #697](https://github.com/savoirfairelinux/num2words/pull/697), otwarte, czeka na przegląd
+- [num2words #697](https://github.com/savoirfairelinux/num2words/pull/697) otwarte, czeka na przegląd
   W bibliotece, która zamienia liczby na słowa, polskie liczebniki porządkowe, takie jak 110 000, kończyły się błędem, a dla 121 000 powstawała zła forma. Poprawka buduje poprawną formę złożoną i dodaje testy regresji.
-- [pyhdf #89](https://github.com/fhs/pyhdf/pull/89), otwarte, czeka na przegląd
+- [pyhdf #89](https://github.com/fhs/pyhdf/pull/89) otwarte, czeka na przegląd
   Biblioteka pyhdf do plików HDF4 odrzucała odczyt i zapis liczbowych zbiorów danych SDS, gdy ich typ miał flagę little-endian. Poprawka pomija tę flagę przy wyborze typu bufora i dodaje testy.
-- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337), komentarz w zgłoszeniu
+- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) komentarz w zgłoszeniu
   W zgłoszeniu o tym, dlaczego zapytania do Amazon Bedrock nie trafiały w pamięć podręczną promptów, opisałem, które zmiany w zapytaniu ją unieważniają i ile kosztuje każde chybienie. Poparłem sortowanie narzędzi po nazwie. Tę poprawkę napisał ktoś inny. Weszła do wydania 2026.10.5, a notatki wydania dziękują jej autorowi, mnie i jeszcze jednej osobie.
-- [KSeF Guard](https://tenzanlogic.com/ksefguard/), 2026
+- [KSeF Guard](https://tenzanlogic.com/ksefguard/) 2026
   Rejestr faktur wystawionych poza KSeF. Liczy ustawowy termin dosłania każdej faktury w dniach roboczych, z uwzględnieniem świąt, i tworzy PDF z dowodem dotrzymania terminu. Dane faktur zostają w przeglądarce.
-- [Ask](https://tenzanlogic.com/desk/ask/), 2026
+- [Ask](https://tenzanlogic.com/desk/ask/) 2026
   Odpowiada po polsku i angielsku na pytania o dokumenty fikcyjnej firmy. Cytuje zdanie, podaje stronę PDF, z której pochodzi, i odmawia, gdy dowodów jest za mało. Wyszukiwanie działa w przeglądarce.
-- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/), 2026
+- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/) 2026
   Mały model językowy działa w przeglądarce na karcie graficznej (WebGPU), bez serwera. Siedem widoków pokazuje, co model robi przy każdym tokenie, w tym prefill i decode, pamięć podręczną KV i dekodowanie spekulatywne.
-- [Paste Shield](https://tenzanlogic.com/paste-shield/), 2026
+- [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   Zamienia imiona, adresy e-mail, numery, klucze API i hasła na etykiety, zanim wkleisz tekst do czatbota, a potem wstawia prawdziwe wartości z powrotem do odpowiedzi. Model AI działa w przeglądarce i tekst nie opuszcza karty.
-- [AstrOS](https://tenzanlogic.com/astros/), 2026
+- [AstrOS](https://tenzanlogic.com/astros/) 2026
   Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz. Spośród nich 16 738 to prawdziwe obiekty z katalogu CelesTrak (październik 2026), a reszta jest wygenerowana.
-- [hdfour](https://github.com/NetBr3ak/hdfour), 2026
+- [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2 z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy podają mu losowe i celowo uszkodzone pliki: ma wtedy zgłosić błąd, a nie ulec awarii. Prace trwają.
-- [BETON](https://github.com/NetBr3ak/beton), 2026
+- [BETON](https://github.com/NetBr3ak/beton) 2026
   Napisałem wtyczkę do Claude Code. Po edycji uruchamia zainstalowane lintery, kontrolę typów i powiązane testy. W Pythonie śledzi lokalne importy, żeby znaleźć testy związane ze zmianą. Odrzuca też obejścia, np. komentarze noqa i pominięte testy.
-- [Release Field Skills](https://github.com/NetBr3ak/release-field-skills), 2026
+- [Release Field Skills](https://github.com/NetBr3ak/release-field-skills) 2026
   Trzy umiejętności (skills) dla agentów AI na czas wydania. Sprawdzają, czy wydaną wersję da się zainstalować, czy opublikowana liczba opisuje wydany program i czy starsza wersja klienta oraz istniejące pliki nadal działają.
-- [Millwright](https://tenzanlogic.com/millwright/), 2025
+- [Millwright](https://tenzanlogic.com/millwright/) 2025
   Symulator hali produkcyjnej w przeglądarce. Osiem maszyn przyjmuje zlecenia, psuje się i wraca do pracy, a algorytm planowania przydziela kolejne zlecenia. Pulpity liczą OEE, czyli udział czasu pracy maszyn, który daje dobre wyroby.
 
 ## Badania

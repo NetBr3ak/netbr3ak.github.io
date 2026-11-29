@@ -121,33 +121,33 @@ Availability
 I released the app in September 2026.
 [Voxmill on tenzanlogic.com](https://tenzanlogic.com/en/voxmill/)
 ### Open-source contributions and other projects
-- [Astro #18660](https://github.com/withastro/astro/pull/18660), merged 16 Nov 2026
+- [Astro #18660](https://github.com/withastro/astro/pull/18660) merged 16 Nov 2026
   I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.
-- [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171), merged 27 Nov 2026
+- [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) merged 27 Nov 2026
   I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, my app showed no progress on an hour-long recording until the analysis ended. The project merged the change with a test.
-- [num2words #697](https://github.com/savoirfairelinux/num2words/pull/697), open, awaiting review
+- [num2words #697](https://github.com/savoirfairelinux/num2words/pull/697) open, awaiting review
   In a library that turns numbers into words, Polish ordinals such as 110,000 raised an error and 121,000 came out in a wrong form. The fix builds the correct compound form and adds regression tests.
-- [pyhdf #89](https://github.com/fhs/pyhdf/pull/89), open, awaiting review
+- [pyhdf #89](https://github.com/fhs/pyhdf/pull/89) open, awaiting review
   The pyhdf library for HDF4 files refused to read or write numeric SDS datasets when their type carried the little-endian flag. The fix clears that flag when it picks the buffer type, and adds tests.
-- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337), issue comment
+- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) issue comment
   In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. Another contributor wrote that fix. It shipped in release 2026.10.5, whose notes thank the author, me and one other person.
-- [KSeF Guard](https://tenzanlogic.com/ksefguard/), 2026
+- [KSeF Guard](https://tenzanlogic.com/ksefguard/) 2026
   A register of invoices issued outside KSeF, Poland's e-invoicing system. It counts the legal deadline for sending each invoice in business days, holidays included, and produces a PDF proof that the deadline was met. Invoice data stays in the browser.
-- [Ask](https://tenzanlogic.com/desk/en/ask/), 2026
+- [Ask](https://tenzanlogic.com/desk/en/ask/) 2026
   Answers questions in Polish and English about a fictional company's documents. It quotes a sentence, links the PDF page it came from and refuses when the evidence is too thin. Search runs in the browser.
-- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/), 2026
+- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/) 2026
   A small language model runs in the browser on the graphics card (WebGPU), with no server. Seven views show what the model does at each token, including prefill against decode, the KV cache and speculative decoding.
-- [Paste Shield](https://tenzanlogic.com/paste-shield/), 2026
+- [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   It replaces names, email addresses, numbers, API keys and passwords with labels before you paste a text into a chatbot, then puts the real values back into the reply. The AI model runs in the browser, and the text never leaves the tab.
-- [AstrOS](https://tenzanlogic.com/astros/), 2026
+- [AstrOS](https://tenzanlogic.com/astros/) 2026
   A Rust engine computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser. Of these, 16,738 are real objects from the CelesTrak catalogue (October 2026); the rest are generated.
-- [hdfour](https://github.com/NetBr3ak/hdfour), 2026
+- [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. NASA publishes some satellite data in these formats. Tests feed it random and deliberately corrupted files, and it must report an error instead of crashing. Work is ongoing.
-- [BETON](https://github.com/NetBr3ak/beton), 2026
+- [BETON](https://github.com/NetBr3ak/beton) 2026
   I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change. It also rejects shortcuts such as noqa comments and skipped tests.
-- [Release Field Skills](https://github.com/NetBr3ak/release-field-skills), 2026
+- [Release Field Skills](https://github.com/NetBr3ak/release-field-skills) 2026
   Three agent skills for release time. They check whether the shipped build installs, whether a published number describes the shipped program, and whether an older client or an existing file still works.
-- [Millwright](https://tenzanlogic.com/millwright/), 2025
+- [Millwright](https://tenzanlogic.com/millwright/) 2025
   A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE, the share of machine time that turns into good parts.
 
 ## Research

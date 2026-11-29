@@ -598,7 +598,7 @@ section > div > p + h3 {
 }
 
 .facts > div,
-.projects li,
+:is(.projects, .oss) > li,
 .education li {
   padding-block: 0.65rem;
   border-top: 1px solid var(--rule);
@@ -610,18 +610,15 @@ section > div > p + h3 {
 }
 
 .facts dt,
-.projects a {
+:is(.projects, .oss) a {
   font-weight: 700;
 }
 
 .projects,
+.oss,
 .education {
   padding: 0;
   list-style: none;
-}
-
-.projects li {
-  padding-block-start: 0;
 }
 
 .projects strong {
@@ -630,9 +627,63 @@ section > div > p + h3 {
   min-height: 44px;
 }
 
-.projects li + li,
+:is(.projects, .oss) > li + li,
 .education li + li {
   margin-top: 0;
+}
+
+/* Open-source and project rows: a square glyph tile beside the name; the text carries every fact. */
+:is(.projects, .oss) > li {
+  --glyph: 3.5rem;
+  display: grid;
+  grid-template-columns: var(--glyph) minmax(0, 1fr);
+  grid-template-areas: "glyph head" "text text";
+  column-gap: 0.9rem;
+}
+
+.row-head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.6rem;
+}
+
+:is(.projects, .oss) > li > p:last-child {
+  grid-area: text;
+  margin-top: 0.35rem;
+}
+
+/* The name is a short word on some rows: the 44 px target width would only widen the gap before the year. */
+.row-head .text-link {
+  min-width: 0;
+}
+
+.pr-state {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font: 400 0.8125rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Merged is filled, open is outlined, a comment on someone else's fix is dashed. */
+.oss > li[data-state="merged"] .pr-state {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.oss > li[data-state="comment"] .pr-state {
+  border-style: dashed;
+}
+
+@media (min-width: 48rem) {
+  :is(.projects, .oss) > li {
+    --glyph: 4.5rem;
+    grid-template-areas: "glyph head" "glyph text";
+    column-gap: 1.25rem;
+  }
 }
 
 /* Wide screens: section names hang in a left column. */
@@ -884,6 +935,58 @@ section > div > p + h3 {
       }
     }
 
+    /* Open-source rows: the git graph is drawn as its row scrolls in, a merge pulses once. Without support the finished drawing shows. */
+    @keyframes git-wipe {
+      from {
+        clip-path: inset(0 0 100% 0);
+      }
+
+      to {
+        clip-path: inset(0);
+      }
+    }
+
+    @keyframes git-pop {
+      from {
+        scale: 0;
+      }
+    }
+
+    @keyframes git-ring {
+      0% {
+        opacity: 0.9;
+        scale: 1;
+      }
+
+      100% {
+        opacity: 0;
+        scale: 2.4;
+      }
+    }
+
+    .oss > li {
+      view-timeline: --row block;
+    }
+
+    .oss .git {
+      animation: git-wipe linear both;
+      animation-timeline: --row;
+      animation-range: cover 6% cover 30%;
+    }
+
+    /* Each step lands as the wipe reaches it: --at is its height share in the drawing. */
+    .oss .git-step {
+      animation: git-pop linear both;
+      animation-timeline: --row;
+      animation-range: cover calc(6% + var(--at) * 24%) cover calc(10% + var(--at) * 24%);
+    }
+
+    .oss .git-ring {
+      animation: git-ring linear both;
+      animation-timeline: --row;
+      animation-range: cover 24% cover 36%;
+    }
+
     /* Difference blend: white on the dark band shows light, white on paper shows dark. */
     body::before {
       content: "";
@@ -1082,6 +1185,206 @@ section > div > p + h3 {
 @keyframes proof-b2{0%,28.8%{opacity:0;transform:scaleX(0);animation-timing-function:cubic-bezier(.16,1,.3,1)}28.86%{opacity:1;transform:scaleX(0)}37.2%,93.33%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 }
 
+/* Row glyphs for Projects and open source: 64-unit square drawings inside a square tile.
+   Decorative (the tile is aria-hidden; the row text carries every fact) and language-neutral (no <text>, no <title>),
+   so the same markup serves both pages. The base styles are the finished frame: reduced motion and no script show it.
+   Loops animate only `scale`, `translate`, `opacity`, `clip-path` and one `stroke-dashoffset` (the orbit dots). */
+.row-glyph {
+  grid-area: glyph;
+  align-self: start;
+  display: block;
+  width: var(--glyph);
+  aspect-ratio: 1;
+  padding: 7%;
+  border: 1px solid var(--rule);
+}
+
+.glyph {
+  --dim: color-mix(in srgb, currentColor 35%, transparent);
+  --ez: cubic-bezier(.16, 1, .3, 1);
+  --loop: 7s;
+  --phase: 0s;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.glyph :is(path, rect, circle, ellipse) { vector-effect: non-scaling-stroke; }
+.glyph .dim { stroke: var(--dim); }
+.glyph .ink { fill: currentColor; stroke: none; }
+.glyph .ink.dim { fill: var(--dim); }
+.glyph :is(.t, .tl) { transform-box: fill-box; transform-origin: center; }
+.glyph .tl { transform-origin: left center; }
+
+/* Phases differ row by row, so the loops in one screen never pulse together. */
+.projects > li:nth-child(3n + 2) .glyph { --phase: -2.4s; }
+.projects > li:nth-child(3n) .glyph { --phase: -4.8s; }
+
+/* Orbit (AstrOS): three satellites on their orbits; the inner one is fastest. A zero-length dash with a round cap is the
+   satellite (the Pages hero uses the same trick); its dash lengths are user units, so it opts out of non-scaling-stroke.
+   Gaps are the perimeters (Ramanujan): 26x10 -> 118.76, 22x8 -> 99.45, r13 -> 81.68. */
+.g-orbit .sat { stroke-width: 4.5; vector-effect: none; }
+.g-orbit .o1 { --period: 9s; --to: -118.76; stroke-dasharray: 0 118.76; }
+.g-orbit .o2 { --period: 6s; --to: -132.45; stroke-dasharray: 0 99.45; stroke-dashoffset: -33; }
+.g-orbit .o3 { --period: 3.5s; --to: -135.68; stroke-dasharray: 0 81.68; stroke-dashoffset: -54; }
+
+/* Reader (hdfour): a scan line reads the file row by row, each row becomes cells; the corrupt row becomes an error frame
+   and the rows after it still arrive (an error, not a crash). */
+.g-reader .r-scan { stroke-width: 2; opacity: 0; }
+.g-reader .r-err { stroke-dasharray: 2 2; }
+
+/* Checks (BETON): an edit, then lint, types and tests; the failed test goes back to the code, the next edit passes. */
+.g-checks .b-edit { stroke-width: 3; }
+.g-checks .b-no { opacity: 0; }
+
+/* Deadline (KSeF Guard): a logged invoice, its legal window to the deadline flag, sent inside it, then the proof. */
+.g-deadline .d-sent { translate: 24px 0; }
+
+/* Redact (Paste Shield): text lines, then the sensitive parts are covered one by one. */
+.g-redact .p-line { stroke-width: 3; stroke-linecap: butt; }
+
+/* Schedule (Millwright): machine 3 breaks down, so the incoming order moves to machine 4. */
+.g-schedule { --loop: 8s; }
+.g-schedule .m-path { stroke-dasharray: 2 2; }
+
+/* Tokens (TinyServe): a row of tokens fills one by one; three candidates for the next one, the tallest wins. */
+.g-tokens .tb { transform-box: fill-box; transform-origin: center bottom; }
+
+/* Git (Open source). Upstream is dim, the owner's own work is ink. Hollow head = not merged yet. */
+.git .git-step { transform-box: fill-box; transform-origin: center; }
+.git .git-head { stroke-width: 1.5; }
+.git :is(.git-pending, .git-tie) { stroke-dasharray: 2 3; }
+.git :is(.git-ring, .git-pulse) { opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .g-orbit .sat { animation: g-orbit var(--period) linear var(--phase) infinite; }
+
+  .g-reader :is(.r-scan, .r1, .r2, .r3, .r4, .r5),
+  .g-checks :is(.b-edit, .k1, .k2, .k3, .b-no, .b-back),
+  .g-deadline :is(.d-doc, .d-span, .d-flag, .d-sent, .d-ok, .d-proof),
+  .g-redact :is(.p1, .p2, .p3),
+  .g-schedule :is(.m-order, .m-down, .m-path) {
+    animation: var(--loop) var(--ez) var(--phase) infinite;
+  }
+  .g-reader .r-scan { animation-name: r-scan; animation-timing-function: linear; }
+  .g-reader .r1 { animation-name: r1; }
+  .g-reader .r2 { animation-name: r2; }
+  .g-reader .r3 { animation-name: r3; }
+  .g-reader .r4 { animation-name: r4; }
+  .g-reader .r5 { animation-name: r5; }
+  .g-checks .b-edit { animation-name: b-edit; }
+  .g-checks .k1 { animation-name: k1; }
+  .g-checks .k2 { animation-name: k2; }
+  .g-checks .k3 { animation-name: k3; }
+  .g-checks .b-no { animation-name: b-no; }
+  .g-checks .b-back { animation-name: b-back; }
+  .g-deadline .d-doc { animation-name: d-doc; }
+  .g-deadline .d-span { animation-name: d-span; }
+  .g-deadline .d-flag { animation-name: d-flag; }
+  .g-deadline .d-sent { animation-name: d-sent; }
+  .g-deadline .d-ok { animation-name: d-ok; }
+  .g-deadline .d-proof { animation-name: d-proof; }
+  .g-redact .p1 { animation-name: p1; }
+  .g-redact .p2 { animation-name: p2; }
+  .g-redact .p3 { animation-name: p3; }
+  .g-schedule .m-order { animation-name: m-order; }
+  .g-schedule .m-down { animation-name: m-down; }
+  .g-schedule .m-path { animation-name: m-path; }
+
+  .g-ask :is(.q-hl, .q-link, .q-a1, .q-a2, .q-a3, .q-tag),
+  .g-tokens :is(.tk-b1, .tk-b2, .tk-b3, .tk-pick, .tk-c1, .tk-c2, .tk-c3, .tk-c4, .tk-c5),
+  .g-release :is(.rl-s1, .rl-s2, .rl-s3, .rl-v1, .rl-v2, .rl-v3) {
+    animation: var(--loop) var(--ez) var(--phase) infinite;
+  }
+  .g-ask .q-hl { animation-name: q-hl; }
+  .g-ask .q-link { animation-name: q-link; }
+  .g-ask .q-a1 { animation-name: q-a1; }
+  .g-ask .q-a2 { animation-name: q-a2; }
+  .g-ask .q-a3 { animation-name: q-a3; }
+  .g-ask .q-tag { animation-name: q-tag; }
+  .g-tokens .tk-c1 { animation-name: tk-c1; }
+  .g-tokens .tk-c2 { animation-name: tk-c2; }
+  .g-tokens .tk-c3 { animation-name: tk-c3; }
+  .g-tokens .tk-c4 { animation-name: tk-c4; }
+  .g-tokens .tk-b1 { animation-name: tk-b1; }
+  .g-tokens .tk-b2 { animation-name: tk-b2; }
+  .g-tokens .tk-b3 { animation-name: tk-b3; }
+  .g-tokens .tk-pick { animation-name: tk-pick; }
+  .g-tokens .tk-c5 { animation-name: tk-c5; }
+  .g-release .rl-s1 { animation-name: rl-s1; }
+  .g-release .rl-v1 { animation-name: rl-v1; }
+  .g-release .rl-s2 { animation-name: rl-s2; }
+  .g-release .rl-v2 { animation-name: rl-v2; }
+  .g-release .rl-s3 { animation-name: rl-s3; }
+  .g-release .rl-v3 { animation-name: rl-v3; }
+
+  /* An open pull request keeps pulsing: still waiting. A merged one pulses once, from the scroll-driven rule. */
+  .git .git-pulse { animation: git-pulse 2.4s var(--ez) var(--phase) infinite; }
+}
+
+@keyframes g-orbit { to { stroke-dashoffset: var(--to); } }
+
+/* Scan from y 20 (4%) to y 48 (46%): row y is reached at 4% + 1.5 x (y - 20). */
+@keyframes r-scan { 0% { translate: 0 0; opacity: 0; } 4% { translate: 0 0; opacity: 1; } 46% { translate: 0 28px; opacity: 1; } 52%, 100% { translate: 0 28px; opacity: 0; } }
+@keyframes r1 { 0%, 4% { scale: 0 1; } 8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r2 { 0%, 14.5% { scale: 0 1; } 18.5%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r3 { 0%, 25% { scale: 0 1; } 29%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r4 { 0%, 35.5% { scale: 0 1; } 39.5%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r5 { 0%, 46% { scale: 0 1; } 50%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+
+@keyframes b-edit { 0% { scale: 0 1; } 8%, 46% { scale: 1 1; } 47% { scale: .15 1; } 52%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes k1 { 0%, 12% { clip-path: inset(0 100% 0 0); } 17%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes k2 { 0%, 22% { clip-path: inset(0 100% 0 0); } 27%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes b-no { 0%, 32% { opacity: 0; scale: .4; } 35%, 50% { opacity: 1; scale: 1; } 53%, 100% { opacity: 0; scale: 1; } }
+@keyframes b-back { 0%, 36% { clip-path: inset(100% 0 0 0); } 46%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes k3 { 0%, 54% { clip-path: inset(0 100% 0 0); } 59%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+
+@keyframes d-doc { 0% { scale: .6; opacity: 0; } 6%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+@keyframes d-span { 0%, 10% { scale: 0 1; } 28%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes d-flag { 0%, 26% { opacity: 0; } 30%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-sent { 0%, 32% { translate: 0 0; opacity: 0; } 34% { translate: 0 0; opacity: 1; } 46%, 92% { translate: 24px 0; opacity: 1; } 100% { translate: 24px 0; opacity: 0; } }
+@keyframes d-ok { 0%, 46% { clip-path: inset(0 100% 0 0); } 52%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes d-proof { 0%, 54% { scale: .6; opacity: 0; } 62%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+
+@keyframes p1 { 0%, 8% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes p2 { 0%, 20% { scale: 0 1; } 28%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes p3 { 0%, 32% { scale: 0 1; } 40%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+
+@keyframes m-order { 0% { translate: 22px -14px; opacity: 0; } 4% { opacity: 1; } 20%, 26% { translate: 4px -14px; } 36% { translate: 4px 0; } 44%, 92% { translate: 0 0; opacity: 1; } 100% { translate: 0 0; opacity: 0; } }
+@keyframes m-down { 0%, 18% { opacity: 0; scale: .5; } 22%, 92% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: 1; } }
+@keyframes m-path { 0%, 24% { opacity: 0; } 28%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+@keyframes git-pulse { 0% { opacity: .9; scale: 1; } 70%, 100% { opacity: 0; scale: 2.4; } }
+
+@keyframes q-hl { 0%, 8% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-link { 0%, 18% { clip-path: inset(0 100% 0 0); } 28%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes q-a1 { 0%, 30% { scale: 0 1; } 38%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-a2 { 0%, 36% { scale: 0 1; } 44%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-a3 { 0%, 42% { scale: 0 1; } 50%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-tag { 0%, 52% { scale: 0; } 58%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+
+@keyframes tk-c1 { 0%, 4% { scale: 0 1; } 9%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c2 { 0%, 12% { scale: 0 1; } 17%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c3 { 0%, 20% { scale: 0 1; } 25%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c4 { 0%, 28% { scale: 0 1; } 33%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-b1 { 0%, 38% { scale: 1 0; } 46%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-b2 { 0%, 42% { scale: 1 0; } 50%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-b3 { 0%, 46% { scale: 1 0; } 54%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-pick { 0%, 60% { opacity: 0; } 64%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tk-c5 { 0%, 66% { scale: 0 1; } 72%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+
+@keyframes rl-s1 { 0%, 6% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes rl-v1 { 0%, 16% { clip-path: inset(0 100% 0 0); } 24%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes rl-s2 { 0%, 28% { scale: 0 1; } 38%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes rl-v2 { 0%, 38% { clip-path: inset(0 100% 0 0); } 46%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes rl-s3 { 0%, 50% { scale: 0 1; } 60%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes rl-v3 { 0%, 60% { clip-path: inset(0 100% 0 0); } 68%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+
 @media print {
   :root {
     color-scheme: light;
@@ -1097,6 +1400,7 @@ section > div > p + h3 {
   .topbar,
   .skip,
   .portrait,
+  .row-glyph,
   .orbits,
   .intro .actions {
     display: none;
@@ -1141,6 +1445,10 @@ section > div > p + h3 {
   li,
   .facts > div {
     break-inside: avoid;
+  }
+
+  :is(.projects, .oss) > li {
+    display: block;
   }
 
   .roles ul {
