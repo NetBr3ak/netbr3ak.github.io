@@ -618,9 +618,11 @@ section > div > p + :is(h3, .project-head) {
   gap: 0.9rem;
 }
 
+/* A percentage padding resolves against the container, which is the whole row here, so the 7% is spelled out from the tile size. */
 .project-head .row-glyph {
   flex: none;
   align-self: auto;
+  padding: calc(var(--glyph) * 0.07);
 }
 
 /* With a large default font the name drops under the tile instead of widening the page. */
