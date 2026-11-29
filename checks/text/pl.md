@@ -22,13 +22,13 @@ W [moim demo](https://tenzanlogic.com/desk/ask/) asystent odpowiada na pytanie 
 Schemat wyszukiwania hybrydowego: zapytanie trafia do wyszukiwania po znaczeniu i do BM25, RRF scala wyniki, reranker ustala kolejność, a odpowiedź podaje stronę źródła. umowa serwisowa: termin znaczenie BM25 RRF rerank s. 12
 ### Systemy wizyjne na RF-DETR
 Zbudowałem na RF-DETR system, który analizuje obraz z kamer: wykrywa obiekty, śledzi każdy z nich pod stałym identyfikatorem, klasyfikuje je i odczytuje tablice rejestracyjne.
-Scena wygenerowana komputerowo: dwa pojazdy na drodze są wykrywane, śledzone pod stałym numerem, klasyfikowane, a tablica jednego z nich zostaje odczytana. 0.94 #07 0.91 #12 osobowy dostawczy #07 XX 2026A wykrycie śledzenie klasa tablica Ilustracja: scena wygenerowana komputerowo.
+Scena wygenerowana komputerowo: dwa pojazdy na drodze są wykrywane, śledzone pod stałym numerem, klasyfikowane, a tablica jednego z nich zostaje odczytana. 0.94 #07 0.91 #12 osobowy dostawczy #07 XX 2026A XX 2026A wykrycie śledzenie klasyfikacja tablica Ilustracja: scena wygenerowana komputerowo.
 ### Modele na lokalnym sprzęcie
 Uruchamiam otwarty model językowy lokalnie, na jednej karcie graficznej, bez wysyłania danych do chmury. Dekodowanie spekulatywne w llama.cpp, w którym model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu, podniosło szybkość generowania z 63–75 do 97–122 tokenów na sekundę (pomiar przed zmianą i po niej). Mój program Voxmill zamienia mowę na tekst bez internetu.
-Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp · otwarty model językowy Mod ele dzia łają na jednym G PU 63–75 tok/s dekodowanie spekulatywne Mod ele dzia łają na jednym G PC PU 97–122 tok/s
+Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp, otwarty model językowy zwykłe dekodowanie dekodowanie spekulatywne Mod ele dzia łają na jednym G PU 63–75 tok/s Mod ele dzia łają na jednym G PC PU 97–122 tok/s
 ### Serwery MCP w Ruście
 Serwery MCP dają asystentom AI dostęp do danych firmy tylko do odczytu. Większość z nich przepisałem z Pythona na Rusta, a każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Po strojeniu jeden z serwerów obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia).
-Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadków, a pamięć podręczna podnosi przepustowość z 283 do 427 żądań na sekundę. Python Rust 9f3a…c1 9f3a…c1 4be0…7d 4be0…7d d71c…2a d71c…2a 08ae…f5 08ae…f5 c3b9…06 c3b9…06 97 / 97 bez cache 283 req/s z cache 427 req/s
+Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadków, a pamięć podręczna podnosi przepustowość z 283 do 427 żądań na sekundę. Python Rust bez cache z cache 9f3a…c1 9f3a…c1 4be0…7d 4be0…7d d71c…2a d71c…2a 08ae…f5 08ae…f5 c3b9…06 c3b9…06 97 / 97 283 req/s 427 req/s Test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia
 
 ## Czego używam
 ### LLM i RAG
