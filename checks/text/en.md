@@ -2,7 +2,7 @@ Skip to content
 # Szymon Jędryczko
 Enterprise IT System Analyst
 I build AI applications and measure whether they work.
-I connect language models to company systems: document search, assistants whose drafts a person approves, and models on local hardware. I publish my numbers with the method used to measure them. The open source projects Astro and sherpa-onnx merged my changes.
+I connect language models to company systems: I build document search and assistants whose drafts a person approves, and I run some models on local hardware. I publish my numbers with the method used to measure them. The open source projects Astro and sherpa-onnx merged my changes.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [Email](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
