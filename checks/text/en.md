@@ -12,7 +12,7 @@ At work I combine search by meaning (dense vectors) with keyword search (BM25), 
 Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF fuses the results, a reranker sets the order and the answer cites its source page. service contract: deadline meaning BM25 RRF rerank p. 12
 ### Computer vision on RF-DETR
 I built a vision system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates. For another task I fine-tuned RF-DETR Large on 1,439 images: 77.2% mAP@50 (mean average precision of detection) on 147 test images the model never saw in training.
-Illustration of a computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read. 0.94 #07 0.91 #12 car van #07 XX 2026A detect track class plate Illustration: a computer-generated scene.
+Computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read. 0.94 #07 0.91 #12 car van #07 XX 2026A detect track class plate Illustration: a computer-generated scene.
 ### Models on local hardware
 I run Qwen3.8-27B locally on llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.
 Text generation speed of the Qwen3.8-27B model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp · Qwen3.8-27B Mod els run on one G PU 63–75 tok/s speculative decoding Mod els run on one G PC PU 97–122 tok/s
