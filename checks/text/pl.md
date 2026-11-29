@@ -1,20 +1,20 @@
 Przejdź do treści
 # Szymon Jędryczko
-AI Engineer · LLM, RAG, MCP, wizja komputerowa
+AI Engineer · LLM, RAG, MCP, computer vision
 Tworzę aplikacje AI i mierzę, czy działają.
-Wdrażam aplikacje LLM w produkcji: wyszukiwanie w dokumentach (RAG), serwery MCP i modele uruchamiane lokalnie. Buduję też systemy wizyjne na RF-DETR. Piszę w Pythonie i Ruście, a liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
+Buduję i utrzymuję produkcyjne aplikacje LLM: wyszukiwanie w dokumentach (RAG), serwery MCP i modele uruchamiane lokalnie. Buduję też systemy wizyjne na RF-DETR. Piszę w Pythonie i Ruście, a liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [E-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 ## Co buduję
-### Wyszukiwanie, które nie zgaduje
-Łączę wyszukiwanie po znaczeniu (wektory gęste) ze słowami kluczowymi (BM25), scalam wyniki metodą RRF w Qdrant, a reranker drugi raz ocenia każdy fragment. Odpowiedź cytuje zdanie i stronę źródła. Gdy dowód jest za słaby, asystent mówi to wprost.
-### Wizja komputerowa na RF-DETR
-Mój system wizyjny analizuje obraz z kamer: wykrywa obiekty, śledzi każdy pod stałym numerem, klasyfikuje go i odczytuje tablice rejestracyjne. Przy innym zadaniu dostroiłem RF-DETR Large na 1439 zdjęciach: 77,2% mAP@50 (średnia precyzja wykrywania) na 147 zdjęciach testowych, których model nie widział w treningu.
+### Wyszukiwanie w dokumentach (RAG)
+W pracy łączę wyszukiwanie po znaczeniu (wektory gęste) z wyszukiwaniem po słowach kluczowych (BM25), scalam wyniki metodą RRF w Qdrant, a reranker ponownie ocenia najlepsze trafienia. W moim demo odpowiedź cytuje zdanie i podaje stronę PDF, z której pochodzi. Gdy dowodów jest za mało, asystent mówi to wprost.
+### Systemy wizyjne na RF-DETR
+Zbudowałem na RF-DETR system wizyjny, który analizuje obraz z kamer: wykrywa obiekty, śledzi każdy z nich pod stałym identyfikatorem, klasyfikuje je i odczytuje tablice rejestracyjne. Przy innym zadaniu dostroiłem RF-DETR Large na 1439 zdjęciach: 77,2% mAP@50 (średnia precyzja wykrywania) na 147 zdjęciach testowych, których model nie widział w treningu.
 ### Modele na własnym sprzęcie
-Uruchamiam Qwen3.8-27B lokalnie w llama.cpp. Dekodowanie spekulatywne, w którym model szkicuje kilka tokenów naprzód i sprawdza je w jednym przebiegu, podniosło szybkość z 63–75 do 97–122 tokenów na sekundę na jednej karcie graficznej. Mój program Voxmill zamienia mowę na tekst bez internetu.
-### Wyniki, które da się sprawdzić
-Przepisałem 4 serwery MCP, przez które asystenci AI czytają dane firmy, z Pythona na Rusta. Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt, a jeden serwer obsługuje 427 zapytań na sekundę z pamięcią podręczną wyników i 283 bez niej (2 rdzenie, 64 połączenia). W badaniach wycofałem ogłoszone przyspieszenie, gdy nowy pomiar go nie potwierdził.
+Uruchamiam Qwen3.8-27B lokalnie w llama.cpp. Dekodowanie spekulatywne, w którym model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu, podniosło szybkość generowania z 63–75 do 97–122 tokenów na sekundę na jednej karcie graficznej. Mój program Voxmill zamienia mowę na tekst bez internetu.
+### Serwery MCP w Ruście
+Przepisałem z Pythona na Rusta 4 serwery MCP, przez które asystenci AI czytają dane firmy. Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Po strojeniu jeden z serwerów obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia).
 
 ## Czego używam
 ### LLM i RAG
@@ -29,7 +29,7 @@ Przepisałem 4 serwery MCP, przez które asystenci AI czytają dane firmy, z Py
 - rerankery
 - MCP
 - pydantic
-### Wizja komputerowa i ML
+### ML i computer vision
 - PyTorch
 - RF-DETR
 - RT-DETR
@@ -42,7 +42,7 @@ Przepisałem 4 serwery MCP, przez które asystenci AI czytają dane firmy, z Py
 - sherpa-onnx
 ### Kod i dane
 - Python (FastAPI, pytest, uv)
-- Rust (tokio, hyper, wgpu)
+- Rust (tokio, hyper, Tauri)
 - TypeScript (React, Next.js)
 - SQL
 - PostgreSQL
@@ -61,19 +61,19 @@ Przepisałem 4 serwery MCP, przez które asystenci AI czytają dane firmy, z Py
 ### Enterprise IT System Analyst
 Emitel S.A.
 od kwietnia 2025
-- Jestem jedynym specjalistą AI w firmie i prowadzę projekty AI od pomysłu do produkcji: aplikacje LLM, RAG, serwery MCP i lokalną inferencję.
+- Jestem jedynym specjalistą AI w firmie i prowadzę projekty AI od pomysłu do wdrożenia: aplikacje LLM, RAG, serwery MCP i lokalną inferencję.
 - Zbudowałem i utrzymuję firmowy czat AI: Open WebUI w Dockerze, Gemini w chmurze i lokalny Qwen w llama.cpp, RAG na dokumentach firmy, serwery MCP jako narzędzia i przetestowane wycofanie każdej aktualizacji.
-- Wyszukiwanie hybrydowe: wektory gęste i BM25 scalane metodą RRF w Qdrant oraz reranker. Gdy 74,6% zmierzonych fragmentów przekraczało limit 512 tokenów, przeszedłem na dzielenie tekstu według tokenów modelu.
+- Zbudowałem lokalne wyszukiwanie hybrydowe: wektory gęste i BM25 scalam metodą RRF w Qdrant, a reranker ustala ostateczną kolejność. Gdy 74,6% zmierzonych fragmentów przekraczało limit 512 tokenów, przeszedłem na dzielenie tekstu według tokenów modelu.
 - Dekodowanie spekulatywne w llama.cpp przyspieszyło Qwen3.8-27B na jednej karcie graficznej z 63–75 do 97–122 tokenów na sekundę. Każde ustawienie wybierałem według zmierzonej szybkości i zajętości pamięci GPU.
-- Zbudowałem 5 serwerów MCP z dostępem tylko do odczytu i przepisałem 4 z nich z Pythona na Rusta (tokio, hyper). Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt. Jeden serwer po strojeniu obsługuje 427 zapytań na sekundę z pamięcią podręczną wyników i 283 bez niej (2 rdzenie, 64 równoczesne połączenia).
-- Asystent wsparcia IT tworzy szkic zgłoszenia z opisu po polsku (Gemini, wywoływanie funkcji). Kod sprawdza kategorie, reguły priorytetu i kompletność, a zgłoszenie trafia do systemu dopiero po potwierdzeniu przez użytkownika.
-- Zbudowałem system wizyjny na RF-DETR dla strumieni z kamer (RTSP): wykrywa, śledzi i klasyfikuje obiekty oraz odczytuje tablice rejestracyjne. Segmentacja RF-DETR Seg-Large zajmuje 80–120 ms na klatkę 2560 × 1440 na jednej karcie graficznej. Osobny detektor RF-DETR Large, dostrojony na 1439 zdjęciach, osiąga 77,2% mAP@50 na 147 zdjęciach testowych.
+- Zbudowałem 5 serwerów MCP z dostępem tylko do odczytu i przepisałem 4 z nich z Pythona na Rusta (tokio, hyper). Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. W teście obciążeniowym jeden serwer po strojeniu obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (2 rdzenie, 64 równoczesne połączenia). Narzędzia korzystające z baz mają ograniczone generowanie SQL, filtr prompt injection i limit długości odpowiedzi.
+- Zbudowałem produkcyjnego asystenta wsparcia IT: z opisu po polsku tworzy szkic zgłoszenia (Gemini, function calling). Kontrole w kodzie sprawdzają odpowiedź modelu: dozwolone kategorie, reguły wysokiego priorytetu i kompletność. Zgłoszenie trafia do systemu dopiero po potwierdzeniu przez użytkownika.
+- Zbudowałem system wizyjny na RF-DETR dla strumieni z kamer (RTSP): wykrywa, śledzi i klasyfikuje obiekty oraz odczytuje tablice rejestracyjne. Model RF-DETR Seg-Large segmentuje klatkę 2560 × 1440 w 80–120 ms na jednej karcie graficznej. Osobny detektor RF-DETR Large, dostrojony na 1439 zdjęciach, osiąga 77,2% mAP@50 na 147 osobnych zdjęciach testowych.
 - W 2025 roku uruchamiałem w produkcji otwarte modele językowe w TensorRT-LLM oraz modele wizyjne (YOLO, RT-DETR) jako silniki TensorRT na CUDA. Przyspieszałem je kompilacją w PyTorch, eksportem do ONNX i kwantyzacją FP16 oraz INT8.
-- Prowadzę szkolenia z AI i wystąpienia na wewnętrznych konferencjach firmy.
+- Prowadzę szkolenia z AI i występuję na wewnętrznych konferencjach firmy.
 ### Mid-Level IT Systems and Applications Maintenance Specialist
 Emitel S.A.
 styczeń–kwiecień 2025
-- Utrzymywałem infrastrukturę IoT i Smart City z sieciami LoRaWAN, stroiłem klastry RabbitMQ i budowałem potoki logów i metryk w ELK i Grafanie.
+- Utrzymywałem infrastrukturę IoT i Smart City, w tym sieci LoRaWAN, stroiłem klastry RabbitMQ i budowałem potoki logów i metryk w ELK i Grafanie.
 ### Financial Risk Specialist
 Bank Polskiej Spółdzielczości S.A.
 czerwiec–październik 2024

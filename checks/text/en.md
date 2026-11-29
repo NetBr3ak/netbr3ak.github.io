@@ -2,19 +2,19 @@ Skip to content
 # Szymon Jędryczko
 AI Engineer · LLM, RAG, MCP, computer vision
 I build AI applications and measure whether they work.
-I ship LLM applications to production: document search (RAG), MCP servers and locally hosted models. I also build computer vision systems on RF-DETR. I write Python and Rust, and I publish my numbers with the method used to measure them. The open source projects Astro and sherpa-onnx merged my changes.
+I ship LLM applications to production: document search (RAG), MCP servers and locally hosted models. I also build computer vision systems on RF-DETR. I write Python and Rust, and I publish my numbers with the method used to measure them. The open-source projects Astro and sherpa-onnx merged my changes.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [Email](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 ## What I build
-### Search that does not guess
-I combine search by meaning (dense vectors) with keywords (BM25), fuse the results with RRF in Qdrant, and a reranker scores every passage a second time. The answer quotes the sentence and its source page. When the evidence is too weak, the assistant says so.
+### Document search (RAG)
+At work I combine search by meaning (dense vectors) with keyword search (BM25), fuse the results with RRF in Qdrant, and a reranker re-scores the top hits. In my demo, the answer quotes the sentence and links the PDF page it came from. When the evidence is too thin, the assistant says so.
 ### Computer vision on RF-DETR
-My vision system analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates. For another task I fine-tuned RF-DETR Large on 1,439 images: 77.2% mAP@50 (mean average precision of detection) on 147 test images the model never saw in training.
-### Models on your own hardware
-I run Qwen3.8-27B locally in llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised its speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.
-### Results you can check
-I ported 4 MCP servers, through which AI assistants read company data, from Python to Rust. Each of the 97 reference replies matches byte for byte, and one server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 connections). In my research, I withdrew a speedup I had announced when a new measurement did not confirm it.
+I built a vision system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates. For another task I fine-tuned RF-DETR Large on 1,439 images: 77.2% mAP@50 (mean average precision of detection) on 147 test images the model never saw in training.
+### Models on local hardware
+I run Qwen3.8-27B locally on llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.
+### MCP servers in Rust
+I ported 4 MCP servers from Python to Rust. AI assistants use them to read company data. Each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).
 
 ## What I work with
 ### LLM and RAG
@@ -42,7 +42,7 @@ I ported 4 MCP servers, through which AI assistants read company data, from Pyth
 - sherpa-onnx
 ### Code and data
 - Python (FastAPI, pytest, uv)
-- Rust (tokio, hyper, wgpu)
+- Rust (tokio, hyper, Tauri)
 - TypeScript (React, Next.js)
 - SQL
 - PostgreSQL
@@ -63,13 +63,13 @@ Emitel S.A.
 since April 2025
 - I am the company's only AI specialist and take AI projects from idea to production: LLM applications, RAG, MCP servers and local inference.
 - I built and run the company AI chat: Open WebUI in Docker, Gemini in the cloud and a local Qwen on llama.cpp, RAG over company documents, MCP servers as tools and a tested rollback for every update.
-- Hybrid search: dense and BM25 vectors fused with RRF in Qdrant, plus a reranker. When 74.6% of measured chunks exceeded the 512-token limit, I switched to chunking by model tokens.
+- I built local hybrid search: I fuse dense and BM25 vectors with RRF in Qdrant, and a reranker sets the final order. When 74.6% of measured chunks exceeded the 512-token limit, I switched to chunking by model tokens.
 - Speculative decoding in llama.cpp took Qwen3.8-27B on one graphics card from 63–75 to 97–122 tokens per second. I chose each setting by measured speed and GPU memory use.
-- I built 5 read-only MCP servers and ported 4 of them from Python to Rust (tokio, hyper). Each of the 97 reference replies matches byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 concurrent connections).
-- An IT service desk assistant drafts tickets from Polish descriptions (Gemini function calling). Code checks the categories, priority rules and completeness, and a ticket is submitted only after the user confirms it.
-- I built an RF-DETR vision system for camera streams (RTSP): it detects, tracks and classifies objects and reads licence plates. RF-DETR Seg-Large segmentation takes 80–120 ms per 2560 × 1440 frame on one graphics card. A separate RF-DETR Large detector, fine-tuned on 1,439 images, reaches 77.2% mAP@50 on 147 test images.
-- In 2025 I ran open language models in production on TensorRT-LLM and vision models (YOLO, RT-DETR) as TensorRT engines on CUDA, and sped them up with PyTorch compilation, ONNX export and FP16 and INT8 quantization.
-- I give AI trainings and talks at internal company conferences.
+- I built 5 read-only MCP servers and ported 4 of them from Python to Rust (tokio, hyper). Each of the 97 reference replies matches the Python version byte for byte. In a load test, one tuned server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 concurrent connections). The database tools use constrained SQL generation, prompt-injection filtering and bounded replies.
+- I built a production IT service desk assistant: it drafts tickets from Polish descriptions (Gemini function calling). Checks in code validate the model's output: allowed categories, high-priority rules and completeness. A ticket is submitted only after the user confirms it.
+- I built an RF-DETR vision system for camera streams (RTSP): it detects, tracks and classifies objects and reads licence plates. RF-DETR Seg-Large segments a 2560 × 1440 frame in 80–120 ms on one graphics card. A separate RF-DETR Large detector, fine-tuned on 1,439 images, reaches 77.2% mAP@50 on 147 held-out test images.
+- In 2025 I served open LLMs in production with TensorRT-LLM, and vision models (YOLO, RT-DETR) as TensorRT engines on CUDA. I sped them up with PyTorch compilation, ONNX export and FP16 and INT8 quantization.
+- I run AI training sessions and give talks at the company's internal conferences.
 ### Mid-Level IT Systems and Applications Maintenance Specialist
 Emitel S.A.
 January to April 2025
