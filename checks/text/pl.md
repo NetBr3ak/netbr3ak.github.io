@@ -2,7 +2,7 @@ Przejdź do treści
 # Szymon Jędryczko
 Enterprise IT System Analyst
 Tworzę aplikacje AI i mierzę, czy działają.
-Łączę modele językowe z systemami firmowymi: wyszukiwanie w dokumentach, asystenci, których szkice zatwierdza człowiek, i modele na lokalnym sprzęcie. Każdą liczbę podaję z metodą pomiaru. Moje poprawki przyjęły projekty open source Astro i sherpa-onnx.
+Łączę modele językowe z systemami firmowymi: wyszukiwanie w dokumentach, asystenci, których szkice zatwierdza człowiek, i modele na lokalnym sprzęcie. Liczby podaję razem z metodą pomiaru. Projekty open source Astro i sherpa-onnx przyjęły moje zmiany.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [E-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
@@ -10,9 +10,9 @@ Tworzę aplikacje AI i mierzę, czy działają.
 ### Wyszukiwanie, które nie zgaduje
 Łączę wyszukiwanie po znaczeniu z dopasowaniem słów i drugi raz oceniam trafność fragmentów. Odpowiedź cytuje zdanie i podaje stronę dokumentu, z której pochodzi. Gdy dowód jest za słaby, asystent mówi to wprost. Sprawdzam to na pytaniach, których nie używałem do strojenia.
 ### Modele na urządzeniu użytkownika
-Mój program zamienia mowę na tekst na komputerze Apple bez internetu. Mały model językowy odpowiada w przeglądarce, na karcie graficznej. Inne narzędzie usuwa z tekstu nazwiska, adresy e-mail i klucze, zanim tekst trafi do czatu AI. Nagrania i tekst zostają na urządzeniu.
+Mój program zamienia mowę na tekst na komputerach Apple, bez połączenia z internetem. W moim demo mały model językowy odpowiada w przeglądarce, na karcie graficznej, bez serwera. Inne narzędzie usuwa z tekstu nazwiska, adresy e-mail i klucze API, zanim tekst trafi do czatu AI. Nagrania i tekst zostają na urządzeniu.
 ### Wyniki, które da się sprawdzić
-W Helio, analityce farm fotowoltaicznych, model językowy nie podaje własnych liczb: każda pochodzi z zapisanego zapytania, a kontrola odrzuca raport, gdy liczba się nie zgadza. Mój czytnik satelitarnych plików HDF4 musi zwrócić te same bajty co biblioteka referencyjna w C. Gdy znalazłem błąd we własnym kodzie badawczym, wycofałem ogłoszone przyspieszenie.
+W Helio, narzędziu do analizy danych z farm fotowoltaicznych, model językowy nie podaje własnych liczb. Każda liczba w raporcie wskazuje zapisane zapytanie do bazy danych, a kontrola odrzuca raport, gdy któraś różni się od wyniku tego zapytania. W testach mój czytnik plików HDF4 z danymi satelitarnymi musi zwracać te same bajty co biblioteka referencyjna w C. W badaniach wycofałem ogłoszone przyspieszenie, gdy ponowny pomiar go nie potwierdził.
 
 ## Doświadczenie
 ### Enterprise IT System Analyst
@@ -64,13 +64,13 @@ Program wydałem we wrześniu 2026 roku.
 - [Astro](https://github.com/withastro/astro/pull/18660) · 2026
   Odtworzyłem błąd ładowania fontu zmiennego dla zakresu grubości. Projekt Astro przyjął moją poprawkę i test, który wykrywa powrót błędu.
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171) · 2026
-  Dodałem do API w Ruście informację o postępie przy rozpoznawaniu mówców (kto mówił kiedy). Wcześniej przy godzinnym nagraniu okno programu stało do końca analizy. Projekt przyjął zmianę razem z testem.
-- [OpenClaw](https://docs.openclaw.ai/releases/2026.10.5) · 2026
-  W zgłoszeniu o tym, dlaczego zapytania do Amazon Bedrock nie trafiały w pamięć podręczną promptów, opisałem, które zmiany w zapytaniu ją unieważniają i ile kosztuje każde nietrafienie. Poparłem sortowanie narzędzi po nazwie. Ta poprawka weszła do wydania 2026.10.5, a notatki wydania dziękują mi i dwóm innym osobom.
+  Dodałem do API w Ruście informację o postępie przy oznaczaniu mówców (kto mówił kiedy). Wcześniej przy godzinnym nagraniu mój program do końca analizy nie pokazywał postępu. Projekt przyjął zmianę razem z testem.
+- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) · 2026
+  W zgłoszeniu o tym, dlaczego zapytania do Amazon Bedrock nie trafiały w pamięć podręczną promptów, opisałem, które zmiany w zapytaniu ją unieważniają i ile kosztuje każde chybienie. Poparłem sortowanie narzędzi po nazwie. Tę poprawkę napisał ktoś inny. Weszła do wydania 2026.10.5, a notatki wydania dziękują jej autorowi, mnie i jeszcze jednej osobie.
 - [AstrOS](https://tenzanlogic.com/astros/) · 2026
-  Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz, w tym 16 738 prawdziwych z katalogu CelesTrak (październik 2026).
+  Silnik w Ruście liczy orbity satelitów na karcie graficznej (WebGPU) i rysuje w przeglądarce do 50 000 obiektów naraz. Spośród nich 16 738 to prawdziwe obiekty z katalogu CelesTrak (październik 2026), a reszta jest wygenerowana.
 - [hdfour](https://github.com/NetBr3ak/hdfour) · 2026
-  Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2, w których NASA udostępnia część danych satelitarnych, z interfejsami dla Pythona i WebAssembly. Testy obejmują pliki losowe i celowo uszkodzone. Prace trwają.
+  Napisałem w Ruście czytnik plików HDF4 i HDF-EOS2 z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy podają mu losowe i celowo uszkodzone pliki: ma wtedy zgłosić błąd, a nie ulec awarii. Prace trwają.
 - [BETON](https://github.com/NetBr3ak/beton) · 2026
   Napisałem wtyczkę do Claude Code. Po edycji uruchamia zainstalowane lintery, kontrolę typów i powiązane testy. W Pythonie śledzi lokalne importy, żeby znaleźć testy związane ze zmianą.
 

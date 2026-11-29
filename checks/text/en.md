@@ -2,7 +2,7 @@ Skip to content
 # Szymon Jędryczko
 Enterprise IT System Analyst
 I build AI applications and measure whether they work.
-I connect language models to company systems: document search, assistants whose drafts a person approves, and models on local hardware. I publish every number with its method. The open source projects Astro and sherpa-onnx merged my fixes.
+I connect language models to company systems: document search, assistants whose drafts a person approves, and models on local hardware. I publish my numbers with the method used to measure them. The open source projects Astro and sherpa-onnx merged my changes.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [Email](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
@@ -10,9 +10,9 @@ I connect language models to company systems: document search, assistants whose 
 ### Search that does not guess
 I combine search by meaning with keyword matching and check each passage's relevance a second time. The answer quotes the sentence and links the page it came from. When the evidence is too weak, the assistant says so. I test this on questions I never used for tuning.
 ### Models on the user's device
-My app turns speech into text on an Apple computer with no internet connection. A small language model answers in the browser, on the graphics card. Another tool removes names, email addresses and keys from text before it reaches an AI chat. Recordings and text stay on the device.
+My app turns speech into text on Apple computers, without an internet connection. In my browser demo, a small language model answers on the graphics card, with no server. Another tool removes names, email addresses and API keys from text before it reaches an AI chat. Recordings and text stay on the device.
 ### Results you can check
-In Helio, an analytics tool for solar farms, the language model never supplies its own numbers: each one comes from a logged query, and a check rejects the report when a number does not match. My reader for HDF4 satellite files must return the same bytes as the reference C library. When I found a bug in my own research code, I withdrew the speedup I had announced.
+In Helio, an analytics tool for solar farms, the language model never supplies its own numbers. Each number in a report cites a logged database query, and a check rejects the report when one differs from its query result. In tests, my reader for HDF4 satellite files must return the same bytes as the reference C library. In my research, I withdrew a speedup I had announced when a new measurement did not confirm it.
 
 ## Experience
 ### Enterprise IT System Analyst
@@ -64,13 +64,13 @@ I released the app in September 2026.
 - [Astro](https://github.com/withastro/astro/pull/18660) · 2026
   I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171) · 2026
-  I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, an hour-long recording froze the app window until the analysis ended. The project merged the change with a test.
-- [OpenClaw](https://docs.openclaw.ai/releases/2026.10.5) · 2026
-  In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. That fix shipped in release 2026.10.5, whose notes thank me and two other people.
+  I added progress reporting to the Rust API for speaker diarization (who spoke when). Before, my app showed no progress on an hour-long recording until the analysis ended. The project merged the change with a test.
+- [OpenClaw](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) · 2026
+  In an issue about Amazon Bedrock requests missing the prompt cache, I explained which request changes invalidate the cache and what each miss costs, and I backed sorting the tools by name. Another contributor wrote that fix. It shipped in release 2026.10.5, whose notes thank the author, me and one other person.
 - [AstrOS](https://tenzanlogic.com/astros/) · 2026
-  A Rust engine that computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser, including 16,738 real ones from the CelesTrak catalogue (October 2026).
+  A Rust engine computes satellite orbits on the graphics card (WebGPU) and draws up to 50,000 objects at once in the browser. Of these, 16,738 are real objects from the CelesTrak catalogue (October 2026); the rest are generated.
 - [hdfour](https://github.com/NetBr3ak/hdfour) · 2026
-  I wrote a Rust reader for HDF4 and HDF-EOS2, formats NASA uses for some satellite data, with Python and WebAssembly bindings. Tests include random and deliberately corrupted files. Work is ongoing.
+  I wrote a Rust reader for HDF4 and HDF-EOS2 files, with Python and WebAssembly bindings. NASA publishes some satellite data in these formats. Tests feed it random and deliberately corrupted files, and it must report an error instead of crashing. Work is ongoing.
 - [BETON](https://github.com/NetBr3ak/beton) · 2026
   I wrote a Claude Code plugin that runs installed linters, type checks and related tests after an edit. It follows local Python imports to find tests affected by the change.
 
