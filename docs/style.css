@@ -613,6 +613,7 @@ section > div > p + :is(h3, .project-head) {
 .project-head {
   --glyph: 3.5rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.9rem;
 }
@@ -620,6 +621,12 @@ section > div > p + :is(h3, .project-head) {
 .project-head .row-glyph {
   flex: none;
   align-self: auto;
+}
+
+/* With a large default font the name drops under the tile instead of widening the page. */
+.project-head > h3 {
+  flex: 1 1 10rem;
+  min-width: 0;
 }
 
 .facts > div,
