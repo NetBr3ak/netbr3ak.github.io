@@ -151,6 +151,67 @@ main > section:last-of-type a:focus-visible,
   padding: 4.25rem var(--gutter) 2.5rem;
 }
 
+/* Orbit motif behind the text: dots travel along ellipses seen in perspective. The centre sits behind the portrait edge. */
+.hero {
+  position: relative;
+  overflow: clip;
+}
+
+.orbits {
+  position: absolute;
+  inset: auto -100% calc(min(100vw, 32rem) - 9.8rem) auto;
+  width: 260%;
+  height: 24rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+}
+
+.o1 {
+  --shift: -973.2;
+  --period: 20s;
+  stroke-dasharray: 0 11.06;
+  stroke-width: 2.2;
+  opacity: 0.34;
+}
+
+.o2 {
+  --shift: -1706.6;
+  --period: 40s;
+  stroke-dasharray: 0 14.97;
+  stroke-width: 2;
+  opacity: 0.3;
+}
+
+.o3 {
+  --shift: -2420.7;
+  --period: 60s;
+  stroke-dasharray: 0 18.07;
+  stroke-width: 2;
+  opacity: 0.26;
+}
+
+.o4 {
+  --shift: -3545.3;
+  --period: 120s;
+  stroke-dasharray: 0 23.95;
+  stroke-width: 1.6;
+  opacity: 0.2;
+}
+
+.o5 {
+  --shift: -2398.0;
+  --period: 90s;
+  stroke-dasharray: 0 19.98;
+  stroke-width: 1.8;
+  opacity: 0.28;
+}
+
 .portrait {
   position: relative;
   overflow: clip;
@@ -467,6 +528,12 @@ section > div > p + h3 {
     padding: 5rem 3rem 3rem 0;
   }
 
+  .orbits {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
   /* The portrait stretches to the height of the copy. */
   .portrait {
     height: auto;
@@ -504,6 +571,16 @@ section > div > p + h3 {
 @media screen and (prefers-reduced-motion: no-preference) {
   .actions a {
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  @keyframes orbit {
+    to {
+      stroke-dashoffset: var(--shift);
+    }
+  }
+
+  .orbits ellipse {
+    animation: orbit var(--period) linear infinite;
   }
 
   @keyframes rise {
