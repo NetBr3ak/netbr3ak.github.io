@@ -100,18 +100,18 @@ Correction: I retracted the claimed 3.32x speedup. An earlier report listed 0.95
 [HSPMN on GitHub](https://github.com/NetBr3ak/hspmn)
 
 ## After hours
-Outside work, I build my own software and fix the open source tools I use. My changes are part of Astro and sherpa-onnx, projects with 64,000 and 16,000 GitHub stars (November 2026).
+Outside work, I build my own software and fix the open-source tools I use. My changes are part of Astro and sherpa-onnx, projects with 64,000 and 16,000 GitHub stars (November 2026).
 ### Voxmill: offline transcription on Apple computers
 App
 I wrote the app in Rust and TypeScript using Tauri 2 and whisper.cpp. It turns speech into text without an internet connection.
 Distribution
 I sign the code and updates. The app goes through Apple notarisation.
 Measurement
-In September 2026 I measured Pro on FLEURS read speech: a word error rate (WER) of 7.7% for 758 Polish recordings and 6.7% for 647 English recordings. WER counts errors per 100 reference words. I did not measure meetings or interviews. [Method and results](https://tenzanlogic.com/en/voxmill/help/#pliki).
+In September 2026 I measured the Pro model on FLEURS read speech: a word error rate (WER) of 7.7% for 758 Polish recordings and 6.7% for 647 English recordings. WER counts errors per 100 reference words. I did not measure meetings or interviews. [Method and results](https://tenzanlogic.com/en/voxmill/help/#pliki).
 Availability
 I released the app in September 2026.
 [Voxmill on tenzanlogic.com](https://tenzanlogic.com/en/voxmill/)
-### Other projects and open source contributions
+### Other projects and open-source contributions
 - [Astro](https://github.com/withastro/astro/pull/18660) · 2026
   I reproduced a bug in how Astro preloads a variable font for a range of weights. Astro merged my fix and a regression test.
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx/pull/4171) · 2026
