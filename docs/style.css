@@ -1551,27 +1551,27 @@ section > div > p + h3 {
 
 @keyframes g-orbit { to { stroke-dashoffset: var(--to); } }
 
-/* Scan from y 20 (4%) to y 48 (46%): row y is reached at 4% + 1.5 x (y - 20). */
-@keyframes r-scan { 0% { translate: 0 0; opacity: 0; } 4% { translate: 0 0; opacity: 1; } 46% { translate: 0 28px; opacity: 1; } 52%, 100% { translate: 0 28px; opacity: 0; } }
-@keyframes r1 { 0%, 4% { scale: 0 1; } 8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r2 { 0%, 14.5% { scale: 0 1; } 18.5%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r3 { 0%, 25% { scale: 0 1; } 29%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r4 { 0%, 35.5% { scale: 0 1; } 39.5%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r5 { 0%, 46% { scale: 0 1; } 50%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+/* Scan from y 20 (2.4%) to y 48 (27.6%): row y is reached at 2.4% + 0.9 x (y - 20). */
+@keyframes r-scan { 0% { translate: 0 0; opacity: 0; } 2.4% { translate: 0 0; opacity: 1; } 27.6% { translate: 0 28px; opacity: 1; } 31.2%, 100% { translate: 0 28px; opacity: 0; } }
+@keyframes r1 { 0%, 2.4% { scale: 0 1; } 4.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r2 { 0%, 8.7% { scale: 0 1; } 11.1%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r3 { 0%, 15% { scale: 0 1; } 17.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r4 { 0%, 21.3% { scale: 0 1; } 23.7%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes r5 { 0%, 27.6% { scale: 0 1; } 30%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 
-@keyframes b-edit { 0% { scale: 0 1; } 8%, 46% { scale: 1 1; } 47% { scale: .15 1; } 52%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes k1 { 0%, 12% { clip-path: inset(0 100% 0 0); } 17%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes k2 { 0%, 22% { clip-path: inset(0 100% 0 0); } 27%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes b-no { 0%, 32% { opacity: 0; scale: .4; } 35%, 50% { opacity: 1; scale: 1; } 53%, 100% { opacity: 0; scale: 1; } }
-@keyframes b-back { 0%, 36% { clip-path: inset(100% 0 0 0); } 46%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes k3 { 0%, 54% { clip-path: inset(0 100% 0 0); } 59%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes b-edit { 0% { scale: 0 1; } 4.8%, 27.6% { scale: 1 1; } 28.2% { scale: .15 1; } 31.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes k1 { 0%, 7.2% { clip-path: inset(0 100% 0 0); } 10.2%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes k2 { 0%, 13.2% { clip-path: inset(0 100% 0 0); } 16.2%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes b-no { 0%, 19.2% { opacity: 0; scale: .4; } 21%, 30% { opacity: 1; scale: 1; } 31.8%, 100% { opacity: 0; scale: 1; } }
+@keyframes b-back { 0%, 21.6% { clip-path: inset(100% 0 0 0); } 27.6%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes k3 { 0%, 32.4% { clip-path: inset(0 100% 0 0); } 35.4%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 
-@keyframes d-doc { 0% { scale: .6; opacity: 0; } 6%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
-@keyframes d-span { 0%, 10% { scale: 0 1; } 28%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes d-flag { 0%, 26% { opacity: 0; } 30%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes d-sent { 0%, 32% { translate: 0 0; opacity: 0; } 34% { translate: 0 0; opacity: 1; } 46%, 92% { translate: 24px 0; opacity: 1; } 100% { translate: 24px 0; opacity: 0; } }
-@keyframes d-ok { 0%, 46% { clip-path: inset(0 100% 0 0); } 52%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes d-proof { 0%, 54% { scale: .6; opacity: 0; } 62%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+@keyframes d-doc { 0% { scale: .6; opacity: 0; } 3.6%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+@keyframes d-span { 0%, 6% { scale: 0 1; } 16.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes d-flag { 0%, 15.6% { opacity: 0; } 18%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes d-sent { 0%, 19.2% { translate: 0 0; opacity: 0; } 20.4% { translate: 0 0; opacity: 1; } 27.6%, 92% { translate: 24px 0; opacity: 1; } 100% { translate: 24px 0; opacity: 0; } }
+@keyframes d-ok { 0%, 27.6% { clip-path: inset(0 100% 0 0); } 31.2%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes d-proof { 0%, 32.4% { scale: .6; opacity: 0; } 37.2%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
 
 @keyframes p1 { 0%, 8% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes p2 { 0%, 20% { scale: 0 1; } 28%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
@@ -1583,29 +1583,29 @@ section > div > p + h3 {
 
 @keyframes git-pulse { 0% { opacity: .9; scale: 1; } 70%, 100% { opacity: 0; scale: 2.4; } }
 
-@keyframes q-hl { 0%, 8% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-link { 0%, 18% { clip-path: inset(0 100% 0 0); } 28%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes q-a1 { 0%, 30% { scale: 0 1; } 38%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-a2 { 0%, 36% { scale: 0 1; } 44%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-a3 { 0%, 42% { scale: 0 1; } 50%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-tag { 0%, 52% { scale: 0; } 58%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
+@keyframes q-hl { 0%, 4.8% { scale: 0 1; } 9.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-link { 0%, 10.8% { clip-path: inset(0 100% 0 0); } 16.8%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes q-a1 { 0%, 18% { scale: 0 1; } 22.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-a2 { 0%, 21.6% { scale: 0 1; } 26.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-a3 { 0%, 25.2% { scale: 0 1; } 30%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes q-tag { 0%, 31.2% { scale: 0; } 34.8%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
 
-@keyframes tk-c1 { 0%, 4% { scale: 0 1; } 9%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-c2 { 0%, 12% { scale: 0 1; } 17%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-c3 { 0%, 20% { scale: 0 1; } 25%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-c4 { 0%, 28% { scale: 0 1; } 33%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-b1 { 0%, 38% { scale: 1 0; } 46%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-b2 { 0%, 42% { scale: 1 0; } 50%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-b3 { 0%, 46% { scale: 1 0; } 54%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-pick { 0%, 60% { opacity: 0; } 64%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes tk-c5 { 0%, 66% { scale: 0 1; } 72%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c1 { 0%, 2.4% { scale: 0 1; } 5.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c2 { 0%, 7.2% { scale: 0 1; } 10.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c3 { 0%, 12% { scale: 0 1; } 15%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-c4 { 0%, 16.8% { scale: 0 1; } 19.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-b1 { 0%, 22.8% { scale: 1 0; } 27.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-b2 { 0%, 25.2% { scale: 1 0; } 30%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-b3 { 0%, 27.6% { scale: 1 0; } 32.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes tk-pick { 0%, 36% { opacity: 0; } 38.4%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tk-c5 { 0%, 39.6% { scale: 0 1; } 43.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 
-@keyframes rl-s1 { 0%, 6% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-v1 { 0%, 16% { clip-path: inset(0 100% 0 0); } 24%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes rl-s2 { 0%, 28% { scale: 0 1; } 38%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-v2 { 0%, 38% { clip-path: inset(0 100% 0 0); } 46%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes rl-s3 { 0%, 50% { scale: 0 1; } 60%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-v3 { 0%, 60% { clip-path: inset(0 100% 0 0); } 68%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes rl-s1 { 0%, 3.6% { scale: 0 1; } 9.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes rl-v1 { 0%, 9.6% { clip-path: inset(0 100% 0 0); } 14.4%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes rl-s2 { 0%, 16.8% { scale: 0 1; } 22.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes rl-v2 { 0%, 22.8% { clip-path: inset(0 100% 0 0); } 27.6%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes rl-s3 { 0%, 30% { scale: 0 1; } 36%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes rl-v3 { 0%, 36% { clip-path: inset(0 100% 0 0); } 40.8%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 
 @media print {
   :root {
