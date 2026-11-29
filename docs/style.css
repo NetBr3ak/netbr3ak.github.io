@@ -884,6 +884,32 @@ section > div > p + :is(h3, .project-head) {
     margin-bottom: 0;
   }
 
+  /* Projects: the list takes the full width beside the label and runs in two columns, with the text under the name as on a phone.
+     The paragraphs and the open-source list keep their line length. */
+  main > section[aria-labelledby="after-hours"] {
+    grid-template-columns: var(--label) minmax(0, calc(var(--wide) - var(--label) - var(--gap)));
+  }
+
+  main > section[aria-labelledby="after-hours"] > div {
+    max-width: none;
+  }
+
+  main > section[aria-labelledby="after-hours"] > div > :is(p, .facts, .oss, .project-head) {
+    max-width: var(--measure);
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .projects > li {
+    --glyph: 3.5rem;
+    grid-template-areas: "glyph head" "text text";
+    column-gap: 0.9rem;
+  }
+
   /* Bullets hang in the gutter so item text lines up with the paragraphs. */
   ul {
     padding-left: 0;
