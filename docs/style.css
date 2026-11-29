@@ -172,7 +172,7 @@ main > section:last-of-type a:focus-visible,
   position: relative;
 }
 
-.o1 {
+.orbits .o1 {
   --shift: -973.2;
   --period: 20s;
   stroke-dasharray: 0 11.06;
@@ -180,7 +180,7 @@ main > section:last-of-type a:focus-visible,
   opacity: 0.34;
 }
 
-.o2 {
+.orbits .o2 {
   --shift: -1706.6;
   --period: 40s;
   stroke-dasharray: 0 14.97;
@@ -188,7 +188,7 @@ main > section:last-of-type a:focus-visible,
   opacity: 0.3;
 }
 
-.o3 {
+.orbits .o3 {
   --shift: -2420.7;
   --period: 60s;
   stroke-dasharray: 0 18.07;
@@ -196,7 +196,7 @@ main > section:last-of-type a:focus-visible,
   opacity: 0.26;
 }
 
-.o4 {
+.orbits .o4 {
   --shift: -3545.3;
   --period: 120s;
   stroke-dasharray: 0 23.95;
@@ -204,7 +204,7 @@ main > section:last-of-type a:focus-visible,
   opacity: 0.2;
 }
 
-.o5 {
+.orbits .o5 {
   --shift: -2398.0;
   --period: 90s;
   stroke-dasharray: 0 19.98;
