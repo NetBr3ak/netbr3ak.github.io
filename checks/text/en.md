@@ -21,7 +21,7 @@ since April 2025
 - I built a document search engine. It combines search by meaning with keyword matching and reranks the passages before the language model sees them.
 - I deployed an assistant that drafts a ticket from a description. The application checks the required fields, and the ticket reaches the system only after the user approves it.
 - I maintain an internal AI chat that uses cloud models and locally hosted models. Before each update, I check that I can roll it back.
-- I rewrote integration services from Python in Rust. In regression tests, the new version returned the same responses as the reference.
+- I rewrote integration services from Python to Rust. In regression tests, the new version returned the same responses as the reference.
 ### Mid-Level IT Systems and Applications Maintenance Specialist
 Emitel S.A.
 January to April 2025
