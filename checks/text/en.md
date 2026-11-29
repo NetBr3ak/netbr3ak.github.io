@@ -9,12 +9,16 @@ I ship LLM applications to production: document search (RAG), MCP servers and lo
 ## What I build
 ### Document search (RAG)
 At work I combine search by meaning (dense vectors) with keyword search (BM25), fuse the results with RRF in Qdrant, and a reranker re-scores the top hits. In my demo, the answer quotes the sentence and links the PDF page it came from. When the evidence is too thin, the assistant says so.
+Search diagram: the query splits into a meaning lane and a BM25 lane, RRF fuses the results, a reranker reorders them, and the answer cites a source page. service contract: deadline meaning BM25 RRF rerank p. 12
 ### Computer vision on RF-DETR
 I built a vision system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates. For another task I fine-tuned RF-DETR Large on 1,439 images: 77.2% mAP@50 (mean average precision of detection) on 147 test images the model never saw in training.
+Illustration of a computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read. 0.94 #07 0.91 #12 car van #07 XX 2026A detect track class plate Illustration: a computer-generated scene.
 ### Models on local hardware
 I run Qwen3.8-27B locally on llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised generation speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.
+Text generation speed of the Qwen3.8-27B model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp · Qwen3.8-27B Mod els run on my own G PU 63–75 tok/s speculative decoding Mod els run on my own G PC PU 97–122 tok/s
 ### MCP servers in Rust
 I ported 4 MCP servers from Python to Rust. AI assistants use them to read company data. Each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).
+Python and Rust server replies match in 97 of 97 cases, and a result cache raises throughput from 283 to 427 requests per second. Python Rust 9f3a…c1 9f3a…c1 4be0…7d 4be0…7d d71c…2a d71c…2a 08ae…f5 08ae…f5 c3b9…06 c3b9…06 97 / 97 no cache 283 req/s with cache 427 req/s
 
 ## What I work with
 ### LLM and RAG

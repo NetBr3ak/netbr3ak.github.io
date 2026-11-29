@@ -9,12 +9,16 @@ Buduję i utrzymuję produkcyjne aplikacje LLM: wyszukiwanie w dokumentach (RA
 ## Co buduję
 ### Wyszukiwanie w dokumentach (RAG)
 W pracy łączę wyszukiwanie po znaczeniu (wektory gęste) z wyszukiwaniem po słowach kluczowych (BM25), scalam wyniki metodą RRF w Qdrant, a reranker ponownie ocenia najlepsze trafienia. W moim demo odpowiedź cytuje zdanie i podaje stronę PDF, z której pochodzi. Gdy dowodów jest za mało, asystent mówi to wprost.
+Schemat wyszukiwania: zapytanie dzieli się na tory znaczenia i BM25, RRF scala wyniki, reranker zmienia kolejność, a odpowiedź cytuje stronę źródła. umowa serwisowa: termin znaczenie BM25 RRF rerank s. 12
 ### Systemy wizyjne na RF-DETR
 Zbudowałem na RF-DETR system wizyjny, który analizuje obraz z kamer: wykrywa obiekty, śledzi każdy z nich pod stałym identyfikatorem, klasyfikuje je i odczytuje tablice rejestracyjne. Przy innym zadaniu dostroiłem RF-DETR Large na 1439 zdjęciach: 77,2% mAP@50 (średnia precyzja wykrywania) na 147 zdjęciach testowych, których model nie widział w treningu.
+Schemat sceny wygenerowanej komputerowo: dwa pojazdy na drodze są wykrywane, śledzone pod stałym numerem, klasyfikowane, a tablica jednego z nich zostaje odczytana. 0.94 #07 0.91 #12 osobowy dostawczy #07 XX 2026A wykrycie śledzenie klasa tablica Ilustracja: scena wygenerowana komputerowo.
 ### Modele na własnym sprzęcie
 Uruchamiam Qwen3.8-27B lokalnie w llama.cpp. Dekodowanie spekulatywne, w którym model proponuje kilka kolejnych tokenów i sprawdza je w jednym przebiegu, podniosło szybkość generowania z 63–75 do 97–122 tokenów na sekundę na jednej karcie graficznej. Mój program Voxmill zamienia mowę na tekst bez internetu.
+Szybkość generowania tekstu przez model Qwen3.8-27B w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp · Qwen3.8-27B Mod ele dzia łają na moim G PU 63–75 tok/s dekodowanie spekulatywne Mod ele dzia łają na moim G PC PU 97–122 tok/s
 ### Serwery MCP w Ruście
 Przepisałem z Pythona na Rusta 4 serwery MCP, przez które asystenci AI czytają dane firmy. Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt z wersją w Pythonie. Po strojeniu jeden z serwerów obsługuje 427 żądań na sekundę z pamięcią podręczną wyników i 283 bez niej (test obciążeniowy: 2 rdzenie, 64 równoczesne połączenia).
+Odpowiedzi serwerów w Pythonie i w Ruście zgadzają się w 97 z 97 przypadków, a pamięć podręczna podnosi przepustowość z 283 do 427 zapytań na sekundę. Python Rust 9f3a…c1 9f3a…c1 4be0…7d 4be0…7d d71c…2a d71c…2a 08ae…f5 08ae…f5 c3b9…06 c3b9…06 97 / 97 bez cache 283 req/s z cache 427 req/s
 
 ## Czego używam
 ### LLM i RAG
