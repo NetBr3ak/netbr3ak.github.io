@@ -834,6 +834,7 @@ section > div > p + :is(h3, .project-head) {
 
   .intro {
     max-width: 52rem;
+    margin-top: 2.25rem;
   }
 
   .intro > .summary {
@@ -851,10 +852,6 @@ section > div > p + :is(h3, .project-head) {
 
   .role {
     margin-top: 1rem;
-  }
-
-  .intro {
-    margin-top: 2.25rem;
   }
 
   main > section {
@@ -1095,7 +1092,7 @@ section > div > p + :is(h3, .project-head) {
        Short screens (landscape, large text) keep the plain flow. */
     @media (min-height: 30em) {
       .build > div {
-        view-timeline: --step;
+        view-timeline: --build;
       }
 
       .build > div::after {
@@ -1114,7 +1111,7 @@ section > div > p + :is(h3, .project-head) {
          both shows the empty frame before it and holds the finished frame after it, so the outro never plays.
          svg * (0,2,1) beats the figures' own (0,2,0) rules, whose shorthands reset animation-timeline. */
       .build .fig svg * {
-        animation-timeline: --step;
+        animation-timeline: --build;
         animation-range: cover 55svh cover 130svh;
         animation-iteration-count: calc(4.3 / 11);
         animation-fill-mode: both;
@@ -1129,7 +1126,7 @@ section > div > p + :is(h3, .project-head) {
         background: currentColor;
         transform-origin: left;
         animation: draw linear both;
-        animation-timeline: --step;
+        animation-timeline: --build;
         animation-range: cover 55svh cover 130svh;
       }
 
