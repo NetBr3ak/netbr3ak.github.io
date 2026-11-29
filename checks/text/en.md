@@ -16,6 +16,47 @@ I run Qwen3.8-27B locally in llama.cpp. Speculative decoding, where the model dr
 ### Results you can check
 I ported 4 MCP servers, through which AI assistants read company data, from Python to Rust. Each of the 97 reference replies matches byte for byte, and one server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 connections). In my research, I withdrew a speedup I had announced when a new measurement did not confirm it.
 
+## What I work with
+### LLM and RAG
+- llama.cpp
+- vLLM
+- Qwen
+- Gemini API
+- Open WebUI
+- Qdrant
+- BM25
+- RRF
+- rerankers
+- MCP
+- pydantic
+### Computer vision and ML
+- PyTorch
+- RF-DETR
+- RT-DETR
+- YOLO
+- ONNX
+- TensorRT
+- TensorRT-LLM
+- FP16 and INT8 quantization
+- whisper.cpp
+- sherpa-onnx
+### Code and data
+- Python (FastAPI, pytest, uv)
+- Rust (tokio, hyper, wgpu)
+- TypeScript (React, Next.js)
+- SQL
+- PostgreSQL
+- DuckDB
+- pandas
+- Docker
+- Linux
+- CI/CD
+### Security
+- prompt-injection defence
+- OpenID Connect
+- container hardening
+- penetration testing (Burp Suite, Metasploit, Nmap)
+
 ## Experience
 ### Enterprise IT System Analyst
 Emitel S.A.

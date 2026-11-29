@@ -425,6 +425,27 @@ li::marker {
   margin-top: 0.4rem;
 }
 
+.stack > div + div {
+  margin-top: 1.25rem;
+}
+
+.stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li {
+  margin-top: 0;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9em;
+}
+
 .roles article + article {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
@@ -648,6 +669,22 @@ section > div > p + h3 {
 
   .actions li:nth-child(3) {
     --step: 6;
+  }
+
+  .stack > div:nth-child(2) {
+    --step: 1;
+  }
+
+  .stack > div:nth-child(3) {
+    --step: 2;
+  }
+
+  .stack > div:nth-child(4) {
+    --step: 3;
+  }
+
+  .stack li {
+    animation: rise 0.6s var(--ease) calc(var(--step, 0) * 80ms) both;
   }
 
   .portrait img {

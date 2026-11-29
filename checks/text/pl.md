@@ -16,6 +16,47 @@ Uruchamiam Qwen3.8-27B lokalnie w llama.cpp. Dekodowanie spekulatywne, w któr
 ### Wyniki, które da się sprawdzić
 Przepisałem 4 serwery MCP, przez które asystenci AI czytają dane firmy, z Pythona na Rusta. Każda z 97 odpowiedzi referencyjnych zgadza się bajt w bajt, a jeden serwer obsługuje 427 zapytań na sekundę z pamięcią podręczną wyników i 283 bez niej (2 rdzenie, 64 połączenia). W badaniach wycofałem ogłoszone przyspieszenie, gdy nowy pomiar go nie potwierdził.
 
+## Czego używam
+### LLM i RAG
+- llama.cpp
+- vLLM
+- Qwen
+- Gemini API
+- Open WebUI
+- Qdrant
+- BM25
+- RRF
+- rerankery
+- MCP
+- pydantic
+### Wizja komputerowa i ML
+- PyTorch
+- RF-DETR
+- RT-DETR
+- YOLO
+- ONNX
+- TensorRT
+- TensorRT-LLM
+- kwantyzacja FP16 i INT8
+- whisper.cpp
+- sherpa-onnx
+### Kod i dane
+- Python (FastAPI, pytest, uv)
+- Rust (tokio, hyper, wgpu)
+- TypeScript (React, Next.js)
+- SQL
+- PostgreSQL
+- DuckDB
+- pandas
+- Docker
+- Linux
+- CI/CD
+### Bezpieczeństwo
+- obrona przed prompt injection
+- OpenID Connect
+- utwardzanie kontenerów
+- testy penetracyjne (Burp Suite, Metasploit, Nmap)
+
 ## Doświadczenie
 ### Enterprise IT System Analyst
 Emitel S.A.
