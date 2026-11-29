@@ -144,6 +144,8 @@ main > section:last-of-type a:focus-visible,
   display: grid;
   background: var(--primary);
   color: var(--on-primary);
+  position: relative;
+  overflow: clip;
 }
 
 .hero-copy {
@@ -152,11 +154,6 @@ main > section:last-of-type a:focus-visible,
 }
 
 /* Orbit motif behind the text: dots travel along ellipses seen in perspective. The centre sits behind the portrait edge. */
-.hero {
-  position: relative;
-  overflow: clip;
-}
-
 .orbits {
   position: absolute;
   inset: auto -100% calc(min(100vw, 32rem) - 9.8rem) auto;
@@ -167,8 +164,8 @@ main > section:last-of-type a:focus-visible,
   stroke-linecap: round;
   pointer-events: none;
   /* Narrow layout: the rings fade out towards the text at the top left. */
-  mask-image: linear-gradient(to top left, #000 40%, transparent 60%);
-  -webkit-mask-image: linear-gradient(to top left, #000 40%, transparent 60%);
+  mask-image: linear-gradient(to top left, #000 40%, rgb(0 0 0 / 0.3) 60%);
+  -webkit-mask-image: linear-gradient(to top left, #000 40%, rgb(0 0 0 / 0.3) 60%);
 }
 
 .hero-copy {
@@ -536,8 +533,8 @@ section > div > p + h3 {
     width: 100%;
     height: 100%;
     /* Wide layout: the rings are clear of the text column, which lies left of the portrait. */
-    mask-image: linear-gradient(to left, #000 43%, transparent 50%);
-    -webkit-mask-image: linear-gradient(to left, #000 43%, transparent 50%);
+    mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.3) 50%);
+    -webkit-mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.3) 50%);
   }
 
   /* The portrait stretches to the height of the copy. */
@@ -781,6 +778,7 @@ section > div > p + h3 {
   .topbar,
   .skip,
   .portrait,
+  .orbits,
   .chapter,
   .intro .actions {
     display: none;
