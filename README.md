@@ -16,7 +16,7 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
-| `checks/text/en.md`, `checks/text/pl.md` | The accepted page text; the visible text of each page must equal it word for word, apart from the language switch label; the text of each figure (title, SVG text, caption) follows its item paragraph |
+| `checks/text/en.md`, `checks/text/pl.md` | The accepted page text; the visible text of each page must equal it word for word, apart from the language switch label; the text of each figure (title, SVG text, caption) comes before its item paragraph, as in the markup |
 
 ## Checks
 

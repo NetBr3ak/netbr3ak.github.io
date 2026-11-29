@@ -150,7 +150,6 @@
         <div>
           <div class="pin">
             <h3>Document search (RAG)</h3>
-            <p>In <a href="https://tenzanlogic.com/desk/en/ask/">my demo</a>, the assistant answers a question from documents, quotes the sentence and links the PDF page it came from. When the evidence is too thin, it says so. At work I combine search by meaning with keyword search (BM25), and a reranker sets the final order of results.</p>
             <figure class="fig fig-rag"><svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-rag-title"><title id="fig-rag-title">Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF fuses the results, a reranker sets the order and the answer cites its source page.</title>
 <rect class="mu" x="10" y="58" width="180" height="88" rx="0"/><rect class="mu" x="210" y="58" width="180" height="88" rx="0"/><circle class="fm" cx="34" cy="94" r="3.5"/><circle class="fm" cx="46" cy="130" r="3.5"/><circle class="fm" cx="122" cy="92" r="3.5"/><circle class="fm" cx="134" cy="128" r="3.5"/><circle class="fm" cx="152" cy="104" r="3.5"/><circle class="fm" cx="168" cy="126" r="3.5"/><circle class="fm" cx="160" cy="92" r="3.5"/><circle class="fm" cx="118" cy="134" r="3.5"/><circle class="fm" cx="30" cy="116" r="3.5"/><circle class="fm" cx="86" cy="102" r="3.5"/><circle class="fm" cx="84" cy="124" r="3.5"/><circle class="fm" cx="100" cy="114" r="3.5"/><rect class="fm" x="222" y="88" width="34" height="7" rx="3.5"/><rect class="fm" x="262" y="88" width="22" height="7" rx="3.5"/><rect class="fm" x="290" y="88" width="40" height="7" rx="3.5"/><rect class="fm" x="336" y="88" width="30" height="7" rx="3.5"/><rect class="fm" x="222" y="101" width="28" height="7" rx="3.5"/><rect class="fm" x="256" y="101" width="44" height="7" rx="3.5"/><rect class="fm" x="306" y="101" width="24" height="7" rx="3.5"/><rect class="fm" x="336" y="101" width="36" height="7" rx="3.5"/><rect class="fm" x="222" y="114" width="40" height="7" rx="3.5"/><rect class="fm" x="268" y="114" width="30" height="7" rx="3.5"/><rect class="fm" x="304" y="114" width="38" height="7" rx="3.5"/><rect class="fm" x="348" y="114" width="24" height="7" rx="3.5"/><rect class="fm" x="222" y="127" width="22" height="7" rx="3.5"/><rect class="fm" x="250" y="127" width="40" height="7" rx="3.5"/><rect class="fm" x="296" y="127" width="34" height="7" rx="3.5"/><rect class="fm" x="336" y="127" width="30" height="7" rx="3.5"/>
 <g class="dat">
@@ -170,12 +169,12 @@
 <rect class="fs al" x="230" y="222" width="140" height="7" rx="3.5"/>
 <rect class="cp" x="318" y="236" width="62" height="22" rx="11"/><text class="ct mono" x="349" y="251.5" text-anchor="middle">p.&#160;12</text>
 </g></svg></figure>
+            <p>In <a href="https://tenzanlogic.com/desk/en/ask/">my demo</a>, the assistant answers a question from documents, quotes the sentence and links the PDF page it came from. When the evidence is too thin, it says so. At work I combine search by meaning with keyword search (BM25), and a reranker sets the final order of results.</p>
           </div>
         </div>
         <div>
           <div class="pin">
             <h3>Computer vision on RF-DETR</h3>
-            <p>I built a system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates.</p>
             <figure class="fig fig-vision">
 <svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-vision-title">
 <title id="fig-vision-title">Computer-generated scene: two vehicles on a road are detected, tracked under a stable ID, classified, and the licence plate of one is read.</title>
@@ -205,12 +204,12 @@
 <path class="ind" d="M330,297H370"/></g>
 </svg>
 <figcaption>Illustration: a computer-generated scene.</figcaption></figure>
+            <p>I built a system on RF-DETR that analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates.</p>
           </div>
         </div>
         <div>
           <div class="pin">
             <h3>Models on local hardware</h3>
-            <p>I run an open language model locally on one graphics card, without sending data to the cloud. I sped it up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass. The chart shows the measurement before and after the change. My app Voxmill turns speech into text with no internet connection.</p>
             <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122.</title>
 <text class="hd" x="20" y="30">llama.cpp, open language model</text>
 <line class="rule" x1="0" y1="44" x2="400" y2="44"/>
@@ -247,12 +246,12 @@
 <g class="rb"><rect class="inv" x="12" y="234" width="158" height="38"/><text x="20" y="262">97–122 <tspan class="u">tok/s</tspan></text>
 </g>
 </g></svg></figure>
+            <p>I run an open language model locally on one graphics card, without sending data to the cloud. I sped it up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass. The chart shows the measurement before and after the change. My app Voxmill turns speech into text with no internet connection.</p>
           </div>
         </div>
         <div>
           <div class="pin">
             <h3>MCP servers in Rust</h3>
-            <p>MCP servers give AI assistants read-only access to company data. I ported most of them from Python to Rust, and each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).</p>
             <figure class="fig fig-proof"><svg role="img" aria-labelledby="fig-proof-title" viewBox="0 0 400 300"><title id="fig-proof-title">Python and Rust server replies match in 97 of 97 cases, and a result cache raises throughput from 283 to 427 requests per second.</title>
 <g class="d"><rect x="24" y="34" width="96" height="20" rx="0"/><rect x="280" y="34" width="96" height="20" rx="0"/><path d="M120 44H184M216 44H280"/><rect x="24" y="60" width="96" height="20" rx="0"/><rect x="280" y="60" width="96" height="20" rx="0"/><path d="M120 70H184M216 70H280"/><rect x="24" y="86" width="96" height="20" rx="0"/><rect x="280" y="86" width="96" height="20" rx="0"/><path d="M120 96H184M216 96H280"/><rect x="24" y="112" width="96" height="20" rx="0"/><rect x="280" y="112" width="96" height="20" rx="0"/><path d="M120 122H184M216 122H280"/><rect x="24" y="138" width="96" height="20" rx="0"/><rect x="280" y="138" width="96" height="20" rx="0"/><path d="M120 148H184M216 148H280"/><rect x="24" y="230" width="352" height="12"/><rect x="24" y="270" width="352" height="12"/></g><g class="t"><text x="72" y="22">Python</text>
 <text x="328" y="22">Rust</text>
@@ -274,6 +273,7 @@
 <text class="v v2" x="376" y="264">427 <tspan class="u">req/s</tspan></text>
 <text class="ml" x="200" y="296">Load test: 2 cores, 64 concurrent connections</text>
 </g></svg></figure>
+            <p>MCP servers give AI assistants read-only access to company data. I ported most of them from Python to Rust, and each of the 97 reference replies matches the Python version byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (load test: 2 cores, 64 concurrent connections).</p>
           </div>
         </div>
       </div>

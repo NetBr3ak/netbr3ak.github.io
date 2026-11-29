@@ -512,23 +512,13 @@ li::marker {
   margin-top: 0.4rem;
 }
 
-/* Each item holds a pin: a heading, a figure and its text. The figure sits below the heading on phones, beside the text from 48rem. */
+/* Each item holds a pin: a heading, a figure and its text, in that order in the markup. The figure sits below the heading on phones, beside the text from 48rem. */
 .build .pin {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "head" "fig" "text";
-}
-
-.build h3 {
-  grid-area: head;
-}
-
-.build p {
-  grid-area: text;
 }
 
 .build .fig {
-  grid-area: fig;
   max-width: 28rem;
   margin-block: 0.75rem 1rem;
 }
@@ -545,7 +535,16 @@ li::marker {
     column-gap: 2rem;
   }
 
+  .build h3 {
+    grid-area: head;
+  }
+
+  .build p {
+    grid-area: text;
+  }
+
   .build .fig {
+    grid-area: fig;
     align-self: center;
     margin-block: 0;
   }
