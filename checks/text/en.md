@@ -4,6 +4,9 @@ AI Engineer in Kraków: AI projects at Emitel S.A. since April 2025
 I build AI applications and measure whether they work.
 Apps I built run in production at work: an IT service desk assistant, an app that drafts expenses from voice or text, and a risk analysis app. I also run an internal AI chat that answers from documents. I built a system that detects objects and reads licence plates in camera streams. I publish my numbers with the method used to measure them.
 Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp and computer vision on RF-DETR. In R&D work I pick models and settings by benchmark scores and measurements, and I check model output in code. I write Python and Rust.
+- [80–120 ms per 2560 × 1440 frame: RF-DETR Seg-Large segmentation on one graphics card](#experience)
+- 2 changes merged into open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16 Nov 2026) and [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27 Nov 2026), both with tests
+- [97–122 tokens/s instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change](#build)
 - [Email me](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)

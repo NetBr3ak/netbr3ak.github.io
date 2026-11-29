@@ -102,25 +102,34 @@
         <ellipse class="o4" cx="580" cy="330" rx="820" ry="220" transform="rotate(-3 580 330)"/>
         <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)"/>
       </svg>
-      <div class="hero-copy">
-        <div class="mask"><h1>Szymon Jędryczko</h1></div>
-        <p class="role">AI Engineer w Krakowie: projekty AI w Emitel S.A. od kwietnia 2025</p>
+      <div class="hero-copy" data-label="AI Engineer w Krakowie">
+        <div class="identity">
+          <div class="portrait">
+            <picture>
+              <source type="image/avif" srcset="../media/portrait-2026-400.avif 400w, ../media/portrait-2026-800.avif 800w" sizes="(min-width: 56rem) 176px, (min-width: 40rem) 128px, 96px">
+              <img src="../media/szymon-jedryczko-2026-400.jpg" alt="Portret Szymona Jędryczki" width="400" height="400" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="who">
+            <div class="mask"><h1>Szymon Jędryczko</h1></div>
+            <p class="role">AI Engineer w Krakowie: projekty AI w Emitel S.A. od kwietnia 2025</p>
+          </div>
+        </div>
         <div class="intro">
           <p class="headline">Tworzę aplikacje AI i mierzę, czy działają.</p>
-          <p>Moje aplikacje działają produkcyjnie w firmie: asystent zgłoszeń IT, aplikacja, która z głosu lub tekstu tworzy szkic wydatku, i aplikacja do analizy ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.</p>
-          <p>Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp i wizja komputerowa na RF-DETR. W pracach R&amp;D wybieram modele i ustawienia według wyników benchmarków i pomiarów, a odpowiedzi modeli sprawdzam w kodzie. Piszę w Pythonie i Ruście.</p>
+          <p class="summary">Moje aplikacje działają produkcyjnie w firmie: asystent zgłoszeń IT, aplikacja, która z głosu lub tekstu tworzy szkic wydatku, i aplikacja do analizy ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.</p>
+          <p class="summary summary-tech">Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp i wizja komputerowa na RF-DETR. W pracach R&amp;D wybieram modele i ustawienia według wyników benchmarków i pomiarów, a odpowiedzi modeli sprawdzam w kodzie. Piszę w Pythonie i Ruście.</p>
+          <ul class="proof" aria-label="Wyniki z metodą pomiaru">
+            <li data-label="RF-DETR: 80–120 ms na klatkę"><a href="#experience"><strong>80–120 ms</strong> <span>na klatkę 2560 × 1440: segmentacja RF-DETR Seg-Large na jednej karcie graficznej</span></a></li>
+            <li data-label="Przyjęte: Astro, sherpa-onnx"><strong>2 zmiany przyjęte</strong> <span>do open source: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> (16.11.2026) i <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">sherpa-onnx #4171</a> (27.11.2026), obie z testami</span></li>
+            <li data-label="LLM: 97–122 tokenów/s"><a href="#build"><strong>97–122 tokenów/s</strong> <span>zamiast 63–75: dekodowanie spekulatywne w llama.cpp, otwarty model językowy na jednej karcie graficznej, pomiar przed zmianą i po niej</span></a></li>
+          </ul>
           <ul class="actions">
             <li><a href="mailto:szymonjedryczko1@gmail.com">Napisz e-mail</a></li>
             <li><a href="https://github.com/NetBr3ak">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
           </ul>
         </div>
-      </div>
-      <div class="portrait">
-        <picture>
-          <source type="image/avif" srcset="../media/portrait-2026-400.avif 400w, ../media/portrait-2026-800.avif 800w" sizes="(min-width: 896px) 46vw, 100vw">
-          <img src="../media/szymon-jedryczko-2026-640.jpg" alt="Portret Szymona Jędryczki" width="640" height="640" fetchpriority="high">
-        </picture>
       </div>
     </div>
 

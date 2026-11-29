@@ -102,25 +102,34 @@
         <ellipse class="o4" cx="580" cy="330" rx="820" ry="220" transform="rotate(-3 580 330)"/>
         <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)"/>
       </svg>
-      <div class="hero-copy">
-        <div class="mask"><h1>Szymon Jędryczko</h1></div>
-        <p class="role">AI Engineer in Kraków: AI projects at Emitel S.A. since April 2025</p>
+      <div class="hero-copy" data-label="AI Engineer in Kraków">
+        <div class="identity">
+          <div class="portrait">
+            <picture>
+              <source type="image/avif" srcset="media/portrait-2026-400.avif 400w, media/portrait-2026-800.avif 800w" sizes="(min-width: 56rem) 176px, (min-width: 40rem) 128px, 96px">
+              <img src="media/szymon-jedryczko-2026-400.jpg" alt="Portrait of Szymon Jędryczko" width="400" height="400" fetchpriority="high">
+            </picture>
+          </div>
+          <div class="who">
+            <div class="mask"><h1>Szymon Jędryczko</h1></div>
+            <p class="role">AI Engineer in Kraków: AI projects at Emitel S.A. since April 2025</p>
+          </div>
+        </div>
         <div class="intro">
           <p class="headline">I build AI applications and measure whether they work.</p>
-          <p>Apps I built run in production at work: an IT service desk assistant, an app that drafts expenses from voice or text, and a risk analysis app. I also run an internal AI chat that answers from documents. I built a system that detects objects and reads licence plates in camera streams. I publish my numbers with the method used to measure them.</p>
-          <p>Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp and computer vision on RF-DETR. In R&amp;D work I pick models and settings by benchmark scores and measurements, and I check model output in code. I write Python and Rust.</p>
+          <p class="summary">Apps I built run in production at work: an IT service desk assistant, an app that drafts expenses from voice or text, and a risk analysis app. I also run an internal AI chat that answers from documents. I built a system that detects objects and reads licence plates in camera streams. I publish my numbers with the method used to measure them.</p>
+          <p class="summary summary-tech">Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp and computer vision on RF-DETR. In R&amp;D work I pick models and settings by benchmark scores and measurements, and I check model output in code. I write Python and Rust.</p>
+          <ul class="proof" aria-label="Results with their method">
+            <li data-label="RF-DETR: 80–120 ms per frame"><a href="#experience"><strong>80–120 ms</strong> <span>per 2560 × 1440 frame: RF-DETR Seg-Large segmentation on one graphics card</span></a></li>
+            <li data-label="Merged: Astro, sherpa-onnx"><strong>2 changes merged</strong> <span>into open source: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> (16 Nov 2026) and <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">sherpa-onnx #4171</a> (27 Nov 2026), both with tests</span></li>
+            <li data-label="LLM: 97–122 tokens/s"><a href="#build"><strong>97–122 tokens/s</strong> <span>instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change</span></a></li>
+          </ul>
           <ul class="actions">
             <li><a href="mailto:szymonjedryczko1@gmail.com">Email me</a></li>
             <li><a href="https://github.com/NetBr3ak">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
           </ul>
         </div>
-      </div>
-      <div class="portrait">
-        <picture>
-          <source type="image/avif" srcset="media/portrait-2026-400.avif 400w, media/portrait-2026-800.avif 800w" sizes="(min-width: 896px) 46vw, 100vw">
-          <img src="media/szymon-jedryczko-2026-640.jpg" alt="Portrait of Szymon Jędryczko" width="640" height="640" fetchpriority="high">
-        </picture>
       </div>
     </div>
 

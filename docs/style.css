@@ -1,5 +1,5 @@
-/* The light sibling of szymonjedryczko.vercel.app: the same ink and paper palette, a dark opening band beside the portrait,
-   ruled sections and one grayscale photograph. System fonts only: Helvetica Neue on Apple devices, its metric clones elsewhere.
+/* The light sibling of szymonjedryczko.vercel.app: the same ink and paper palette, a dark opening band with a small square portrait,
+   ruled sections and looping glyphs. System fonts only: Helvetica Neue on Apple devices, its metric clones elsewhere.
    No JavaScript: the motion is CSS, at the end of this file, and every state outside it is the finished state. */
 
 :root {
@@ -153,10 +153,10 @@ main > section:last-of-type a:focus-visible,
   padding: 4.25rem var(--gutter) 2.5rem;
 }
 
-/* Orbit motif behind the text: dots travel along ellipses seen in perspective. The centre sits behind the portrait edge. */
+/* Orbit motif behind the text: dots travel along ellipses seen in perspective. */
 .orbits {
   position: absolute;
-  inset: auto -100% calc(min(100vw, 32rem) - 9.8rem) auto;
+  inset: auto -100% -2rem auto;
   width: 260%;
   height: 24rem;
   fill: none;
@@ -212,10 +212,25 @@ main > section:last-of-type a:focus-visible,
   opacity: 0.28;
 }
 
+/* The portrait is square and sits beside the name: 96 px on phones, 176 px on wide screens. */
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.who {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
 .portrait {
   position: relative;
+  flex: none;
   overflow: clip;
-  height: min(100vw, 32rem);
+  width: 96px;
+  height: 96px;
   background: var(--stage);
 }
 
@@ -295,6 +310,67 @@ h1 {
 .intro > p + p {
   margin-top: 0.9rem;
   max-width: 32rem;
+}
+
+.summary-tech {
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+/* Proof strip: the number first, its method in the same item. */
+.proof {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.proof li {
+  margin-top: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.proof > li > a {
+  display: block;
+  text-decoration: none;
+}
+
+.proof > li > a:hover span {
+  text-decoration: underline;
+}
+
+.proof strong {
+  display: block;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.625rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.proof span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
+@media (min-width: 40rem) {
+  .identity {
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    width: 128px;
+    height: 128px;
+  }
+
+  .proof {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 }
 
 .actions {
@@ -580,16 +656,31 @@ section > div > p + h3 {
   object-fit: cover;
 }
 
-/* Wide screens: opening band beside the portrait; section names hang in a left column. */
+/* Wide screens: section names hang in a left column. */
 @media (min-width: 56rem) {
   .hero {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    padding-inline-start: var(--pad);
+    padding-inline: var(--pad) var(--gutter);
   }
 
   .hero-copy {
-    align-self: center;
-    padding: 5rem 3rem 3rem 0;
+    padding: 5rem 0 3rem;
+  }
+
+  .identity {
+    gap: 2rem;
+  }
+
+  .portrait {
+    width: 176px;
+    height: 176px;
+  }
+
+  .intro {
+    max-width: 52rem;
+  }
+
+  .intro > p + p {
+    max-width: 40rem;
   }
 
   .orbits {
@@ -599,15 +690,6 @@ section > div > p + h3 {
     /* Wide layout: the rings are clear of the text column, which lies left of the portrait. */
     mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.6) 50%);
     -webkit-mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.6) 50%);
-  }
-
-  /* The portrait stretches to the height of the copy. */
-  .portrait {
-    height: auto;
-  }
-
-  .hero-copy:only-child {
-    grid-column: 1 / -1;
   }
 
   .role {
@@ -698,6 +780,7 @@ section > div > p + h3 {
   .role,
   .headline,
   .intro > p + p,
+  .proof li,
   .actions li {
     animation: rise 0.7s var(--ease) calc(var(--step) * 70ms) both;
   }
@@ -714,16 +797,28 @@ section > div > p + h3 {
     --step: 3;
   }
 
-  .actions li:nth-child(1) {
+  .proof li:nth-child(1) {
     --step: 4;
   }
 
-  .actions li:nth-child(2) {
+  .proof li:nth-child(2) {
     --step: 5;
   }
 
-  .actions li:nth-child(3) {
+  .proof li:nth-child(3) {
     --step: 6;
+  }
+
+  .actions li:nth-child(1) {
+    --step: 7;
+  }
+
+  .actions li:nth-child(2) {
+    --step: 8;
+  }
+
+  .actions li:nth-child(3) {
+    --step: 9;
   }
 
   .stack > div:nth-child(2) {
