@@ -589,11 +589,6 @@ section > div > p + h3 {
   margin-top: 1rem;
 }
 
-.correction {
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--text-2);
-}
-
 .facts > div,
 .projects li,
 .education li {
@@ -630,30 +625,6 @@ section > div > p + h3 {
 .projects li + li,
 .education li + li {
   margin-top: 0;
-}
-
-/* The photograph is full-bleed: the width of the body, not of the viewport. */
-.chapter {
-  position: relative;
-  width: 100%;
-  height: clamp(14rem, 36vw, 32rem);
-  margin-top: clamp(3rem, 8vw, 6rem);
-  overflow: clip;
-  background: var(--stage);
-}
-
-/* Taller than its frame, so it can drift slower than the page. */
-.chapter picture {
-  position: absolute;
-  inset: -8% 0;
-  display: block;
-}
-
-.chapter img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 /* Wide screens: section names hang in a left column. */
@@ -858,26 +829,6 @@ section > div > p + h3 {
       }
     }
 
-    @keyframes open {
-      from {
-        clip-path: inset(0 17%);
-      }
-
-      to {
-        clip-path: inset(0);
-      }
-    }
-
-    @keyframes drift {
-      from {
-        transform: translateY(-6%);
-      }
-
-      to {
-        transform: translateY(6%);
-      }
-    }
-
     @keyframes progress {
       from {
         transform: scaleX(0);
@@ -923,18 +874,6 @@ section > div > p + h3 {
       .build > div {
         animation: rise 0.7s var(--ease) 0.5s both;
       }
-    }
-
-    .chapter {
-      animation: open linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    .chapter picture {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: cover;
     }
 
     /* Difference blend: white on the dark band shows light, white on paper shows dark. */
@@ -1151,7 +1090,6 @@ section > div > p + h3 {
   .skip,
   .portrait,
   .orbits,
-  .chapter,
   .intro .actions {
     display: none;
   }
@@ -1193,7 +1131,6 @@ section > div > p + h3 {
   }
 
   li,
-  .correction,
   .facts > div {
     break-inside: avoid;
   }

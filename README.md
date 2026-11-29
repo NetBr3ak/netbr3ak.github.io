@@ -1,7 +1,7 @@
 # netbr3ak.github.io
 
 The personal profile page of Szymon Jędryczko, in English (`docs/index.html`) and Polish (`docs/pl/index.html`).
-Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS only (entrance, scroll-driven rules, photograph and a reading progress bar inside `@supports (animation-timeline: view())`); with `prefers-reduced-motion: reduce` nothing animates.
+Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS only (entrance, scroll-driven rules and a reading progress bar inside `@supports (animation-timeline: view())`); with `prefers-reduced-motion: reduce` nothing animates.
 
 Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
@@ -12,7 +12,7 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
 | `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion and the four looping figures of "What I build" (inline SVG in the pages, 11 s CSS loops, finished frame under `prefers-reduced-motion: reduce`) |
-| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) and the grayscale photograph (AVIF 640 and 1280 px, WebP 1280 px) |
+| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -41,4 +41,3 @@ NODE_PATH=<node_modules folder> PATH=<node_modules folder>/.bin:$PATH sh checks/
 | Image | Source |
 |---|---|
 | Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-*.jpg`) | The owner's own photograph |
-| Photograph between Research and After hours (`docs/media/chapter-building-*`) | Steve Pancrate on Pexels, under the [Pexels licence](https://www.pexels.com/license/); converted to grayscale and cropped |
