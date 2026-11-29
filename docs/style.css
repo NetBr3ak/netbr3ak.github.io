@@ -154,8 +154,7 @@ main > section:last-of-type a:focus-visible,
 .portrait {
   position: relative;
   overflow: clip;
-  aspect-ratio: 1;
-  max-height: 32rem;
+  height: min(100vw, 32rem);
   background: var(--stage);
 }
 
@@ -250,10 +249,13 @@ h1 {
   margin-top: 0;
 }
 
+.actions + p {
+  margin-top: 1.25rem;
+}
+
 .actions a {
   padding-inline: 0.75rem;
   border: 1px solid currentColor;
-  border-radius: 0.25rem;
   text-decoration: none;
   font-weight: 700;
 }
@@ -282,6 +284,10 @@ main > section {
   border-top: 1px solid var(--rule);
 }
 
+main > section > div {
+  max-width: var(--measure);
+}
+
 /* Contact is an ink band that mirrors the opening band. */
 main > section:last-of-type {
   width: 100%;
@@ -299,7 +305,7 @@ main > section:last-of-type a[href^="mailto:"] {
 
 h2 {
   margin-bottom: 0.75rem;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -372,6 +378,11 @@ li::marker {
   font-size: var(--step-1);
 }
 
+section > div > h3 {
+  font-size: var(--step-1);
+  line-height: 1.25;
+}
+
 section > div > h3 + *,
 section > div > p + h3 {
   margin-top: 1rem;
@@ -380,7 +391,6 @@ section > div > p + h3 {
 .correction {
   padding: 0.75rem 1rem;
   border: 1px solid var(--text-2);
-  border-radius: 0.25rem;
 }
 
 .facts > div,
@@ -388,6 +398,11 @@ section > div > p + h3 {
 .education li {
   padding-block: 0.65rem;
   border-top: 1px solid var(--rule);
+}
+
+.education li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .facts dt,
@@ -454,8 +469,7 @@ section > div > p + h3 {
 
   /* The portrait stretches to the height of the copy. */
   .portrait {
-    aspect-ratio: auto;
-    max-height: none;
+    height: auto;
   }
 
   .hero-copy:only-child {
@@ -478,7 +492,6 @@ section > div > p + h3 {
 
   h2 {
     margin-bottom: 0;
-    font-size: 2rem;
   }
 
   /* Bullets hang in the gutter so item text lines up with the paragraphs. */
