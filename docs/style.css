@@ -22,7 +22,7 @@
 
   --gutter: min(1.25rem, 4vw);
   --wide: 64rem;
-  --label: 12rem;
+  --label: 15rem;
   --gap: 2.5rem;
   --measure: 40rem;
   /* Left edge of the text column; a percentage, so it resolves against the width of the block that uses it. */
@@ -55,7 +55,7 @@ html {
 body {
   position: relative;
   margin: 0;
-  padding: 0 0 5rem;
+  padding: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
@@ -129,6 +129,7 @@ a:focus-visible {
 
 .topbar a:focus-visible,
 .hero a:focus-visible,
+main > section:last-of-type a:focus-visible,
 .skip:focus-visible {
   outline-color: var(--on-primary);
 }
@@ -154,6 +155,7 @@ a:focus-visible {
   position: relative;
   overflow: clip;
   aspect-ratio: 1;
+  max-height: 32rem;
   background: var(--stage);
 }
 
@@ -268,7 +270,7 @@ h1 {
 
 .actions li:first-child a:hover {
   background: transparent;
-  color: var(--on-primary);
+  color: inherit;
 }
 
 /* Sections. */
@@ -280,9 +282,24 @@ main > section {
   border-top: 1px solid var(--rule);
 }
 
+/* Contact is an ink band that mirrors the opening band. */
+main > section:last-of-type {
+  width: 100%;
+  padding: clamp(3rem, 8vw, 6rem) var(--pad);
+  border-top: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+main > section:last-of-type a[href^="mailto:"] {
+  font-size: clamp(1.25rem, 0.9rem + 2vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
 h2 {
   margin-bottom: 0.75rem;
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -438,6 +455,7 @@ section > div > p + h3 {
   /* The portrait stretches to the height of the copy. */
   .portrait {
     aspect-ratio: auto;
+    max-height: none;
   }
 
   .hero-copy:only-child {
@@ -460,6 +478,7 @@ section > div > p + h3 {
 
   h2 {
     margin-bottom: 0;
+    font-size: 2rem;
   }
 
   /* Bullets hang in the gutter so item text lines up with the paragraphs. */
@@ -470,6 +489,10 @@ section > div > p + h3 {
 
 /* Motion. Each rule starts from a state that is already readable; text never leaves full opacity. */
 @media screen and (prefers-reduced-motion: no-preference) {
+  .actions a {
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
   @keyframes rise {
     from {
       transform: translateY(16px);
@@ -582,6 +605,10 @@ section > div > p + h3 {
       border-top: 0;
     }
 
+    main > section:last-of-type::before {
+      content: none;
+    }
+
     main > section::before {
       content: "";
       position: absolute;
@@ -600,6 +627,18 @@ section > div > p + h3 {
       animation: lift linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 25%;
+    }
+
+    /* On wide screens the first section is already part-way in view at load, so it joins the entrance instead. */
+    @media (min-width: 56rem) {
+      main > section:first-of-type::before {
+        animation: draw 0.9s var(--ease) 0.45s both;
+      }
+
+      main > section:first-of-type h2,
+      .build > div {
+        animation: rise 0.7s var(--ease) 0.5s both;
+      }
     }
 
     .chapter {
@@ -673,6 +712,12 @@ section > div > p + h3 {
     display: block;
     margin-top: 1rem;
     padding-top: 0.6rem;
+  }
+
+  main > section:last-of-type {
+    background: transparent;
+    color: var(--text);
+    padding: 0.6rem 0 0;
   }
 
   h2,
