@@ -166,6 +166,9 @@ main > section:last-of-type a:focus-visible,
   stroke: currentColor;
   stroke-linecap: round;
   pointer-events: none;
+  /* Narrow layout: the rings fade out towards the text at the top left. */
+  mask-image: linear-gradient(to top left, #000 40%, transparent 60%);
+  -webkit-mask-image: linear-gradient(to top left, #000 40%, transparent 60%);
 }
 
 .hero-copy {
@@ -532,6 +535,9 @@ section > div > p + h3 {
     inset: 0;
     width: 100%;
     height: 100%;
+    /* Wide layout: the rings are clear of the text column, which lies left of the portrait. */
+    mask-image: linear-gradient(to left, #000 43%, transparent 50%);
+    -webkit-mask-image: linear-gradient(to left, #000 43%, transparent 50%);
   }
 
   /* The portrait stretches to the height of the copy. */
