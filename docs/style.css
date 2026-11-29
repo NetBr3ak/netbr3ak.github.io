@@ -598,14 +598,29 @@ li::marker {
   font-size: var(--step-1);
 }
 
-section > div > h3 {
+section > div > h3,
+.project-head > h3 {
   font-size: var(--step-1);
   line-height: 1.25;
 }
 
 section > div > h3 + *,
-section > div > p + h3 {
+section > div > .project-head + *,
+section > div > p + :is(h3, .project-head) {
   margin-top: 1rem;
+}
+
+/* The first project has the same tile as the rows below, beside its name. */
+.project-head {
+  --glyph: 3.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.project-head .row-glyph {
+  flex: none;
+  align-self: auto;
 }
 
 .facts > div,
@@ -684,6 +699,11 @@ section > div > p + h3 {
 }
 
 @media (min-width: 48rem) {
+  .project-head {
+    --glyph: 4.5rem;
+    gap: 1.25rem;
+  }
+
   :is(.projects, .oss) > li {
     --glyph: 4.5rem;
     grid-template-areas: "glyph head" "glyph text";
@@ -1477,6 +1497,9 @@ section > div > p + h3 {
 /* Tokens (TinyServe): a row of tokens fills one by one; three candidates for the next one, the tallest wins. */
 .g-tokens .tb { transform-box: fill-box; transform-origin: center bottom; }
 
+/* Voice (Voxmill): five sound-wave bars grow, an arrow, then four lines of text are written. */
+.g-voice .v-line { stroke-width: 3; stroke-linecap: butt; }
+
 /* Git (Open source). Upstream is dim, the owner's own work is ink. Hollow head = not merged yet. */
 .git .git-step { transform-box: fill-box; transform-origin: center; }
 .git .git-head { stroke-width: 1.5; }
@@ -1518,6 +1541,7 @@ section > div > p + h3 {
   .g-schedule .m-down { animation-name: m-down; }
   .g-schedule .m-path { animation-name: m-path; }
 
+  .g-voice :is(.v-b1, .v-b2, .v-b3, .v-b4, .v-b5, .v-arrow, .v-l1, .v-l2, .v-l3, .v-l4),
   .g-ask :is(.q-hl, .q-link, .q-a1, .q-a2, .q-a3, .q-tag),
   .g-tokens :is(.tk-b1, .tk-b2, .tk-b3, .tk-pick, .tk-c1, .tk-c2, .tk-c3, .tk-c4, .tk-c5),
   .g-release :is(.rl-s1, .rl-s2, .rl-s3, .rl-v1, .rl-v2, .rl-v3) {
@@ -1538,6 +1562,16 @@ section > div > p + h3 {
   .g-tokens .tk-b3 { animation-name: tk-b3; }
   .g-tokens .tk-pick { animation-name: tk-pick; }
   .g-tokens .tk-c5 { animation-name: tk-c5; }
+  .g-voice .v-b1 { animation-name: v-b1; }
+  .g-voice .v-b2 { animation-name: v-b2; }
+  .g-voice .v-b3 { animation-name: v-b3; }
+  .g-voice .v-b4 { animation-name: v-b4; }
+  .g-voice .v-b5 { animation-name: v-b5; }
+  .g-voice .v-arrow { animation-name: v-arrow; }
+  .g-voice .v-l1 { animation-name: v-l1; }
+  .g-voice .v-l2 { animation-name: v-l2; }
+  .g-voice .v-l3 { animation-name: v-l3; }
+  .g-voice .v-l4 { animation-name: v-l4; }
   .g-release .rl-s1 { animation-name: rl-s1; }
   .g-release .rl-v1 { animation-name: rl-v1; }
   .g-release .rl-s2 { animation-name: rl-s2; }
@@ -1599,6 +1633,17 @@ section > div > p + h3 {
 @keyframes tk-b3 { 0%, 27.6% { scale: 1 0; } 32.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes tk-pick { 0%, 36% { opacity: 0; } 38.4%, 92% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes tk-c5 { 0%, 39.6% { scale: 0 1; } 43.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+
+@keyframes v-b1 { 0%, 2% { scale: 1 0; } 6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-b2 { 0%, 4% { scale: 1 0; } 8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-b3 { 0%, 6% { scale: 1 0; } 10%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-b4 { 0%, 8% { scale: 1 0; } 12%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-b5 { 0%, 10% { scale: 1 0; } 14%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-arrow { 0%, 14% { clip-path: inset(0 100% 0 0); } 18%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
+@keyframes v-l1 { 0%, 18% { scale: 0 1; } 24%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-l2 { 0%, 23% { scale: 0 1; } 29%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-l3 { 0%, 28% { scale: 0 1; } 34%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
+@keyframes v-l4 { 0%, 33% { scale: 0 1; } 39%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 
 @keyframes rl-s1 { 0%, 3.6% { scale: 0 1; } 9.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes rl-v1 { 0%, 9.6% { clip-path: inset(0 100% 0 0); } 14.4%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
