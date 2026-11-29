@@ -2,14 +2,14 @@ Skip to content
 # Szymon Jędryczko
 AI Engineer in Kraków, almost 4 years in IT (since January 2023): AI projects at Emitel S.A. since April 2025
 I build AI applications and measure whether they work.
-Three AI apps I built run in production at the company: IT service desk, expenses and risk analysis. I also run an internal AI chat that answers from documents. I built a system that detects objects in camera video and reads licence plates. Every number comes with its measurement method.
-Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp, computer vision on RF-DETR and R&D work. I write Python and Rust.
-- [80–120 ms per 2560 × 1440 frame: RF-DETR Seg-Large segmentation on one graphics card](#experience)
-- 2 changes merged into open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16 Nov 2026) and [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27 Nov 2026), both with tests
-- [97–122 tokens/s instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change](#build)
 - [Email me](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
+- [80–120 ms per 2560 × 1440 frame: RF-DETR Seg-Large segmentation on one graphics card](#experience)
+- 2 changes merged into open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16 Nov 2026) and [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27 Nov 2026), both with tests
+- [97–122 tokens/s instead of 63–75: speculative decoding in llama.cpp, an open language model on one graphics card, measured before and after the change](#build)
+Three AI apps I built run in production at the company: IT service desk, expenses and risk analysis. I also run an internal AI chat that answers from documents. I built a system that detects objects in camera video and reads licence plates. Every number comes with its measurement method.
+Technical scope: LLM and RAG applications with hybrid search, MCP servers (services that give AI assistants read-only access to company data), local inference in llama.cpp, computer vision on RF-DETR and R&D work. I write Python and Rust.
 ## How I work
 - I measure before I choose: the embedding model by Polish PIRB benchmark scores, model-serving settings by measured speed and GPU memory use.
 - The model proposes, a person approves: an IT ticket or an expense draft goes ahead only after the user confirms it. In the service desk assistant, code also checks the model's output: allowed categories, priority rules, completeness.

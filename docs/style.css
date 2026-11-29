@@ -307,9 +307,13 @@ h1 {
   text-wrap: balance;
 }
 
-.intro > p + p {
+.intro > .summary {
   margin-top: 0.9rem;
   max-width: 32rem;
+}
+
+.proof + .summary {
+  margin-top: 1.5rem;
 }
 
 /* A hyphenated name stays on one line; the hyphen is a real one, so the copied text and search stay plain. */
@@ -796,7 +800,7 @@ section > div > p + h3 {
   }
 
   .hero-copy {
-    padding: 5rem 0 3rem;
+    padding: 4rem 0 3rem;
   }
 
   .identity {
@@ -812,7 +816,7 @@ section > div > p + h3 {
     max-width: 52rem;
   }
 
-  .intro > p + p {
+  .intro > .summary {
     max-width: 40rem;
   }
 
@@ -912,7 +916,7 @@ section > div > p + h3 {
 
   .role,
   .headline,
-  .intro > p + p,
+  .summary,
   .proof li,
   .actions li {
     animation: rise 0.7s var(--ease) calc(var(--step) * 70ms) both;
@@ -926,31 +930,31 @@ section > div > p + h3 {
     --step: 2;
   }
 
-  .intro > p + p {
+  .actions li:nth-child(1) {
     --step: 3;
   }
 
-  .proof li:nth-child(1) {
+  .actions li:nth-child(2) {
     --step: 4;
   }
 
-  .proof li:nth-child(2) {
+  .actions li:nth-child(3) {
     --step: 5;
   }
 
-  .proof li:nth-child(3) {
+  .proof li:nth-child(1) {
     --step: 6;
   }
 
-  .actions li:nth-child(1) {
+  .proof li:nth-child(2) {
     --step: 7;
   }
 
-  .actions li:nth-child(2) {
+  .proof li:nth-child(3) {
     --step: 8;
   }
 
-  .actions li:nth-child(3) {
+  .summary {
     --step: 9;
   }
 

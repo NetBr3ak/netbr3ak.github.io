@@ -2,14 +2,14 @@ Przejdź do treści
 # Szymon Jędryczko
 AI Engineer w Krakowie, prawie 4 lata w IT (od stycznia 2023): projekty AI w Emitel S.A. od kwietnia 2025
 Tworzę aplikacje AI i mierzę, czy działają.
-Trzy moje aplikacje AI działają produkcyjnie w firmie: obsługa zgłoszeń IT, rozliczanie wydatków i analiza ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.
-Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
-- [80–120 ms na klatkę 2560 × 1440: segmentacja RF-DETR Seg-Large na jednej karcie graficznej](#experience)
-- 2 zmiany przyjęte do open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16.11.2026) i [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27.11.2026), obie z testami
-- [97–122 tokenów/s zamiast 63–75: dekodowanie spekulatywne w llama.cpp, otwarty model językowy na jednej karcie graficznej, pomiar przed zmianą i po niej](#build)
 - [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
+- [80–120 ms na klatkę 2560 × 1440: segmentacja RF-DETR Seg-Large na jednej karcie graficznej](#experience)
+- 2 zmiany przyjęte do open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) (16.11.2026) i [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) (27.11.2026), obie z testami
+- [97–122 tokenów/s zamiast 63–75: dekodowanie spekulatywne w llama.cpp, otwarty model językowy na jednej karcie graficznej, pomiar przed zmianą i po niej](#build)
+Trzy moje aplikacje AI działają produkcyjnie w firmie: obsługa zgłoszeń IT, rozliczanie wydatków i analiza ryzyka. Utrzymuję też wewnętrzny czat AI, który odpowiada na podstawie dokumentów. Zbudowałem system, który w obrazie z kamer wykrywa obiekty i odczytuje tablice rejestracyjne. Liczby podaję razem z metodą pomiaru.
+Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP (usługi, które dają asystentom AI dostęp do danych firmy tylko do odczytu), lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
 ## Jak pracuję
 - Najpierw mierzę, potem wybieram: model embeddingów według wyników benchmarku PIRB dla języka polskiego, ustawienia serwowania modeli według zmierzonej szybkości i zajętości pamięci GPU.
 - Model proponuje, człowiek zatwierdza: zgłoszenie IT i szkic wydatku idą dalej dopiero po potwierdzeniu przez użytkownika. W asystencie zgłoszeń odpowiedź modelu sprawdza też kod: dozwolone kategorie, reguły priorytetu, kompletność.
