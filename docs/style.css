@@ -843,24 +843,25 @@ section > div > p + h3 {
     column-gap: var(--gap);
   }
 
-  /* The build items hold a figure beside their text: this section uses the full width of the page. */
+  /* The build items hold a 30rem figure beside their text: the heading stacks above, so the item gets the full width of the page. */
   main > section[aria-labelledby="build"] {
-    grid-template-columns: var(--label) minmax(0, calc(var(--wide) - var(--label) - var(--gap)));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main > section[aria-labelledby="build"] h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .build .pin {
+    grid-template-columns: minmax(0, 1fr) 30rem;
+  }
+
+  .build .fig {
+    max-width: none;
   }
 
   h2 {
     margin-bottom: 0;
-  }
-
-  /* Between 56rem and 72rem the label column would leave the build text under 20 characters a line: stack the heading above. */
-  @media (max-width: 72rem) {
-    main > section[aria-labelledby="build"] {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    main > section[aria-labelledby="build"] h2 {
-      margin-bottom: 0.75rem;
-    }
   }
 
   /* Bullets hang in the gutter so item text lines up with the paragraphs. */
@@ -1057,9 +1058,10 @@ section > div > p + h3 {
         block-size: 65svh;
       }
 
+      /* On a phone the stage is centred in the screen, so the spare height splits above and below the figure. */
       .build .pin {
         position: sticky;
-        top: 1rem;
+        top: max(1rem, calc(50svh - 18rem));
       }
 
       /* The figure loops build in the first 4.3 s of 11 s. A count of 4.3 / 11 spreads exactly that part over the range, and fill-mode
@@ -1094,6 +1096,13 @@ section > div > p + h3 {
         .build .fig svg *,
         .build .pin h3::after {
           animation-range: cover 40svh cover 100svh;
+        }
+      }
+
+      /* From 56rem the pin is about 22.5rem tall (30rem figure), so the same centring takes 11.25rem. */
+      @media (min-width: 56rem) {
+        .build .pin {
+          top: calc(50svh - 11.25rem);
         }
       }
     }
