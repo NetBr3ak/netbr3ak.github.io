@@ -6,15 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
-<title>Szymon Jędryczko | AI Applications and Integration</title>
-<meta name="description" content="I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.">
+<title>Szymon Jędryczko | AI Engineer: LLM, RAG, computer vision</title>
+<meta name="description" content="AI Engineer. I ship LLM applications to production: RAG, MCP servers, local models and computer vision on RF-DETR. Python and Rust, numbers with their method.">
 <link rel="canonical" href="https://netbr3ak.github.io/">
 <link rel="alternate" hreflang="en" href="https://netbr3ak.github.io/">
 <link rel="alternate" hreflang="pl" href="https://netbr3ak.github.io/pl/">
 <link rel="alternate" hreflang="x-default" href="https://netbr3ak.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Szymon Jędryczko | AI Applications and Integration">
-<meta property="og:description" content="I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.">
+<meta property="og:description" content="AI Engineer. I ship LLM applications to production: RAG, MCP servers, local models and computer vision on RF-DETR. Python and Rust, numbers with their method.">
 <meta property="og:url" content="https://netbr3ak.github.io/">
 <meta property="og:site_name" content="Szymon Jędryczko">
 <meta property="og:locale" content="en_GB">
@@ -28,7 +28,7 @@
 <meta property="profile:username" content="NetBr3ak">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Szymon Jędryczko | AI Applications and Integration">
-<meta name="twitter:description" content="I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.">
+<meta name="twitter:description" content="AI Engineer. I ship LLM applications to production: RAG, MCP servers, local models and computer vision on RF-DETR. Python and Rust, numbers with their method.">
 <meta name="twitter:image" content="https://netbr3ak.github.io/og.png">
 <meta name="twitter:image:alt" content="Szymon Jędryczko, Enterprise IT System Analyst">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -40,10 +40,10 @@
   "@id": "https://netbr3ak.github.io/#profilepage",
   "url": "https://netbr3ak.github.io/",
   "name": "Szymon Jędryczko | AI Applications and Integration",
-  "description": "I build AI applications and measure whether they work: document search, assistants with human approval and locally hosted models.",
+  "description": "AI Engineer. I ship LLM applications to production: RAG, MCP servers, local models and computer vision on RF-DETR. Python and Rust, numbers with their method.",
   "inLanguage": "en",
   "dateCreated": "2026-11-16T18:48:00+01:00",
-  "dateModified": "2026-11-29T18:00:00+01:00",
+  "dateModified": "2026-11-29T17:34:09+01:00",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://netbr3ak.github.io/#person",
@@ -103,10 +103,10 @@
       </svg>
       <div class="hero-copy">
         <div class="mask"><h1>Szymon Jędryczko</h1></div>
-        <p class="role">Enterprise IT System Analyst</p>
+        <p class="role">AI Engineer · LLM, RAG, MCP, computer vision</p>
         <div class="intro">
           <p class="headline">I build AI applications and measure whether they work.</p>
-          <p>I connect language models to company systems: I build document search and assistants whose drafts a person approves, and I run some models on local hardware. I publish my numbers with the method used to measure them. The open source projects Astro and sherpa-onnx merged my changes.</p>
+          <p>I ship LLM applications to production: document search (RAG), MCP servers and locally hosted models. I also build computer vision systems on RF-DETR. I write Python and Rust, and I publish my numbers with the method used to measure them. The open source projects Astro and sherpa-onnx merged my changes.</p>
           <ul class="actions">
             <li><a href="https://www.linkedin.com/in/szymon-jedryczko">LinkedIn</a></li>
             <li><a href="mailto:szymonjedryczko1@gmail.com">Email</a></li>
@@ -127,15 +127,19 @@
       <div class="build">
         <div>
           <h3>Search that does not guess</h3>
-          <p>I combine search by meaning with keyword matching and check each passage's relevance a second time. The answer quotes the sentence and links the page it came from. When the evidence is too weak, the assistant says so. I test this on questions I never used for tuning.</p>
+          <p>I combine search by meaning (dense vectors) with keywords (BM25), fuse the results with RRF in Qdrant, and a reranker scores every passage a second time. The answer quotes the sentence and its source page. When the evidence is too weak, the assistant says so.</p>
         </div>
         <div>
-          <h3>Models on the user's device</h3>
-          <p>My app turns speech into text on Apple computers, without an internet connection. In my browser demo, a small language model answers on the graphics card, with no server. Another tool removes names, email addresses and API keys from text before it reaches an AI chat. Recordings and text stay on the device.</p>
+          <h3>Computer vision on RF-DETR</h3>
+          <p>My vision system analyses camera streams: it detects objects, tracks each one under a stable ID, classifies it and reads licence plates. For another task I fine-tuned RF-DETR Large on 1,439 images: 77.2% mAP@50 (mean average precision of detection) on 147 test images the model never saw in training.</p>
+        </div>
+        <div>
+          <h3>Models on your own hardware</h3>
+          <p>I run Qwen3.8-27B locally in llama.cpp. Speculative decoding, where the model drafts several tokens ahead and checks them in one pass, raised its speed from 63–75 to 97–122 tokens per second on one graphics card. My app Voxmill turns speech into text with no internet connection.</p>
         </div>
         <div>
           <h3>Results you can check</h3>
-          <p>In Helio, an analytics tool for solar farms, the language model never supplies its own numbers. Each number in a report cites a logged database query, and a check rejects the report when one differs from its query result. In tests, my reader for HDF4 satellite files must return the same bytes as the reference C library. In my research, I withdrew a speedup I had announced when a new measurement did not confirm it.</p>
+          <p>I ported 4 MCP servers, through which AI assistants read company data, from Python to Rust. Each of the 97 reference replies matches byte for byte, and one server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 connections). In my research, I withdrew a speedup I had announced when a new measurement did not confirm it.</p>
         </div>
       </div>
     </section>
@@ -148,10 +152,15 @@
             <p class="employer">Emitel S.A.</p>
             <p class="period">since April 2025</p>
             <ul>
-              <li>I built a document search engine. It combines search by meaning with keyword matching and reranks the passages before the language model sees them.</li>
-              <li>I deployed an assistant that drafts a ticket from a description. The application checks the required fields, and the ticket reaches the system only after the user approves it.</li>
-              <li>I maintain an internal AI chat that uses cloud models and locally hosted models. Before each update, I check that I can roll it back.</li>
-              <li>I rewrote integration services from Python to Rust. In regression tests, the new version returned the same responses as the reference.</li>
+              <li>I am the company's only AI specialist and take AI projects from idea to production: LLM applications, RAG, MCP servers and local inference.</li>
+              <li>I built and run the company AI chat: Open WebUI in Docker, Gemini in the cloud and a local Qwen on llama.cpp, RAG over company documents, MCP servers as tools and a tested rollback for every update.</li>
+              <li>Hybrid search: dense and BM25 vectors fused with RRF in Qdrant, plus a reranker. When 74.6% of measured chunks exceeded the 512-token limit, I switched to chunking by model tokens.</li>
+              <li>Speculative decoding in llama.cpp took Qwen3.8-27B on one graphics card from 63–75 to 97–122 tokens per second. I chose each setting by measured speed and GPU memory use.</li>
+              <li>I built 5 read-only MCP servers and ported 4 of them from Python to Rust (tokio, hyper). Each of the 97 reference replies matches byte for byte. After tuning, one server handles 427 requests per second with a result cache and 283 without it (2 cores, 64 concurrent connections).</li>
+              <li>An IT service desk assistant drafts tickets from Polish descriptions (Gemini function calling). Code checks the categories, priority rules and completeness, and a ticket is submitted only after the user confirms it.</li>
+              <li>I built an RF-DETR vision system for camera streams (RTSP): it detects, tracks and classifies objects and reads licence plates. RF-DETR Seg-Large segmentation takes 80–120 ms per 2560 × 1440 frame on one graphics card. A separate RF-DETR Large detector, fine-tuned on 1,439 images, reaches 77.2% mAP@50 on 147 test images.</li>
+              <li>In 2025 I ran open language models in production on TensorRT-LLM and vision models (YOLO, RT-DETR) as TensorRT engines on CUDA, and sped them up with PyTorch compilation, ONNX export and FP16 and INT8 quantization.</li>
+              <li>I give AI trainings and talks at internal company conferences.</li>
             </ul>
           </article>
           <article>
@@ -159,8 +168,7 @@
             <p class="employer">Emitel S.A.</p>
             <p class="period">January to April 2025</p>
             <ul>
-              <li>I maintained Internet of Things (IoT) systems and applications.</li>
-              <li>I tuned message queues and built pipelines for logs and metrics.</li>
+              <li>I maintained IoT and Smart City infrastructure with its LoRaWAN networks, tuned RabbitMQ clusters and built log and metric pipelines on ELK and Grafana.</li>
             </ul>
           </article>
           <article>
