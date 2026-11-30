@@ -440,6 +440,33 @@ main > section > div {
   max-width: var(--measure);
 }
 
+/* Photo bands between sections: decorative (empty alt), never taller than about 40% of a 800 px desktop viewport
+   or 220 px on a phone. The image is taller than its frame, so the scroll drift never shows an edge. */
+.band {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), var(--wide));
+  aspect-ratio: 2 / 1;
+  margin: clamp(3rem, 8vw, 6rem) auto 0;
+  overflow: clip;
+  background: var(--stage);
+}
+
+/* Out of flow, so the image never stretches the band past its aspect ratio. */
+.band img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 100%;
+  height: 116%;
+  object-fit: cover;
+}
+
+@media (min-width: 40rem) {
+  .band {
+    aspect-ratio: 10 / 3;
+  }
+}
+
 /* Contact is an ink band that mirrors the opening band. */
 main > section:last-of-type {
   width: 100%;
@@ -1276,6 +1303,42 @@ section > div > p + :is(h3, .project-head) {
       pointer-events: none;
       animation: progress linear both;
       animation-timeline: scroll(root);
+    }
+  }
+
+  /* Photo bands: the image opens from the left edge as the band enters, then drifts up with the scroll. */
+  @keyframes band-open {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+
+  @keyframes band-drift {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-13.5%);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .band {
+      view-timeline: --band block;
+    }
+
+    .band img {
+      animation: band-open linear both, band-drift linear both;
+      animation-timeline: --band, --band;
+      animation-range: entry 10% cover 45%, cover 0% cover 100%;
+    }
+  }
+
+  /* Without scroll-driven animation the photo still moves: a slow drift up and back. */
+  @supports not (animation-timeline: view()) {
+    .band img {
+      animation: band-drift 14s var(--ease) infinite alternate;
     }
   }
 }
