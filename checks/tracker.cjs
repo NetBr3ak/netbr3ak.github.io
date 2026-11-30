@@ -1,6 +1,7 @@
 // Tracker checks against the local docs/ server started by checks/browser.sh: no script, tracker data in range, the scan follows
 // the scroll, the hero boxes move and keep off the text, the portrait lock and the target corners settle, the page never scrolls
-// sideways, one crop of edge maps per view, the control lock on hover and focus.
+// sideways, one crop of edge maps per view, the control lock on hover and focus, hero boxes on their dots and axis-aligned,
+// the lock readout on a loop, heading corners that hug their text.
 const { chromium } = require('playwright');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4480';
@@ -202,6 +203,79 @@ async function checkControlLock(page, label) {
   if (colours[0] !== colours[1]) problems.push(`${label}: hero button corners ${colours[0]}, focus ring ${colours[1]}`);
 }
 
+// Each visible hero box sits on a dot of its orbit (within 3 px), at the top and after 200 px of scroll: the dots are dashes of
+// length 0 at k * gap - dashoffset along the ellipse, which getPointAtLength places on the screen.
+async function checkHeroDots(page, label) {
+  for (const y of [0, 200]) {
+    await page.evaluate((y) => scrollTo(0, y), y);
+    for (let n = 0; n < 3; n++) {
+      await settle(page);
+      const misses = await page.evaluate(() => [...document.querySelectorAll('.orbits .hb')].flatMap((hb, i) => {
+        const box = hb.querySelector(':scope > g');
+        if (!(parseFloat(getComputedStyle(box).opacity) > 0)) return [];
+        const ring = [...document.querySelectorAll('.orbits ellipse')].find((e) => e.getAttribute('transform') === hb.getAttribute('transform'));
+        const gap = parseFloat(getComputedStyle(ring).strokeDasharray.split(/[ ,]+/)[1]);
+        const offset = parseFloat(getComputedStyle(ring).strokeDashoffset);
+        const total = ring.getTotalLength();
+        const ctm = ring.getScreenCTM();
+        const centre = box.getScreenCTM();
+        let best = Infinity;
+        for (let k = 0; k * gap < total + gap; k++) {
+          const s = (((k * gap - offset) % total) + total) % total;
+          const p = new DOMPoint(ring.getPointAtLength(s).x, ring.getPointAtLength(s).y).matrixTransform(ctm);
+          best = Math.min(best, Math.hypot(p.x - centre.e, p.y - centre.f));
+        }
+        return best > 3 ? [`box ${i} on ${ring.getAttribute('class')} is ${best.toFixed(1)} px from a dot`] : [];
+      }));
+      misses.forEach((m) => problems.push(`${label}: scroll ${y}, sample ${n}: ${m}`));
+      await page.waitForTimeout(300);
+    }
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+}
+
+// Hero boxes are axis-aligned, like a detector's, and each marks its tracked object with a dot at its centre.
+function checkHeroBoxShape(page, label) {
+  return page.evaluate(() => [...document.querySelectorAll('.orbits .hb')].flatMap((hb, i) => {
+    const out = [];
+    for (const path of hb.querySelectorAll('path')) {
+      const m = path.getScreenCTM();
+      if (Math.abs(m.b) > 1e-3 || Math.abs(m.c) > 1e-3) out.push(`box ${i} bracket is rotated (b ${m.b.toFixed(3)}, c ${m.c.toFixed(3)})`);
+    }
+    if (!hb.querySelector('circle')) out.push(`box ${i} has no centre dot`);
+    return out;
+  })).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
+// The portrait lock keeps reading: its readout shows the centre digits at every width and rolls again on a loop.
+function checkLockLoop(page, label) {
+  return page.evaluate(() => {
+    const out = [];
+    const lock = document.querySelector('.lock');
+    if (!getComputedStyle(lock, '::after').content.includes('counter(lx')) out.push('lock readout shows no centre digits');
+    const loops = document.getAnimations().filter((a) => a.effect?.target === lock && a.effect.getComputedTiming().iterations === Infinity);
+    if (!loops.length) out.push('lock does not loop');
+    return out;
+  }).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
+// The lock corners of a heading hug its text: the heading box is no taller than its lines (8 px for line leading), and a
+// one-line heading is no wider than its words (a wrapped line box keeps the column width; CSS cannot shrink it to the longest line).
+function checkTargetHug(page, label) {
+  return page.evaluate(() => ['#stack', '#research'].flatMap((selector) => {
+    const h2 = document.querySelector(selector);
+    const range = document.createRange();
+    range.selectNodeContents(h2);
+    const text = range.getBoundingClientRect();
+    const lines = new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size;
+    const box = h2.getBoundingClientRect();
+    const out = [];
+    if (box.height > text.height + 8) out.push(`${selector} box ${Math.round(box.height)} px tall around ${Math.round(text.height)} px of text`);
+    if (lines === 1 && box.width > text.width + 1) out.push(`${selector} box ${Math.round(box.width)} px wide around ${Math.round(text.width)} px of text`);
+    return out;
+  })).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) await checkMarkup(browser, lang, path);
@@ -222,6 +296,12 @@ async function checkControlLock(page, label) {
       await page.waitForTimeout(300);
       await checkLock(page, label);
       await checkHeroBoxes(page, label, width);
+      if (width === 1280) {
+        await checkHeroDots(page, label);
+        await checkHeroBoxShape(page, label);
+      }
+      await checkLockLoop(page, label);
+      await checkTargetHug(page, label);
       await checkScan(page, label, width);
       await checkTargets(page, label);
       await checkSideways(page, label);

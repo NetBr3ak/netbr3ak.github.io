@@ -1,5 +1,5 @@
 // Layout checks against the local docs/ server started by checks/browser.sh: section order, hero, type scale,
-// photo tiles, section links and project cards, in both languages.
+// photo tiles, section links and project cards, heading words and phone rows, in both languages.
 const { chromium } = require('playwright');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4480';
@@ -135,6 +135,40 @@ function checkProjects(page, label, width) {
   }, width).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
+// Ranges of every word of a text block; a word whose rects sit on two lines broke inside itself.
+function getSplitWords(page, selector) {
+  return page.evaluate((selector) => {
+    const split = [];
+    for (const el of document.querySelectorAll(selector)) {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        for (const match of node.textContent.matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, match.index);
+          range.setEnd(node, match.index + match[0].length);
+          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) split.push(match[0]);
+        }
+      }
+    }
+    return split;
+  }, selector);
+}
+
+// Section headings: no word breaks inside itself in the label column (Polish has long heading words).
+async function checkHeadingWords(page, label) {
+  for (const word of await getSplitWords(page, 'main h2')) problems.push(`${label}: h2 word ${word} breaks over two lines`);
+}
+
+// Phones: the section links fit their row, so no link is cut at the edge; the contact address stays on one line.
+async function checkPhoneRows(page, label) {
+  const nav = await page.evaluate(() => {
+    const el = document.querySelector('.topbar .sections');
+    return { scroll: el.scrollWidth, client: el.clientWidth };
+  });
+  if (nav.scroll > nav.client) problems.push(`${label}: section links need ${nav.scroll} px in a row of ${nav.client}`);
+  for (const word of await getSplitWords(page, 'main > section:last-of-type .text-link[href^="mailto:"]')) problems.push(`${label}: contact address ${word} breaks over two lines`);
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) {
@@ -149,6 +183,16 @@ function checkProjects(page, label, width) {
         await checkProjects(page, label, width);
         await checkLinks(page, label);
       }
+      await context.close();
+    }
+    for (const width of [900, 1280, 1440]) {
+      const { context, page } = await open(browser, path, width);
+      await checkHeadingWords(page, `${lang}-${width}`);
+      await context.close();
+    }
+    for (const width of [320, 375, 412]) {
+      const { context, page } = await open(browser, path, width);
+      await checkPhoneRows(page, `${lang}-${width}`);
       await context.close();
     }
   }
