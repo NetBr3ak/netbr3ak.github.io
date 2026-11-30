@@ -128,7 +128,7 @@ W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   Zamienia imiona, adresy e-mail, numery, klucze API i hasła na etykiety, zanim wkleisz tekst do czatbota, a potem wstawia prawdziwe wartości z powrotem do odpowiedzi. Model AI działa w przeglądarce i tekst nie opuszcza karty.
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
-  Silnik w Ruście liczy orbity satelitów na karcie graficznej przez WebGPU i rysuje w przeglądarce do 50 000 obiektów naraz. 16 738 z nich to prawdziwe obiekty z katalogu CelesTrak, reszta jest wygenerowana.
+  Silnik w Ruście liczy orbity satelitów na karcie graficznej przez WebGPU i rysuje w przeglądarce do 50 000 obiektów naraz. Około 17 000 z nich to prawdziwe obiekty z katalogu CelesTrak, reszta jest wygenerowana.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   Czytnik plików HDF4 i HDF-EOS2 napisany w Ruście, z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy porównują każdą wartość z wynikiem biblioteki HDF4 w C. Prace trwają.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
