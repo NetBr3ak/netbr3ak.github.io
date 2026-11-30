@@ -1,7 +1,7 @@
 # netbr3ak.github.io
 
 The personal profile page of Szymon Jędryczko, in English (`docs/index.html`) and Polish (`docs/pl/index.html`).
-Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS only (entrance, scroll-driven rules and a reading progress bar inside `@supports (animation-timeline: view())`); with `prefers-reduced-motion: reduce` nothing animates.
+Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS only (entrance, scroll-driven rules and a reading progress bar inside `@supports (animation-timeline: view())`); motion also runs when the system asks for reduced motion (owner rule, 2026-11-30), on every device and width.
 
 Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
@@ -11,7 +11,7 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | File | Purpose |
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
-| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion and the four looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, finished frame under `prefers-reduced-motion: reduce`), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
+| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion and the four looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
 | `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
