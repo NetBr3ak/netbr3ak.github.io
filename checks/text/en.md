@@ -2,13 +2,13 @@ Skip to content
 # Szymon Jędryczko
 AI Engineer in Kraków. Almost 4 years in IT, AI projects at Emitel S.A. since 2025.
 I build AI applications and measure whether they work.
+I bring AI projects into production and run AI training sessions at the company.
 - [Email me](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [80–120 ms to segment a 2560 × 1440 frame with RF-DETR Seg-Large](#experience)
 - 2 changes merged into open-source projects: [Astro #18660](https://github.com/withastro/astro/pull/18660) and [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171)
 - [97–122 tokens/s after speculative decoding, up from 63–75](#build)
-I bring AI projects into production and run AI training sessions at the company.
 Technical scope: LLM and RAG applications with hybrid search, MCP servers, local inference in llama.cpp, computer vision on RF-DETR and R&D work. I write Python and Rust.
 ## What I build
 ### RAG: document search

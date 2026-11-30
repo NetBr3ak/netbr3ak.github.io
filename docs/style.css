@@ -325,6 +325,13 @@ h1 {
   max-width: 32rem;
 }
 
+/* The plain strength sentence comes right under the headline, before the buttons and the numbers. */
+.headline + .summary {
+  font-size: clamp(var(--step-0), 0.95rem + 0.5vw, 1.25rem);
+  line-height: 1.4;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+}
+
 .proof + .summary {
   margin-top: 1.5rem;
 }
@@ -885,9 +892,16 @@ section > div > p + :is(h3, .project-head) {
     height: 176px;
   }
 
+  /* The intro spans the full measure, so the three proofs share the width of the sections below; the sentences keep 40rem. */
   .intro {
-    max-width: 52rem;
+    max-width: var(--wide);
     margin-top: 2.25rem;
+  }
+
+  .headline {
+    max-width: 40rem;
+    font-size: 1.875rem;
+    line-height: 1.25;
   }
 
   .intro > .summary {
@@ -1055,6 +1069,10 @@ section > div > p + :is(h3, .project-head) {
 
   .summary {
     --step: 9;
+  }
+
+  .headline + .summary {
+    --step: 2.5;
   }
 
   .stack > div:nth-child(2) {

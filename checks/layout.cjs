@@ -22,6 +22,22 @@ function checkOrder(page, label) {
   }, ORDER).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
+// The summary sentence sits above the proofs; at 1280 the three proofs span at least 90% of the section measure.
+function checkHero(page, label, width) {
+  return page.evaluate((width) => {
+    const found = [];
+    const top = (sel) => document.querySelector(sel).getBoundingClientRect().top;
+    if (top('.headline + .summary') >= top('.proof li')) found.push('summary is not above the first proof');
+    if (width >= 1280) {
+      const items = [...document.querySelectorAll('.proof li')].map((li) => li.getBoundingClientRect());
+      const span = Math.max(...items.map((r) => r.right)) - Math.min(...items.map((r) => r.left));
+      const measure = document.querySelector('main > section').getBoundingClientRect().width;
+      if (span < 0.9 * measure) found.push(`proofs span ${Math.round(span)} of ${Math.round(measure)} px`);
+    }
+    return found;
+  }, width).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) {
@@ -29,6 +45,7 @@ function checkOrder(page, label) {
       const label = `${lang}-${width}`;
       const { context, page } = await open(browser, path, width);
       await checkOrder(page, label);
+      await checkHero(page, label, width);
       await context.close();
     }
   }

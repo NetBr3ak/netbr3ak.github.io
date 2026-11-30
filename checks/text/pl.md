@@ -2,13 +2,13 @@ Przejdź do treści
 # Szymon Jędryczko
 AI Engineer w Krakowie. Prawie 4 lata w IT, projekty AI w Emitel S.A. od 2025.
 Tworzę aplikacje AI i mierzę, czy działają.
+Doprowadzam projekty AI do wdrożenia i szkolę z AI w firmie.
 - [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)
 - [GitHub](https://github.com/NetBr3ak)
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [80–120 ms na segmentację klatki 2560 × 1440 modelem RF-DETR Seg-Large](#experience)
 - 2 zmiany przyjęte do projektów open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) i [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171)
 - [97–122 tokenów/s po dekodowaniu spekulatywnym, wcześniej 63–75](#build)
-Doprowadzam projekty AI do wdrożenia i szkolę z AI w firmie.
 Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP, lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
 ## Co buduję
 ### RAG: wyszukiwanie w dokumentach
