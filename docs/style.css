@@ -688,6 +688,13 @@ main > section > div {
 
 /* Tracker: blob detector boxes from blob-tracks.ts, as shares of the crop, so each crop needs a frame with the photo's rendered
    geometry. --scan (0 to 1) drives every part; without animation it is 1, the finished frame. */
+/* Scroll warp of the hero orbits, in dash-offset units (the Motion block). */
+@property --wo {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @property --scan {
   syntax: "<number>";
   inherits: true;
@@ -1521,9 +1528,15 @@ section > div > p + :is(h3, .project-head) {
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
   }
 
+  /* --wo is the scroll warp (see the end of this block); without a scroll timeline it stays 0. Both ends are lengths: a unitless
+     calc() end made Chromium flip between them instead of interpolating. */
   @keyframes orbit {
+    from {
+      stroke-dashoffset: calc(var(--wo) * 1px);
+    }
+
     to {
-      stroke-dashoffset: var(--shift);
+      stroke-dashoffset: calc((var(--shift) + var(--wo)) * 1px);
     }
   }
 
@@ -2029,11 +2042,12 @@ section > div > p + :is(h3, .project-head) {
     transition-duration: 0.2s;
   }
 
-  /* Scroll warp: scrolling adds to the orbit clock, so the dots race while the page moves and fall back to their own pace. */
+  /* Scroll warp: scrolling adds to the orbit clock, so the dots race while the page moves and fall back to their own pace. The
+     warp is a registered number that the orbit keyframes add: an additive stroke-dashoffset animation had no effect in Chromium. */
   @supports (animation-timeline: scroll()) {
     @keyframes orbit-warp {
       to {
-        stroke-dashoffset: calc(var(--shift) * var(--warp));
+        --wo: calc(var(--shift) * var(--warp));
       }
     }
 
@@ -2041,7 +2055,6 @@ section > div > p + :is(h3, .project-head) {
       animation: orbit var(--period) linear infinite, orbit-warp linear both;
       animation-timeline: auto, scroll(root);
       animation-range: normal, 0 800px;
-      animation-composition: replace, add;
     }
   }
 }
