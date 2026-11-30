@@ -99,7 +99,8 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* On the ink bands the accent is the light teal. */
+/* On the ink bands the accent is the light teal; the skip link sits on ink too. */
+.skip:hover,
 .topbar a:hover,
 .hero a:not(.actions a):hover,
 main > section:last-of-type a:not(.actions a):hover {
@@ -1323,6 +1324,10 @@ section > div > p + :is(h3, .project-head) {
   @keyframes band-open {
     from {
       clip-path: inset(0 100% 0 0);
+    }
+    /* An explicit end keeps the wipe gradual: inset() to none would be a discrete jump. */
+    to {
+      clip-path: inset(0);
     }
   }
 
