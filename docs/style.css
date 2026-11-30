@@ -468,31 +468,29 @@ main > section > div {
   max-width: var(--measure);
 }
 
-/* Photo bands between sections: decorative (empty alt), never taller than about 40% of a 800 px desktop viewport
-   or 220 px on a phone. The image is taller than its frame, so the scroll drift never shows an edge. */
-.band {
+/* Photo tiles: decorative (empty alt), one per section in Experience, How I work and Education. On a phone a 3:2 strip under the
+   heading, at most 220 px tall; from 56rem a 4:5 tile of 240 x 300 px under the heading in the label column, sticky with it.
+   The image is taller than its frame, so the scroll drift never shows an edge. */
+.tile {
   position: relative;
-  width: min(100% - 2 * var(--gutter), var(--wide));
-  aspect-ratio: 2 / 1;
-  margin: clamp(3rem, 8vw, 6rem) auto 0;
+  display: block;
+  /* An explicit width: with only the ratio, the 220 px cap would narrow the strip instead of trimming its height. */
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 220px;
+  margin-block: 0 1.25rem;
   overflow: clip;
   background: var(--stage);
 }
 
-/* Out of flow, so the image never stretches the band past its aspect ratio. */
-.band img {
+/* Out of flow, so the image never stretches the tile past its aspect ratio. */
+.tile img {
   position: absolute;
   inset: 0 auto auto 0;
   display: block;
   width: 100%;
   height: 116%;
   object-fit: cover;
-}
-
-@media (min-width: 40rem) {
-  .band {
-    aspect-ratio: 10 / 3;
-  }
 }
 
 /* Contact is an ink band that mirrors the opening band. */
@@ -930,6 +928,20 @@ section > div > p + :is(h3, .project-head) {
     column-gap: var(--gap);
   }
 
+  /* The heading and its tile stay in view in the label column while the section scrolls past. */
+  .lead {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+
+  .tile {
+    width: 240px;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+    margin-block: 1.25rem 0;
+  }
+
   /* The build items hold a 30rem figure beside their text: the heading stacks above, so the item gets the full width of the page. */
   main > section[aria-labelledby="build"] {
     grid-template-columns: minmax(0, 1fr);
@@ -1341,8 +1353,9 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  /* Photo bands: the image opens from the left edge as the band enters, then drifts up with the scroll. */
-  @keyframes band-open {
+  /* Photo tiles: the image opens from the left edge as its section enters, then drifts up with the section's scroll.
+     The timeline is the section, so a stuck tile keeps its frame still and only the picture inside moves. */
+  @keyframes tile-open {
     from {
       clip-path: inset(0 100% 0 0);
     }
@@ -1352,7 +1365,7 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  @keyframes band-drift {
+  @keyframes tile-drift {
     from {
       transform: translateY(0);
     }
@@ -1363,21 +1376,21 @@ section > div > p + :is(h3, .project-head) {
   }
 
   @supports (animation-timeline: view()) {
-    .band {
-      view-timeline: --band block;
+    main > section:has(.tile) {
+      view-timeline: --tile block;
     }
 
-    .band img {
-      animation: band-open linear both, band-drift linear both;
-      animation-timeline: --band, --band;
-      animation-range: entry 10% cover 45%, cover 0% cover 100%;
+    .tile img {
+      animation: tile-open linear both, tile-drift linear both;
+      animation-timeline: --tile, --tile;
+      animation-range: entry 10% entry 70%, cover 0% cover 100%;
     }
   }
 
   /* Without scroll-driven animation the photo still moves: a slow drift up and back. */
   @supports not (animation-timeline: view()) {
-    .band img {
-      animation: band-drift 14s var(--ease) infinite alternate;
+    .tile img {
+      animation: tile-drift 14s var(--ease) infinite alternate;
     }
   }
 }

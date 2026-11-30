@@ -11,8 +11,8 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | File | Purpose |
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
-| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion, the teal accent (links on hover and focus, the proof numbers, one detail per figure), the three photo bands (opened from the left edge and drifting with the scroll inside `@supports (animation-timeline: view())`, a slow drift loop elsewhere) and the three looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
-| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) and the three photo bands `brutal-<n>-<width>` (AVIF and WebP at 640, 1280 and 1920 px, cropped to 2.6:1) |
+| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion, the teal accent (links on hover and focus, the proof numbers, one detail per figure), the three photo tiles (a 3:2 strip under the heading on a phone, a 4:5 tile sticky with the heading in the label column from 56rem; opened from the left edge and drifting with their section's scroll inside `@supports (animation-timeline: view())`, a slow drift loop elsewhere) and the three looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
+| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -36,11 +36,30 @@ NODE_PATH=<node_modules folder> PATH=<node_modules folder>/.bin:$PATH sh checks/
 
 `checks/browser.sh` serves `docs/` on a local port assigned to that run and runs html-validate on the three pages, then `checks/browser.cjs`: axe in the light and dark schemes at 1280 and 375 px, console errors, requests to other sites, sideways scrolling at 320 and 375 px and at a 200% default font size at 1280 and 375 px, the fonts used for the name and the intro, and a Tab order equal to the DOM order of the links in both schemes. It writes screenshots to `test-results/frames/` and the share cards to `test-results/og/og.png` and `test-results/og/og-pl.png`. Copy them over `docs/og.png` and `docs/pl/og.png` after a change to `checks/og.html`, `checks/og-pl.html` or to the name and role styles.
 
+## Photo grade
+
+The three tile photos share one grade, baked in at encode with ffmpeg: blacks lifted to the ink `#151515`, highlights capped at 225 of 255 and a light teal cast in the shadows; the rust of photo 37 stays the only warm note. Per photo only the exposure and a saturation trim differ, so each crop lands at a median luminance of 75 to 80 with the source saturation (within 0.03). Filter after the crop and scale:
+
+```
+eq=gamma=<g>:saturation=<s>,curves=all='0/0.09 1/0.882',colorbalance=rs=-0.06:gs=0.01:bs=0.03:rm=-0.02:bm=0.01
+```
+
+| Crop (source pixels x, y, w, h) | g | s |
+|---|---|---|
+| 51 4:5 (0, 0, 4252, 5315) | 1.331 | 1.0 |
+| 51 3:2 (0, 800, 5315, 3543) | 1.655 | 1.458 |
+| 37 4:5 (0, 556, 3712, 4640) | 1.533 | 2.282 |
+| 37 3:2 (0, 1670, 3712, 2475) | 1.517 | 2.41 |
+| 47 4:5 (0, 256, 3072, 3840) | 0.439 | 0.441 |
+| 47 3:2 (0, 1638, 3072, 2048) | 0.402 | 0.278 |
+
+Then `avifenc -s 4 -y 420` (quality 55, lower until the file is at most 60 KB) and `cwebp` (quality 74, lower until at most 90 KB).
+
 ## Credits
 
 | Image | Source |
 |---|---|
 | Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-*.jpg`) | The owner's own photograph |
-| Photo band 51 (`docs/media/brutal-51-*`), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
-| Photo band 37 (`docs/media/brutal-37-*`), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
-| Photo band 47 (`docs/media/brutal-47-*`), concrete edge with a window and blue sky | Prajwal Gowda, [Pexels photo 34901641](https://www.pexels.com/photo/34901641/), Pexels licence (free use) |
+| Photo tile 51 (`docs/media/tile-51-*`), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
+| Photo tile 37 (`docs/media/tile-37-*`), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
+| Photo tile 47 (`docs/media/tile-47-*`), concrete edge with a window and blue sky | Prajwal Gowda, [Pexels photo 34901641](https://www.pexels.com/photo/34901641/), Pexels licence (free use) |

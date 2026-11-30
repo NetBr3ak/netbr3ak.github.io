@@ -17,7 +17,7 @@ async function open(browser, path, width, height = 800) {
 
 function checkOrder(page, label) {
   return page.evaluate((order) => {
-    const ids = [...document.querySelectorAll('main > section > h2')].map((h) => h.id);
+    const ids = [...document.querySelectorAll('main > section h2')].map((h) => h.id);
     return ids.join() === order.join() ? [] : [`section order ${ids.join()}`];
   }, ORDER).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
@@ -60,6 +60,41 @@ function checkType(page, label) {
   }).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
+// Photo tiles: decorative and lazy; on a phone a strip of at most 220 px across the column; at 1280 a tile of at most
+// 300 px that stays put while Experience scrolls and never covers its text.
+async function checkTiles(page, label, width) {
+  const found = await page.evaluate(() => [...document.querySelectorAll('.tile img')]
+    .filter((img) => img.getAttribute('alt') !== '' || img.getAttribute('loading') !== 'lazy').map((img) => `tile ${img.src} needs alt="" and loading="lazy"`));
+  if (width < 900) {
+    found.push(...await page.evaluate(() => [...document.querySelectorAll('.tile')].flatMap((tile) => {
+      const r = tile.getBoundingClientRect();
+      const column = tile.closest('section').getBoundingClientRect();
+      return [r.height > 220.5 && `strip ${Math.round(r.height)} px tall`, Math.abs(r.width - column.width) > 1 && `strip ${Math.round(r.width)} of ${Math.round(column.width)} px wide`].filter(Boolean);
+    })));
+  } else {
+    const tops = [];
+    for (const share of [0.2, 0.45, 0.7]) {
+      const result = await page.evaluate((share) => {
+        const section = document.querySelector('section[aria-labelledby="experience"]');
+        const lead = section.querySelector('.lead');
+        const start = section.getBoundingClientRect().top + scrollY;
+        scrollTo(0, start + share * (section.offsetHeight - lead.offsetHeight - 100));
+        const tile = section.querySelector('.tile').getBoundingClientRect();
+        const hits = [...section.querySelectorAll('.roles :is(h3, p, li)')].filter((el) => {
+          const r = el.getBoundingClientRect();
+          return r.left < tile.right && r.right > tile.left && r.top < tile.bottom && r.bottom > tile.top;
+        }).length;
+        return { top: tile.top, height: tile.height, hits };
+      }, share);
+      tops.push(result.top);
+      if (result.height > 300.5) found.push(`tile ${Math.round(result.height)} px tall`);
+      if (result.hits) found.push(`tile meets ${result.hits} Experience text blocks`);
+    }
+    if (Math.max(...tops) - Math.min(...tops) > 2) found.push(`tile moves while stuck: tops ${tops.map(Math.round).join(', ')}`);
+  }
+  found.forEach((p) => problems.push(`${label}: ${p}`));
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) {
@@ -70,6 +105,7 @@ function checkType(page, label) {
       if (width !== 320) {
         await checkOrder(page, label);
         await checkHero(page, label, width);
+        await checkTiles(page, label, width);
       }
       await context.close();
     }
