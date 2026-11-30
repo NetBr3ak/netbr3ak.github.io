@@ -158,16 +158,18 @@ function getLineLengths(page, selector) {
     const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!reduced) problems.push(`${label}: reduced motion was not emulated`);
     const counts = await page.evaluate(async () => {
+      // Scroll-driven animations update on the next frame; two frames make sure the new scroll position is applied.
+      const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const running = (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length;
       const figures = {};
       for (const fig of document.querySelectorAll('.fig')) {
         fig.scrollIntoView({ block: 'center' });
-        await new Promise((resolve) => setTimeout(resolve, 600));
-        figures[fig.className.split(' ')[1]] = running(fig);
+        await frames();
+        figures[[...fig.classList].find((name) => name !== 'fig')] = running(fig);
       }
       const glyph = document.querySelector('.glyph');
       glyph.scrollIntoView({ block: 'center' });
-      await new Promise((resolve) => setTimeout(resolve, 600));
+      await frames();
       return { figures, glyph: running(glyph) };
     });
     for (const [name, n] of Object.entries(counts.figures)) {
