@@ -38,14 +38,39 @@ function checkHero(page, label, width) {
   }, width).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
+// One h2 size per width, every h3 below it; the name is larger than every h2 and every proof number,
+// stays inside its block and the page does not scroll sideways.
+function checkType(page, label) {
+  return page.evaluate(() => {
+    const found = [];
+    const size = (el) => parseFloat(getComputedStyle(el).fontSize);
+    const h2 = [...new Set([...document.querySelectorAll('main h2')].map(size))];
+    if (h2.length !== 1) found.push(`h2 sizes ${h2.join(', ')}`);
+    const big = [...document.querySelectorAll('main h3')].filter((el) => size(el) >= Math.min(...h2));
+    if (big.length) found.push(`${big.length} h3 not smaller than h2`);
+    const h1 = document.querySelector('h1');
+    const proof = Math.max(...[...document.querySelectorAll('.proof strong')].map(size));
+    if (size(h1) <= Math.max(...h2, proof)) found.push(`name ${size(h1)} px not above h2 ${h2} px and proof ${proof} px`);
+    const right = Math.max(...[...h1.getClientRects()].map((r) => r.right));
+    const box = document.querySelector('.identity').getBoundingClientRect();
+    if (right > box.right + 0.5) found.push(`name ends at ${Math.round(right)}, past its block at ${Math.round(box.right)}`);
+    const root = document.documentElement;
+    if (root.scrollWidth > root.clientWidth) found.push(`scrolls sideways by ${root.scrollWidth - root.clientWidth} px`);
+    return found;
+  }).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) {
-    for (const width of [375, 1280]) {
+    for (const width of [320, 375, 1280]) {
       const label = `${lang}-${width}`;
       const { context, page } = await open(browser, path, width);
-      await checkOrder(page, label);
-      await checkHero(page, label, width);
+      await checkType(page, label);
+      if (width !== 320) {
+        await checkOrder(page, label);
+        await checkHero(page, label, width);
+      }
       await context.close();
     }
   }

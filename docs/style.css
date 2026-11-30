@@ -20,7 +20,14 @@
 
   --sans: "Helvetica Neue", "Nimbus Sans", FreeSans, Helvetica, Arial, sans-serif;
 
-  /* Type scale: ratio 1.25 from the 18 px body. */
+  /* Type scale, the same as szymonjedryczko.vercel.app: one size per level, fluid from 375 to 1280 px
+     (h2 28 to 40 px, h3 22.5 to 30 px, h4 19 to 22.7 px at the default 16 px root). The name has its own rules. */
+  --fs-h2: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);
+  --fs-h3: clamp(1.375rem, 1.21875rem + 0.8vw, 1.875rem);
+  --fs-h4: clamp(1.1875rem, 1.09375rem + 0.4vw, 1.41875rem);
+  --fs-body: 1.0625rem;
+  --fs-meta: 0.9375rem;
+  /* The hero lines keep their earlier steps. */
   --step-0: 1.125rem;
   --step-1: 1.40625rem;
 
@@ -63,7 +70,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  font-size: var(--step-0);
+  font-size: var(--fs-body);
   line-height: var(--leading);
   overflow-wrap: break-word;
 }
@@ -342,7 +349,7 @@ h1 {
 }
 
 .summary-tech {
-  font-size: 0.9375rem;
+  font-size: var(--fs-meta);
   color: color-mix(in srgb, currentColor 80%, transparent);
 }
 
@@ -375,7 +382,7 @@ h1 {
 .proof strong {
   display: block;
   color: var(--accent-on-ink);
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.625rem);
+  font-size: var(--fs-h3);
   line-height: 1.1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
@@ -384,7 +391,7 @@ h1 {
 .proof span:not(.nowrap) {
   display: block;
   margin-top: 0.35rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-meta);
   line-height: 1.4;
   color: color-mix(in srgb, currentColor 80%, transparent);
 }
@@ -498,14 +505,14 @@ main > section:last-of-type {
 }
 
 main > section:last-of-type .text-link[href^="mailto:"] {
-  font-size: clamp(1.25rem, 0.9rem + 2vw, 2.5rem);
+  font-size: var(--fs-h2);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 h2 {
   margin-bottom: 0.75rem;
-  font-size: 2rem;
+  font-size: var(--fs-h2);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -513,7 +520,7 @@ h2 {
 }
 
 h3 {
-  font-size: var(--step-0);
+  font-size: var(--fs-h4);
   line-height: 1.35;
 }
 
@@ -528,7 +535,7 @@ li {
 }
 
 .period {
-  font-size: 0.9em;
+  font-size: var(--fs-meta);
   font-variant-numeric: tabular-nums;
 }
 
@@ -552,7 +559,7 @@ li::marker {
 }
 
 .build h3 {
-  font-size: var(--step-1);
+  font-size: var(--fs-h3);
   line-height: 1.25;
 }
 
@@ -616,7 +623,7 @@ li::marker {
   padding: 0.2rem 0.65rem;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  font-size: 0.9em;
+  font-size: var(--fs-meta);
 }
 
 .how {
@@ -641,13 +648,9 @@ li::marker {
   margin-top: 0.85rem;
 }
 
-.roles article:first-child h3 {
-  font-size: var(--step-1);
-}
-
 section > div > h3,
 .project-head > h3 {
-  font-size: var(--step-1);
+  font-size: var(--fs-h4);
   line-height: 1.25;
 }
 
@@ -746,7 +749,7 @@ section > div > p + :is(h3, .project-head) {
   padding: 0.1rem 0.5rem;
   border: 1px solid currentColor;
   border-radius: 999px;
-  font: 400 0.8125rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 400 var(--fs-meta)/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 /* Merged is filled, open is outlined, a comment on someone else's fix is dashed. */
@@ -839,7 +842,7 @@ section > div > p + :is(h3, .project-head) {
 .edu-date {
   display: block;
   color: var(--text-2);
-  font: 400 0.8125rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 400 var(--fs-meta)/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
