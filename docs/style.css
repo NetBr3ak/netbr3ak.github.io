@@ -432,9 +432,10 @@ main > section:last-of-type a:focus-visible,
   inset: auto 0 0 auto;
 }
 
-/* The readout sits on the bottom edge of the photo: the lock's ID, from 60rem also the portrait's centre in the hero. */
+/* The readout sits on the bottom edge of the photo: the lock's ID and the portrait's centre in the hero. */
 .lock::after {
-  content: "#000" / "";
+  counter-reset: lx var(--lx) ly var(--ly);
+  content: "#000 ." counter(lx, decimal-leading-zero) " ." counter(ly, decimal-leading-zero) / "";
   position: absolute;
   inset: auto auto 6px 6px;
   padding: 2px 4px;
@@ -444,13 +445,6 @@ main > section:last-of-type a:focus-visible,
   font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-@media (min-width: 60rem) {
-  .lock::after {
-    counter-reset: lx var(--lx) ly var(--ly);
-    content: "#000 ." counter(lx, decimal-leading-zero) " ." counter(ly, decimal-leading-zero) / "";
-  }
 }
 
 /* The shutter of the entrance: at rest it is parked outside the frame. */
@@ -1970,7 +1964,8 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  /* Portrait lock: the readout rolls its digits over the same flight as the corners. */
+  /* Portrait lock: the readout rolls its digits over the same flight as the corners, then the lock reads again every 5 s: a
+     0.9 s roll and a 0.15 s tick, still for the rest of the cycle. 18 and 22 are the --lx and --ly initial values. */
   @keyframes lock-fly {
     from {
       translate: var(--fly);
@@ -1978,15 +1973,26 @@ section > div > p + :is(h3, .project-head) {
   }
 
   @keyframes lock-tick {
-    from {
+    0% {
       scale: 1.04;
+    }
+
+    3%,
+    100% {
+      scale: 1;
     }
   }
 
   @keyframes lock-read {
-    from {
+    0% {
       --lx: 97;
       --ly: 3;
+    }
+
+    18%,
+    100% {
+      --lx: 18;
+      --ly: 22;
     }
   }
 
@@ -1995,11 +2001,11 @@ section > div > p + :is(h3, .project-head) {
   }
 
   .lock {
-    animation: lock-tick 0.15s var(--ease) 1.05s both;
+    animation: lock-tick 5s var(--ease) 1.05s infinite both;
   }
 
   .lock::after {
-    animation: lock-read 0.9s var(--ease) 0.15s both;
+    animation: lock-read 5s var(--ease) 0.15s infinite both;
   }
 
   :is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
