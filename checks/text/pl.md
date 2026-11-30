@@ -1,4 +1,8 @@
 Przejdź do treści
+- Co buduję
+- Doświadczenie
+- Projekty
+- Kontakt
 # Szymon Jędryczko
 AI Engineer w Krakowie. Prawie 4 lata w IT, projekty AI w Emitel S.A. od 2025.
 Tworzę aplikacje AI i mierzę, czy działają.

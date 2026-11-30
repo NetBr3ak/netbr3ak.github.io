@@ -39,6 +39,8 @@
   /* Left edge of the text column; a percentage, so it resolves against the width of the block that uses it. */
   --pad: max(var(--gutter), calc((100% - var(--wide)) / 2));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Height of the sticky section bar: one row of 44 px targets. */
+  --bar: 2.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -61,6 +63,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* A jump to a section lands below the sticky bar. */
+  scroll-padding-top: calc(var(--bar) + 0.75rem);
 }
 
 body {
@@ -138,13 +142,60 @@ main > section:last-of-type a:not(.actions a):hover {
   min-height: 44px;
 }
 
-/* The language switch sits on the dark band, above the name. */
+/* The section links and the language switch: one ink row of 44 px that stays at the top on every width.
+   The section links scroll sideways inside their own row when the screen is too narrow, so the page never does. */
 .topbar {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  padding: 0.5rem var(--gutter) 0 var(--pad);
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--bar);
+  padding-inline: var(--pad);
+  background: var(--primary);
   color: var(--on-primary);
+  font-size: var(--fs-meta);
+}
+
+.topbar .sections {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topbar .sections ul {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .topbar,
+  .topbar .sections ul {
+    gap: 1.5rem;
+  }
+}
+
+/* li sets text-wrap: pretty, which would wrap a two-word label inside the row. */
+.topbar .sections li {
+  flex: none;
+  white-space: nowrap;
+}
+
+.topbar .sections li + li {
+  margin-top: 0;
+}
+
+.topbar a {
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* The outline sits inside the link: the row clips anything outside it. */
+.topbar a:focus-visible {
+  outline-offset: -2px;
 }
 
 .topbar a:focus-visible,
@@ -170,7 +221,7 @@ main > section:last-of-type a:focus-visible,
 
 .hero-copy {
   min-width: 0;
-  padding: 4.25rem var(--gutter) 2.5rem;
+  padding: 1.25rem var(--gutter) 2.5rem;
 }
 
 /* Orbit motif behind the text: dots travel along ellipses seen in perspective. */
@@ -881,7 +932,7 @@ section > div > p + :is(h3, .project-head) {
   }
 
   .hero-copy {
-    padding: 4rem 0 3rem;
+    padding: 2rem 0 3rem;
   }
 
   .identity {
@@ -931,7 +982,7 @@ section > div > p + :is(h3, .project-head) {
   /* The heading and its tile stay in view in the label column while the section scrolls past. */
   .lead {
     position: sticky;
-    top: 1.5rem;
+    top: calc(var(--bar) + 1.5rem);
     align-self: start;
   }
 
@@ -1193,8 +1244,8 @@ section > div > p + :is(h3, .project-head) {
       /* On a phone the pin fills the screen and spreads its free height in equal gaps, so nothing is empty under it when it releases. */
       .build .pin {
         position: sticky;
-        top: 0;
-        min-block-size: 100svh;
+        top: var(--bar);
+        min-block-size: calc(100svh - var(--bar));
         align-content: space-evenly;
       }
 

@@ -1,4 +1,8 @@
 Skip to content
+- What I build
+- Experience
+- Projects
+- Contact
 # Szymon Jędryczko
 AI Engineer in Kraków. Almost 4 years in IT, AI projects at Emitel S.A. since 2025.
 I build AI applications and measure whether they work.

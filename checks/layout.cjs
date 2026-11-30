@@ -95,6 +95,23 @@ async function checkTiles(page, label, width) {
   found.forEach((p) => problems.push(`${label}: ${p}`));
 }
 
+// Section links: still in view after 5,000 px of scroll, and a click brings Experience into view.
+async function checkLinks(page, label) {
+  await page.evaluate(() => scrollTo(0, 5000));
+  const link = page.locator('.sections a[href="#experience"]');
+  const box = await link.boundingBox();
+  const { innerWidth, innerHeight } = await page.evaluate(() => ({ innerWidth, innerHeight }));
+  if (!box || box.y < 0 || box.y + box.height > innerHeight || box.x < 0 || box.x + box.width > innerWidth) {
+    problems.push(`${label}: Experience link out of view after 5,000 px: ${JSON.stringify(box)}`);
+    return;
+  }
+  await link.click();
+  await page.waitForFunction(() => location.hash === '#experience');
+  const top = await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(document.getElementById('experience').getBoundingClientRect().top))));
+  const bar = await page.evaluate(() => document.querySelector('.topbar').getBoundingClientRect().bottom);
+  if (top < bar || top > innerHeight) problems.push(`${label}: Experience heading at ${Math.round(top)} px after the click, bar ends at ${Math.round(bar)}`);
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) {
@@ -106,6 +123,7 @@ async function checkTiles(page, label, width) {
         await checkOrder(page, label);
         await checkHero(page, label, width);
         await checkTiles(page, label, width);
+        await checkLinks(page, label);
       }
       await context.close();
     }
