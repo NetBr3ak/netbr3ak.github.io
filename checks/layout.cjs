@@ -112,6 +112,29 @@ async function checkLinks(page, label) {
   if (top < bar || top > innerHeight) problems.push(`${label}: Experience heading at ${Math.round(top)} px after the click, bar ends at ${Math.round(bar)}`);
 }
 
+// Projects: each demo card has one decorative lazy screenshot with its size; at 1280 the demo cards sit in two columns;
+// no two cells of the lists overlap.
+function checkProjects(page, label, width) {
+  return page.evaluate((width) => {
+    const found = [];
+    const demos = [...document.querySelectorAll('.projects > li.demo')];
+    if (demos.length !== 4) found.push(`${demos.length} demo cards`);
+    for (const card of demos) {
+      const imgs = card.querySelectorAll('img');
+      const img = imgs[0];
+      if (imgs.length !== 1 || img.getAttribute('alt') !== '' || !img.getAttribute('width') || !img.getAttribute('height') || img.getAttribute('loading') !== 'lazy') {
+        found.push(`demo card ${card.querySelector('a').textContent} needs one img with alt="", width, height and loading="lazy"`);
+      }
+    }
+    if (width >= 1280 && new Set(demos.map((c) => Math.round(c.getBoundingClientRect().left))).size !== 2) found.push('demo cards are not in two columns');
+    const cells = [...document.querySelectorAll(':is(.projects, .oss) > li')].map((li) => li.getBoundingClientRect());
+    cells.forEach((a, i) => cells.slice(i + 1).forEach((b) => {
+      if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) found.push('two project cells overlap');
+    }));
+    return found;
+  }, width).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) {
@@ -123,6 +146,7 @@ async function checkLinks(page, label) {
         await checkOrder(page, label);
         await checkHero(page, label, width);
         await checkTiles(page, label, width);
+        await checkProjects(page, label, width);
         await checkLinks(page, label);
       }
       await context.close();

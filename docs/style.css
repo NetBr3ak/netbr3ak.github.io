@@ -812,16 +812,50 @@ section > div > p + :is(h3, .project-head) {
   border-style: dashed;
 }
 
+/* Tier 1: the four live demos open with a 4:3 screenshot over the glyph, the name and the text. */
+.projects > li.demo {
+  grid-template-areas: "shot shot" "glyph head" "text text";
+}
+
+.shot {
+  grid-area: shot;
+  display: block;
+  margin-block-end: 0.75rem;
+  border: 1px solid var(--rule);
+  background: var(--stage);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
 @media (min-width: 48rem) {
   .project-head {
     --glyph: 4.5rem;
     gap: 1.25rem;
   }
 
+  /* Tier 2, the open-source rows and the other projects: a two-column grid of cells ruled by 1 px lines, with the text under the name. */
+  .projects,
+  .oss {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  /* A cell stretched to its taller neighbour keeps its content at the top. */
   :is(.projects, .oss) > li {
-    --glyph: 4.5rem;
-    grid-template-areas: "glyph head" "glyph text";
-    column-gap: 1.25rem;
+    grid-template-areas: "glyph head" "text text";
+    align-content: start;
+    column-gap: 0.9rem;
+  }
+
+  .projects > li.demo {
+    grid-template-areas: "shot shot" "glyph head" "text text";
+    padding-block: 1rem 1.5rem;
   }
 }
 
@@ -1014,8 +1048,7 @@ section > div > p + :is(h3, .project-head) {
     margin-bottom: 0;
   }
 
-  /* Projects: the list takes the full width beside the label and runs in two columns, with the text under the name as on a phone.
-     The paragraphs and the open-source list keep their line length. */
+  /* Projects: the lists take the full width beside the label (two columns from 48rem); the paragraphs keep their line length. */
   main > section[aria-labelledby="after-hours"] {
     grid-template-columns: var(--label) minmax(0, calc(var(--wide) - var(--label) - var(--gap)));
   }
@@ -1024,22 +1057,8 @@ section > div > p + :is(h3, .project-head) {
     max-width: none;
   }
 
-  main > section[aria-labelledby="after-hours"] > div > :is(p, .facts, .oss, .project-head) {
+  main > section[aria-labelledby="after-hours"] > div > :is(p, .facts, .project-head) {
     max-width: var(--measure);
-  }
-
-  .projects {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2rem;
-  }
-
-  /* A row stretched to its taller neighbour keeps its content at the top. */
-  .projects > li {
-    --glyph: 3.5rem;
-    grid-template-areas: "glyph head" "text text";
-    align-content: start;
-    column-gap: 0.9rem;
   }
 
   /* Bullets hang in the gutter so item text lines up with the paragraphs. */

@@ -12,7 +12,7 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
 | `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion, the teal accent (links on hover and focus, the proof numbers, one detail per figure), the three photo tiles (a 3:2 strip under the heading on a phone, a 4:5 tile sticky with the heading in the label column from 56rem; opened from the left edge and drifting with their section's scroll inside `@supports (animation-timeline: view())`, a slow drift loop elsewhere) and the three looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
-| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) |
+| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) the four demo screenshots of the project cards `demo-<name>-<width>` and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -59,6 +59,7 @@ Then `avifenc -s 4 -y 420` (quality 55, lower until the file is at most 60 KB) a
 
 | Image | Source |
 |---|---|
+| Demo screenshots (`docs/media/demo-<name>-<width>`: KSeF Guard, Ask, TinyServe, Paste Shield) | Our own live demos, captured 2026-11-30 with Playwright at 1280 x 800 px, cropped 4:3 from the top left, AVIF and WebP at 480 and 960 px (AVIF at 480 px at most 20 KB); the same files as szymonjedryczko.vercel.app |
 | Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-*.jpg`) | The owner's own photograph |
 | Photo tile 51 (`docs/media/tile-51-*`), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
 | Photo tile 37 (`docs/media/tile-37-*`), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
