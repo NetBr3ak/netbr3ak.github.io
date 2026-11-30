@@ -181,6 +181,25 @@ main > section:last-of-type a:not(.actions a):hover {
   }
 }
 
+/* Phones: smaller links and gaps, so every section link fits its row and none is cut at the edge (PL 272 px in 286 at 375).
+   Under 22rem the first link goes: What I build follows the hero directly (PL 203 px in 235 at 320). */
+@media (max-width: 26rem) {
+  .topbar {
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .topbar .sections ul {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .topbar .sections li:first-child {
+    display: none;
+  }
+}
+
 /* li sets text-wrap: pretty, which would wrap a two-word label inside the row. */
 .topbar .sections li {
   flex: none;
