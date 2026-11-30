@@ -908,16 +908,23 @@ main > section > div {
   }
 }
 
-/* Locked targets: corners converge from 30vw as the target enters and settle 6 px outside it. */
+/* Locked targets: corners close in from 4rem above and below as the target enters and settle 6 px outside it once it is fully in,
+   before it reaches the middle of the screen, where a reader stops. */
 :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"]) {
   position: relative;
+}
+
+/* The two headings are grid items, which stretch: the corners hug the words instead of an empty cell. */
+:is(#stack, #research) {
+  align-self: start;
+  width: fit-content;
 }
 
 :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before {
   --arm: clamp(6px, 22%, 14px);
   content: "";
   position: absolute;
-  inset: calc(-1 * var(--spread));
+  inset: calc(-1 * var(--spread)) -6px;
   pointer-events: none;
 }
 
@@ -1877,7 +1884,7 @@ section > div > p + :is(h3, .project-head) {
 
   @keyframes trk-converge {
     from {
-      --spread: 30vw;
+      --spread: 4rem;
     }
   }
 
@@ -1898,7 +1905,6 @@ section > div > p + :is(h3, .project-head) {
 
     /* On a phone the strip scans from its top at the bottom of the screen to its bottom at the top. */
     .tile {
-      view-timeline: --target block;
       animation: trk-scan linear both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
@@ -1917,11 +1923,10 @@ section > div > p + :is(h3, .project-head) {
       view-timeline: --target block;
     }
 
-    :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before,
-    .trk-frame::before {
+    :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before {
       animation: trk-converge linear both;
       animation-timeline: --target;
-      animation-range: entry 20% cover 40%;
+      animation-range: entry 0% entry 100%;
     }
 
     /* The contact address is near the end of the page and never reaches the middle of the screen: its corners follow the last
