@@ -12,6 +12,10 @@
   --primary: light-dark(#191919, #252524);
   --on-primary: light-dark(#fafaf8, #f1f1ef);
   --rule: light-dark(#c7c7c3, #454543);
+  /* Accent: the teal of the sky in the first photo band, shared with szymonjedryczko.vercel.app. Used sparingly: links on hover and focus,
+     the proof numbers, one detail per figure. On paper it is dark, on the ink bands light; both clear 4.5:1 on their ground. */
+  --accent: light-dark(#1d6a6a, #7cbcbc);
+  --accent-on-ink: #7cbcbc;
   --leading: 1.55;
 
   --sans: "Helvetica Neue", "Nimbus Sans", FreeSans, Helvetica, Arial, sans-serif;
@@ -86,12 +90,20 @@ a {
 }
 
 a:hover {
+  color: var(--accent);
   text-decoration-thickness: 2px;
 }
 
 a:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* On the ink bands the accent is the light teal. */
+.topbar a:hover,
+.hero a:not(.actions a):hover,
+main > section:last-of-type a:not(.actions a):hover {
+  color: var(--accent-on-ink);
 }
 
 .skip {
@@ -131,7 +143,7 @@ a:focus-visible {
 .hero a:focus-visible,
 main > section:last-of-type a:focus-visible,
 .skip:focus-visible {
-  outline-color: var(--on-primary);
+  outline-color: var(--accent-on-ink);
 }
 
 .text-link {
@@ -354,6 +366,7 @@ h1 {
 
 .proof strong {
   display: block;
+  color: var(--accent-on-ink);
   font-size: clamp(1.5rem, 1.2rem + 1vw, 1.625rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1355,7 +1368,7 @@ section > div > p + :is(h3, .project-head) {
 .fig-rag .mu { stroke: var(--m); }
 .fig-rag .fm { fill: var(--m); stroke: none; }
 .fig-rag .fs { fill: currentColor; stroke: none; }
-.fig-rag .cp { fill: currentColor; stroke: none; }
+.fig-rag .cp { fill: var(--accent); stroke: none; }
 .fig-rag .ct { fill: var(--bg); }
 .fig-rag .q, .fig-rag .nr, .fig-rag .kw, .fig-rag .al, .fig-rag .cp, .fig-rag .ct { transform-box: fill-box; transform-origin: center; }
 .fig-rag .kw, .fig-rag .al { transform-origin: left center; }
@@ -1392,7 +1405,7 @@ section > div > p + :is(h3, .project-head) {
 .fig-vision .trail{stroke-width:3;stroke-dasharray:.1 7;clip-path:inset(0 0 49% 0)}
 .fig-vision .box{stroke-dasharray:5 4;transform-box:fill-box;transform-origin:center}
 .fig-vision .chip{transform-box:fill-box;transform-origin:center}
-.fig-vision .ind{stroke-width:2}
+.fig-vision .ind{stroke:var(--accent);stroke-width:2}
 .fig-vision text{fill:currentColor;font:inherit;font-size:15px}
 .fig-vision .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
 .fig-vision .veh,.fig-vision .top,.fig-vision .bot{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:linear}
@@ -1428,7 +1441,7 @@ section > div > p + :is(h3, .project-head) {
 .fig-local .u{font-size:15px;font-weight:400}
 .fig-local .rule{stroke:color-mix(in srgb,currentColor 35%,transparent)}
 .fig-local .ok{fill:color-mix(in srgb,currentColor 14%,transparent)}
-.fig-local .inv{fill:currentColor}
+.fig-local .inv{fill:var(--accent)}
 .fig-local .dr{stroke-dasharray:4 3}
 .fig-local .pc{transform:translateY(-30px)}
 .fig-local .d1,.fig-local .d2{opacity:0}

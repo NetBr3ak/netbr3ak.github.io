@@ -137,5 +137,21 @@ for card in (Path("docs/og.png"), Path("docs/pl/og.png")):
     png = card.read_bytes()[:24] if card.exists() else b""
     if png[:8] != b"\x89PNG\r\n\x1a\n" or (int.from_bytes(png[16:20]), int.from_bytes(png[20:24])) != (1200, 630):
         problems.append(f"{card}: missing or not 1200 x 630 px")
+def luminance(hex_colour):
+    channels = [int(hex_colour[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+def contrast(a, b):
+    high, low = sorted((luminance(a), luminance(b)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+# The accent is text on hover and on the proof numbers, and the ground of the figure pills: 4.5:1 on every surface it meets.
+css = Path("docs/style.css").read_text(encoding="utf-8")
+token = lambda name: re.search(rf"--{name}: (?:light-dark\((#\w{{6}}), (#\w{{6}})\)|(#\w{{6}}));", css).groups()
+accent, bg, stage, primary = (token(n) for n in ("accent", "bg", "stage", "primary"))
+on_ink = token("accent-on-ink")[2]
+pairs = [(accent[0], bg[0]), (accent[0], stage[0]), (accent[1], bg[1]), (accent[1], stage[1]), (on_ink, primary[0]), (on_ink, primary[1])]
+problems.extend(f"docs/style.css: accent {a} on {b} is {contrast(a, b):.2f}:1 (needs 4.5)" for a, b in pairs if contrast(a, b) < 4.5)
 print("\n".join(problems) or "ok: both pages pass every static check")
 sys.exit(1 if problems else 0)
