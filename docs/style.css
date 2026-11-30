@@ -746,16 +746,17 @@ main > section > div {
 }
 
 /* The frame mirrors object-fit: cover of the photo (--ar is the crop's width over its height). Photos keep their colours in both
-   themes, so the frame takes the dark values of the tokens: accent brackets, ink casing and chips, light chip text. */
+   themes, so the frame takes the dark values of the tokens: accent brackets, ink casing and chips, light chip text.
+   Negative margins centre it, not translate: a transform would isolate it, and the edge map must blend with the photo below. */
 .trk-frame {
   --case: var(--bg);
   --line: calc(var(--scan) * 1.18);
   position: absolute;
   left: 50%;
   top: 50%;
-  width: max(100%, 100cqh * var(--ar));
-  height: max(100%, 100cqw / var(--ar));
-  translate: -50% -50%;
+  width: max(100cqw, 100cqh * var(--ar));
+  height: max(100cqh, 100cqw / var(--ar));
+  margin: calc(-0.5 * max(100cqh, 100cqw / var(--ar))) 0 0 calc(-0.5 * max(100cqw, 100cqh * var(--ar)));
   color-scheme: dark;
   color: var(--accent);
   pointer-events: none;
@@ -765,13 +766,20 @@ main > section > div {
   display: none;
 }
 
-/* Detector window: an 18% strip above the scan line shows the crop's edge map; at --line 1.18 the strip has left the frame. */
+/* Detector window: an 18% strip above the scan line shows the photo dimmed to 40% (the frame's background) with the crop's edge
+   map screened over it, so the window reads as the same photo seen by a detector in both themes; at --line 1.18 the strip has left
+   the frame. */
+.trk-frame {
+  background: linear-gradient(transparent calc(var(--line) * 100% - 18%), rgb(0 0 0 / 0.6) 0 calc(var(--line) * 100%), transparent 0);
+}
+
 .trk-edges {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   clip-path: inset(calc(var(--line) * 100% - 18%) 0 calc(100% - var(--line) * 100%) 0);
+  mix-blend-mode: screen;
 }
 
 .trk-frame::after {
@@ -787,17 +795,19 @@ main > section > div {
   inset: 0;
 }
 
-/* A box acquires as the scan line passes its centroid: scale 2.2 to 1 and opacity 0 to 1. */
+/* A box acquires as the scan line passes its centroid: scale 2.2 to 1 and opacity 0 to 1. The centroid and the label undo the scale,
+   so only the brackets zoom; the label fades in once the box is nearly settled. */
 .trk {
   --arm: clamp(6px, 22%, 14px);
   --acq: clamp(0, (var(--line) - var(--y) - var(--cy) * var(--h)) * 20, 1);
+  --k: calc(2.2 - 1.2 * var(--acq));
   position: absolute;
   left: calc(var(--x) * 100%);
   top: calc(var(--y) * 100%);
   width: calc(var(--w) * 100%);
   height: calc(var(--h) * 100%);
   opacity: var(--acq);
-  scale: calc(2.2 - 1.2 * var(--acq));
+  scale: var(--k);
 }
 
 .trk[data-primary] {
@@ -816,6 +826,7 @@ main > section > div {
     linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
     linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
   translate: calc((mod(var(--tick) + var(--i), 3) - 1) * 1px) calc((mod(var(--tick) * 2 + var(--i), 3) - 1) * 1px);
+  scale: calc(1 / var(--k));
 }
 
 /* Label: the generator flips it below (b) or to the right edge (l) near a crop edge and silences it where two labels meet. */
@@ -830,6 +841,9 @@ main > section > div {
   font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  opacity: clamp(0, (var(--acq) - 0.9) * 10, 1);
+  transform-origin: var(--label-x, left) var(--label-y, bottom);
+  scale: calc(1 / var(--k));
 }
 
 .trk[data-flip*="b"]::after {
@@ -902,8 +916,7 @@ main > section > div {
 
 /* The labels keep their 12 px through the zoom, pinned at the corner of the box they name. */
 .tile-zoom .trk::after {
-  transform-origin: var(--label-x, left) var(--label-y, bottom);
-  scale: calc(1 / var(--zoom));
+  scale: calc(1 / (var(--zoom) * var(--k)));
 }
 
 @media (min-width: 56rem) {
