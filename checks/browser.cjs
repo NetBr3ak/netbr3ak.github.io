@@ -10,8 +10,8 @@ const PAGES = { en: '/', pl: '/pl/' };
 const problems = [];
 const notes = [];
 
-async function open(browser, path, { width, height, scheme = 'light' }) {
-  const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme });
+async function open(browser, path, { width, height, scheme = 'light', reducedMotion }) {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme: scheme, reducedMotion });
   const page = await context.newPage();
   const label = `${path} ${width} ${scheme}`;
   page.on('console', (m) => m.type() === 'error' && problems.push(`${label}: console error ${m.text()}`));
@@ -148,6 +148,35 @@ function getLineLengths(page, selector) {
       else if (scheme === 'light') notes.push(`${lang} tab order equals DOM order of ${links} links`);
       await context.close();
     }
+  }
+
+  // Motion ignores the OS reduced-motion setting (owner, 2026-11-30): with it on, the figures and the glyphs still run
+  // on a phone and a desktop, in portrait and landscape. A figure is scrolled into view; a glyph is already running in the viewport.
+  for (const [width, height] of [[1280, 800], [375, 812], [812, 375]]) {
+    const label = `reduce-${width}x${height}`;
+    const { context, page } = await open(browser, PAGES.en, { width, height, reducedMotion: 'reduce' });
+    const reduced = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (!reduced) problems.push(`${label}: reduced motion was not emulated`);
+    const counts = await page.evaluate(async () => {
+      const running = (el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === 'running').length;
+      const figures = {};
+      for (const fig of document.querySelectorAll('.fig')) {
+        fig.scrollIntoView({ block: 'center' });
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        figures[fig.className.split(' ')[1]] = running(fig);
+      }
+      const glyph = document.querySelector('.glyph');
+      glyph.scrollIntoView({ block: 'center' });
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      return { figures, glyph: running(glyph) };
+    });
+    for (const [name, n] of Object.entries(counts.figures)) {
+      if (n === 0) problems.push(`${label}: ${name} has no running animation under reduced motion`);
+    }
+    if (counts.glyph === 0) problems.push(`${label}: the first glyph has no running animation under reduced motion`);
+    notes.push(`${label} running animations: ${JSON.stringify(counts)}`);
+    await checkOverflow(page, label);
+    await context.close();
   }
 
   // The card sources are not served: they load from the file system, with docs/style.css.
