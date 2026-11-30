@@ -974,8 +974,9 @@ main > section:last-of-type {
   color: var(--on-primary);
 }
 
+/* 6.2vw keeps the address (14.1em wide) on one line on phones: 328 px in 345 at 375 px. */
 main > section:last-of-type .text-link[href^="mailto:"] {
-  font-size: var(--fs-h2);
+  font-size: min(var(--fs-h2), 6.2vw);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
