@@ -1,7 +1,7 @@
 # netbr3ak.github.io
 
 The personal profile page of Szymon Jędryczko, in English (`docs/index.html`) and Polish (`docs/pl/index.html`).
-Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS only (entrance, scroll-driven rules and a reading progress bar inside `@supports (animation-timeline: view())`); motion also runs when the system asks for reduced motion (owner rule, 2026-11-30), on every device and width.
+Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS and SVG animation, no JavaScript (entrance, scroll-driven rules, the photo tracker and a reading progress bar inside `@supports (animation-timeline: view())`, SVG `<animate>` for the hero tracker boxes); motion also runs when the system asks for reduced motion (owner rule, 2026-11-30), on every device and width.
 
 Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
@@ -11,8 +11,8 @@ GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` 
 | File | Purpose |
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
-| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion, the teal accent (links on hover and focus, the proof numbers, one detail per figure), the three photo tiles (a 3:2 strip under the heading on a phone, a 4:5 tile sticky with the heading in the label column from 56rem; opened from the left edge and drifting with their section's scroll inside `@supports (animation-timeline: view())`, a slow drift loop elsewhere) and the three looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
-| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) the four demo screenshots of the project cards `demo-<name>-<width>` and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) |
+| `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion, the teal accent (links on hover and focus, the proof numbers, one detail per figure), the three photo tiles (a 3:2 strip under the heading on a phone, a 4:5 tile sticky with the heading in the label column from 56rem; drifting with their section's scroll inside `@supports (animation-timeline: view())`, a slow drift loop elsewhere), the photo tracker (see below), the corner locks on the portrait, two headings, the figures, the contact address and the controls and the three looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the ten 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
+| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) the four demo screenshots of the project cards `demo-<name>-<width>` and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) and their edge maps `tile-<n>-<ratio>-edges-<width>` (grey AVIF; 4:5 at 640 and 800 px, 3:2 at 640 and 1280 px; at most 10 KB at 800 px and 20 KB at 1280 px) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -34,7 +34,7 @@ Browser checks need a Linux machine with three tools: Playwright and `@axe-core/
 NODE_PATH=<node_modules folder> PATH=<node_modules folder>/.bin:$PATH sh checks/browser.sh
 ```
 
-`checks/browser.sh` serves `docs/` on a local port assigned to that run and runs html-validate on the three pages, then `checks/browser.cjs`: axe in the light and dark schemes at 1280 and 375 px, console errors, requests to other sites, sideways scrolling at 320 and 375 px and at a 200% default font size at 1280 and 375 px, the fonts used for the name and the intro, and a Tab order equal to the DOM order of the links in both schemes. It writes screenshots to `test-results/frames/` and the share cards to `test-results/og/og.png` and `test-results/og/og-pl.png`. Copy them over `docs/og.png` and `docs/pl/og.png` after a change to `checks/og.html`, `checks/og-pl.html` or to the name and role styles.
+`checks/browser.sh` serves `docs/` on a local port assigned to that run and runs html-validate on the three pages, then `checks/browser.cjs`: axe in the light and dark schemes at 1280 and 375 px, console errors, requests to other sites, sideways scrolling at 320 and 375 px and at a 200% default font size at 1280 and 375 px, the fonts used for the name and the intro, and a Tab order equal to the DOM order of the links in both schemes. `checks/tracker.cjs` then checks the tracker: no script, at most 12 boxes per crop, the portrait lock, hero boxes clear of the text, the scan moving with the scroll, settled corners 6 px out and whole, one crop of edge maps per view and the control lock on hover and Tab. It writes screenshots to `test-results/frames/` and the share cards to `test-results/og/og.png` and `test-results/og/og-pl.png`. Copy them over `docs/og.png` and `docs/pl/og.png` after a change to `checks/og.html`, `checks/og-pl.html` or to the name and role styles.
 
 ## Photo grade
 
@@ -55,12 +55,16 @@ eq=gamma=<g>:saturation=<s>,curves=all='0/0.09 1/0.882',colorbalance=rs=-0.06:gs
 
 Then `avifenc -s 4 -y 420` (quality 55, lower until the file is at most 60 KB) and `cwebp` (quality 74, lower until at most 90 KB).
 
+## Photo tracker
+
+Each tile carries one tracker frame per crop, pasted into both pages from `scripts/blob-tracks.ts` in the szymonjedryczko.vercel.app repository: a brightness threshold that marks a share of a 160 px wide grey copy of the graded crop (the darkest cells for these three photos), 4-neighbour connected components, the 12 largest kept and numbered in reading order. Box values are shares of the crop, so the frame mirrors `object-fit: cover` with container query units. Labels show only numbers (ID, and centroid from 48rem); the generator flips a label near a crop edge and silences it where two labels would meet. The edge maps are ffmpeg `edgedetect` on the same crop. Settings per photo (share, edge thresholds, zoom of the Experience tile) are in the comment above each frame.
+
 ## Credits
 
 | Image | Source |
 |---|---|
 | Demo screenshots (`docs/media/demo-<name>-<width>`: KSeF Guard, Ask, TinyServe, Paste Shield) | Our own live demos, captured 2026-11-30 with Playwright at 1280 x 800 px, cropped 4:3 from the top left, AVIF and WebP at 480 and 960 px (AVIF at 480 px at most 20 KB); the same files as szymonjedryczko.vercel.app |
 | Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-*.jpg`) | The owner's own photograph |
-| Photo tile 51 (`docs/media/tile-51-*`), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
-| Photo tile 37 (`docs/media/tile-37-*`), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
-| Photo tile 47 (`docs/media/tile-47-*`), concrete edge with a window and blue sky | Prajwal Gowda, [Pexels photo 34901641](https://www.pexels.com/photo/34901641/), Pexels licence (free use) |
+| Photo tile 51 (`docs/media/tile-51-*`, edge maps included), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
+| Photo tile 37 (`docs/media/tile-37-*`, edge maps included), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
+| Photo tile 47 (`docs/media/tile-47-*`, edge maps included), concrete edge with a window and blue sky | Prajwal Gowda, [Pexels photo 34901641](https://www.pexels.com/photo/34901641/), Pexels licence (free use) |
