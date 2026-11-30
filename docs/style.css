@@ -244,18 +244,12 @@ main > section:last-of-type a:focus-visible,
 }
 
 .orbits .o1 {
-  --shift: -973.2;
-  --period: 20s;
-  --warp: 0.4;
   stroke-dasharray: 0 11.06;
   stroke-width: 2.2;
   opacity: 0.5;
 }
 
 .orbits .o2 {
-  --shift: -1706.6;
-  --period: 40s;
-  --warp: 0.2;
   stroke-dasharray: 0 14.97;
   stroke-width: 2;
   opacity: 0.48;
@@ -280,9 +274,6 @@ main > section:last-of-type a:focus-visible,
 }
 
 .orbits .o5 {
-  --shift: -2398.0;
-  --period: 90s;
-  --warp: 0.089;
   stroke-dasharray: 0 19.98;
   stroke-width: 1.8;
   opacity: 0.42;
@@ -1488,7 +1479,8 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  .orbits ellipse {
+  /* o1, o2 and o5 carry the hero boxes, so their dashes run in SMIL with the boxes (see the markup). */
+  .orbits :is(.o3, .o4, .o6) {
     animation: orbit var(--period) linear infinite;
   }
 
@@ -1986,7 +1978,7 @@ section > div > p + :is(h3, .project-head) {
       }
     }
 
-    .orbits ellipse {
+    .orbits :is(.o3, .o4, .o6) {
       animation: orbit var(--period) linear infinite, orbit-warp linear both;
       animation-timeline: auto, scroll(root);
       animation-range: normal, 0 800px;

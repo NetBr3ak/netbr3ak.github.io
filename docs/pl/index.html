@@ -104,13 +104,20 @@
   <main id="main" tabindex="-1">
     <div class="hero">
       <svg class="orbits" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <ellipse class="o1" cx="580" cy="330" rx="230" ry="50" transform="rotate(-8 580 330)"/>
-        <ellipse class="o2" cx="580" cy="330" rx="400" ry="95" transform="rotate(-5 580 330)"/>
+        <ellipse class="o1" cx="580" cy="330" rx="230" ry="50" transform="rotate(-8 580 330)">
+          <animate attributeName="stroke-dashoffset" to="-973.2" dur="20s" repeatCount="indefinite"/>
+        </ellipse>
+        <ellipse class="o2" cx="580" cy="330" rx="400" ry="95" transform="rotate(-5 580 330)">
+          <animate attributeName="stroke-dashoffset" to="-1706.6" dur="40s" repeatCount="indefinite"/>
+        </ellipse>
         <ellipse class="o3" cx="580" cy="330" rx="560" ry="150" transform="rotate(-11 580 330)"/>
         <ellipse class="o4" cx="580" cy="330" rx="820" ry="220" transform="rotate(-3 580 330)"/>
-        <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)"/>
+        <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)">
+          <animate attributeName="stroke-dashoffset" to="-2398.0" dur="90s" repeatCount="indefinite"/>
+        </ellipse>
         <!-- Hero tracker: a box rides a dot of three orbits over arcs clear of the text from 56rem to 1440 px in both languages;
-             each arc is a whole number of dot gaps, phased to the dash animation, so a repeat lands on the next dot. -->
+             each arc is a whole number of dot gaps, phased to the dash animation, so a repeat lands on the next dot. The dashes of
+             these three rings run on the same SMIL clock as the boxes: a CSS animation starts 0.02 to 0.14 s apart from it per load. -->
         <g class="hb" transform="rotate(-5 580 330)">
           <g opacity="0">
             <animateMotion path="M580 235A400 95 0 0 1 580 425A400 95 0 0 1 580 235" keyPoints="0.06947;0.17473" keyTimes="0;1" calcMode="linear" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
