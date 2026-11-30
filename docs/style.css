@@ -53,6 +53,8 @@
 @media (min-width: 56rem) {
   :root {
     --gutter: 2rem;
+    /* The label column holds the h2 at 40 px: Doświadczenie is 277 px wide. 18 + 2.5 + 40rem still fits --wide. */
+    --label: 18rem;
   }
 }
 
