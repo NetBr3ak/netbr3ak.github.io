@@ -10,12 +10,6 @@ I build AI applications and measure whether they work.
 - [97–122 tokens/s after speculative decoding, up from 63–75](#build)
 I bring AI projects into production and run AI training sessions at the company.
 Technical scope: LLM and RAG applications with hybrid search, MCP servers, local inference in llama.cpp, computer vision on RF-DETR and R&D work. I write Python and Rust.
-## How I work
-- I measure before I choose: the embedding model by the Polish PIRB benchmark, model-server settings by measured speed and GPU memory use.
-- The model proposes, code checks the output, and a person approves it.
-- When I port code from Python to Rust, differential tests check that both versions return the same output, byte for byte.
-- Every release has a way back: a rollback point and a database backup. A smoke test runs after each deployment.
-
 ## What I build
 ### RAG: document search
 Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF fuses the results, a reranker sets the order and the answer cites its source page. complaint: deadline meaning BM25 RRF rerank p. 12
@@ -26,51 +20,6 @@ I build detection and segmentation on RF-DETR. Tracking gives each object a stab
 ### Models on local hardware
 Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU 63–75 tok/s Mod els run on one G PC rejected PU 97–122 tok/s
 I run open language models on one graphics card, without sending data to the cloud. I speed them up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass.
-
-## What I work with
-### LLM and RAG
-- llama.cpp
-- vLLM
-- Qwen
-- Gemini API
-- Qdrant
-- BM25
-- RRF
-- rerankers
-- embeddings
-- speculative decoding
-- MCP
-- pydantic
-### Computer vision and ML
-- PyTorch
-- RF-DETR
-- RT-DETR
-- ONNX
-- TensorRT
-- TensorRT-LLM
-- FP16 and INT8 quantization
-- Triton kernels
-- OpenCV
-- whisper.cpp
-- sherpa-onnx
-### Code and data
-- Python: FastAPI, pytest, uv
-- Rust: tokio, hyper, Tauri
-- TypeScript: React, Next.js
-- WebAssembly
-- SQL
-- PostgreSQL
-- DuckDB
-- pandas
-- Docker
-- Linux
-- CI/CD
-- Playwright
-### Security
-- prompt-injection defence
-- OpenID Connect
-- container hardening
-- penetration testing
 
 ## Experience
 ### Enterprise IT System Analyst
@@ -137,6 +86,57 @@ On FLEURS read speech, the Pro model makes 7.7 errors per 100 words in Polish an
   Three agent skills for release time. They check whether the shipped build installs, whether a published number describes the shipped program, and whether an older client or an existing file still works.
 - [Millwright](https://tenzanlogic.com/millwright/) 2025
   A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE.
+
+## What I work with
+### LLM and RAG
+- llama.cpp
+- vLLM
+- Qwen
+- Gemini API
+- Qdrant
+- BM25
+- RRF
+- rerankers
+- embeddings
+- speculative decoding
+- MCP
+- pydantic
+### Computer vision and ML
+- PyTorch
+- RF-DETR
+- RT-DETR
+- ONNX
+- TensorRT
+- TensorRT-LLM
+- FP16 and INT8 quantization
+- Triton kernels
+- OpenCV
+- whisper.cpp
+- sherpa-onnx
+### Code and data
+- Python: FastAPI, pytest, uv
+- Rust: tokio, hyper, Tauri
+- TypeScript: React, Next.js
+- WebAssembly
+- SQL
+- PostgreSQL
+- DuckDB
+- pandas
+- Docker
+- Linux
+- CI/CD
+- Playwright
+### Security
+- prompt-injection defence
+- OpenID Connect
+- container hardening
+- penetration testing
+
+## How I work
+- I measure before I choose: the embedding model by the Polish PIRB benchmark, model-server settings by measured speed and GPU memory use.
+- The model proposes, code checks the output, and a person approves it.
+- When I port code from Python to Rust, differential tests check that both versions return the same output, byte for byte.
+- Every release has a way back: a rollback point and a database backup. A smoke test runs after each deployment.
 
 ## Research
 ### HSPMN: hybrid language models, 2026

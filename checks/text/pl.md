@@ -7,15 +7,9 @@ Tworzę aplikacje AI i mierzę, czy działają.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [80–120 ms na segmentację klatki 2560 × 1440 modelem RF-DETR Seg-Large](#experience)
 - 2 zmiany przyjęte do projektów open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) i [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171)
-- [97–122 tokenów/s po dekodowaniu spekulatywnym, wcześniej 63–75](#build)
+- [97–122 tokenów/s po dekodowaniu spekulatywnym, wcześniej 63–75](#build)
 Doprowadzam projekty AI do wdrożenia i szkolę z AI w firmie.
 Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP, lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
-## Jak pracuję
-- Najpierw mierzę, potem wybieram: model embeddingów według polskiego benchmarku PIRB, ustawienia serwera modeli według zmierzonej szybkości i zajętości pamięci GPU.
-- Model proponuje, kod sprawdza odpowiedź, a człowiek ją zatwierdza.
-- Gdy przepisuję kod z Pythona na Rusta, testy różnicowe sprawdzają, czy obie wersje zwracają to samo, bajt w bajt.
-- Każde wydanie ma drogę powrotu: punkt wycofania i kopię bazy danych. Po wdrożeniu uruchamiam test.
-
 ## Co buduję
 ### RAG: wyszukiwanie w dokumentach
 Schemat wyszukiwania hybrydowego: zapytanie trafia do wyszukiwania po znaczeniu i do BM25, RRF scala wyniki, reranker ustala kolejność, a odpowiedź podaje stronę źródła. reklamacja: termin znaczenie BM25 RRF rerank s. 12
@@ -26,51 +20,6 @@ Na RF-DETR buduję wykrywanie i segmentację obiektów na obrazie. Śledzenie n
 ### Modele na lokalnym sprzęcie
 Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp, otwarty model językowy zwykłe dekodowanie dekodowanie spekulatywne Mod ele dzia łają na jednym G PU 63–75 tok/s Mod ele dzia łają na jednym G PC odrzucony PU 97–122 tok/s
 Uruchamiam otwarte modele językowe na jednej karcie graficznej, bez wysyłania danych do chmury. Przyspieszam je dekodowaniem spekulatywnym w llama.cpp: model proponuje kilka tokenów naprzód i sprawdza je w jednym przebiegu.
-
-## Czego używam
-### LLM i RAG
-- llama.cpp
-- vLLM
-- Qwen
-- Gemini API
-- Qdrant
-- BM25
-- RRF
-- rerankery
-- embeddingi
-- dekodowanie spekulatywne
-- MCP
-- pydantic
-### Wizja komputerowa i ML
-- PyTorch
-- RF-DETR
-- RT-DETR
-- ONNX
-- TensorRT
-- TensorRT-LLM
-- kwantyzacja FP16 i INT8
-- kernele Triton
-- OpenCV
-- whisper.cpp
-- sherpa-onnx
-### Kod i dane
-- Python: FastAPI, pytest, uv
-- Rust: tokio, hyper, Tauri
-- TypeScript: React, Next.js
-- WebAssembly
-- SQL
-- PostgreSQL
-- DuckDB
-- pandas
-- Docker
-- Linux
-- CI/CD
-- Playwright
-### Bezpieczeństwo
-- obrona przed prompt injection
-- OpenID Connect
-- utwardzanie kontenerów
-- testy penetracyjne
 
 ## Doświadczenie
 ### Enterprise IT System Analyst
@@ -137,6 +86,57 @@ W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na
   Trzy zestawy instrukcji dla agentów AI na czas wydania. Według nich agent sprawdza, czy wydana wersja się instaluje i czy opublikowana liczba opisuje wydany program. Sprawdza też, czy starszy klient oraz istniejące pliki nadal działają.
 - [Millwright](https://tenzanlogic.com/millwright/) 2025
   Symulator hali produkcyjnej w przeglądarce. Osiem maszyn przyjmuje zlecenia, psuje się i wraca do pracy, a algorytm planowania przydziela kolejne zlecenia. Pulpity liczą wskaźnik OEE.
+
+## Czego używam
+### LLM i RAG
+- llama.cpp
+- vLLM
+- Qwen
+- Gemini API
+- Qdrant
+- BM25
+- RRF
+- rerankery
+- embeddingi
+- dekodowanie spekulatywne
+- MCP
+- pydantic
+### Wizja komputerowa i ML
+- PyTorch
+- RF-DETR
+- RT-DETR
+- ONNX
+- TensorRT
+- TensorRT-LLM
+- kwantyzacja FP16 i INT8
+- kernele Triton
+- OpenCV
+- whisper.cpp
+- sherpa-onnx
+### Kod i dane
+- Python: FastAPI, pytest, uv
+- Rust: tokio, hyper, Tauri
+- TypeScript: React, Next.js
+- WebAssembly
+- SQL
+- PostgreSQL
+- DuckDB
+- pandas
+- Docker
+- Linux
+- CI/CD
+- Playwright
+### Bezpieczeństwo
+- obrona przed prompt injection
+- OpenID Connect
+- utwardzanie kontenerów
+- testy penetracyjne
+
+## Jak pracuję
+- Najpierw mierzę, potem wybieram: model embeddingów według polskiego benchmarku PIRB, ustawienia serwera modeli według zmierzonej szybkości i zajętości pamięci GPU.
+- Model proponuje, kod sprawdza odpowiedź, a człowiek ją zatwierdza.
+- Gdy przepisuję kod z Pythona na Rusta, testy różnicowe sprawdzają, czy obie wersje zwracają to samo, bajt w bajt.
+- Każde wydanie ma drogę powrotu: punkt wycofania i kopię bazy danych. Po wdrożeniu uruchamiam test.
 
 ## Badania
 ### HSPMN: hybrydowe modele językowe, 2026

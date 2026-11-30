@@ -133,17 +133,6 @@
       </div>
     </div>
 
-    <section aria-labelledby="how">
-      <h2 id="how">How I work</h2>
-      <div>
-        <ol class="how">
-          <li>I measure before I choose: the embedding model by the Polish PIRB benchmark, model-server settings by measured speed and GPU memory use.</li>
-          <li>The model proposes, code checks the output, and a person approves it.</li>
-          <li>When I port code from Python to Rust, differential tests check that both versions return the same output, byte for byte.</li>
-          <li>Every release has a way back: a rollback point and a database backup. A smoke test runs after each deployment.</li>
-        </ol>
-      </div>
-    </section>
     <section aria-labelledby="build">
       <h2 id="build">What I build</h2>
       <div class="build">
@@ -253,70 +242,6 @@
         <img src="media/brutal-51-1280.webp" srcset="media/brutal-51-640.webp 640w, media/brutal-51-1280.webp 1280w, media/brutal-51-1920.webp 1920w" sizes="(min-width: 68rem) 64rem, 94vw" alt="" width="1920" height="738" loading="lazy" decoding="async">
       </picture>
     </div>
-    <section aria-labelledby="stack">
-      <h2 id="stack">What I work with</h2>
-      <div class="stack">
-        <div>
-          <h3>LLM and RAG</h3>
-          <ul>
-            <li>llama.cpp</li>
-            <li>vLLM</li>
-            <li>Qwen</li>
-            <li>Gemini API</li>
-            <li>Qdrant</li>
-            <li>BM25</li>
-            <li>RRF</li>
-            <li>rerankers</li>
-            <li>embeddings</li>
-            <li>speculative decoding</li>
-            <li>MCP</li>
-            <li>pydantic</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Computer vision and ML</h3>
-          <ul>
-            <li>PyTorch</li>
-            <li>RF-DETR</li>
-            <li>RT-DETR</li>
-            <li>ONNX</li>
-            <li>TensorRT</li>
-            <li>TensorRT-LLM</li>
-            <li>FP16 and INT8 quantization</li>
-            <li>Triton kernels</li>
-            <li>OpenCV</li>
-            <li>whisper.cpp</li>
-            <li>sherpa-onnx</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Code and data</h3>
-          <ul>
-            <li>Python: FastAPI, pytest, uv</li>
-            <li>Rust: tokio, hyper, Tauri</li>
-            <li>TypeScript: React, Next.js</li>
-            <li>WebAssembly</li>
-            <li>SQL</li>
-            <li>PostgreSQL</li>
-            <li>DuckDB</li>
-            <li>pandas</li>
-            <li>Docker</li>
-            <li>Linux</li>
-            <li>CI/CD</li>
-            <li>Playwright</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Security</h3>
-          <ul>
-            <li>prompt-injection defence</li>
-            <li>OpenID Connect</li>
-            <li>container hardening</li>
-            <li>penetration testing</li>
-          </ul>
-        </div>
-      </div>
-    </section>
     <section aria-labelledby="experience">
       <h2 id="experience">Experience</h2>
       <div>
@@ -472,6 +397,81 @@
             <p>A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE.</p>
           </li>
         </ul>
+      </div>
+    </section>
+    <section aria-labelledby="stack">
+      <h2 id="stack">What I work with</h2>
+      <div class="stack">
+        <div>
+          <h3>LLM and RAG</h3>
+          <ul>
+            <li>llama.cpp</li>
+            <li>vLLM</li>
+            <li>Qwen</li>
+            <li>Gemini API</li>
+            <li>Qdrant</li>
+            <li>BM25</li>
+            <li>RRF</li>
+            <li>rerankers</li>
+            <li>embeddings</li>
+            <li>speculative decoding</li>
+            <li>MCP</li>
+            <li>pydantic</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Computer vision and ML</h3>
+          <ul>
+            <li>PyTorch</li>
+            <li>RF-DETR</li>
+            <li>RT-DETR</li>
+            <li>ONNX</li>
+            <li>TensorRT</li>
+            <li>TensorRT-LLM</li>
+            <li>FP16 and INT8 quantization</li>
+            <li>Triton kernels</li>
+            <li>OpenCV</li>
+            <li>whisper.cpp</li>
+            <li>sherpa-onnx</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Code and data</h3>
+          <ul>
+            <li>Python: FastAPI, pytest, uv</li>
+            <li>Rust: tokio, hyper, Tauri</li>
+            <li>TypeScript: React, Next.js</li>
+            <li>WebAssembly</li>
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>DuckDB</li>
+            <li>pandas</li>
+            <li>Docker</li>
+            <li>Linux</li>
+            <li>CI/CD</li>
+            <li>Playwright</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Security</h3>
+          <ul>
+            <li>prompt-injection defence</li>
+            <li>OpenID Connect</li>
+            <li>container hardening</li>
+            <li>penetration testing</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="how">
+      <h2 id="how">How I work</h2>
+      <div>
+        <ol class="how">
+          <li>I measure before I choose: the embedding model by the Polish PIRB benchmark, model-server settings by measured speed and GPU memory use.</li>
+          <li>The model proposes, code checks the output, and a person approves it.</li>
+          <li>When I port code from Python to Rust, differential tests check that both versions return the same output, byte for byte.</li>
+          <li>Every release has a way back: a rollback point and a database backup. A smoke test runs after each deployment.</li>
+        </ol>
       </div>
     </section>
     <section aria-labelledby="research">

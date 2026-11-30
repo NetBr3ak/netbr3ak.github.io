@@ -133,17 +133,6 @@
       </div>
     </div>
 
-    <section aria-labelledby="how">
-      <h2 id="how">Jak pracuję</h2>
-      <div>
-        <ol class="how">
-          <li>Najpierw mierzę, potem wybieram: model embeddingów według polskiego benchmarku PIRB, ustawienia serwera modeli według zmierzonej szybkości i&nbsp;zajętości pamięci GPU.</li>
-          <li>Model proponuje, kod sprawdza odpowiedź, a&nbsp;człowiek ją zatwierdza.</li>
-          <li>Gdy przepisuję kod z&nbsp;Pythona na Rusta, testy różnicowe sprawdzają, czy obie wersje zwracają to samo, bajt w&nbsp;bajt.</li>
-          <li>Każde wydanie ma drogę powrotu: punkt wycofania i&nbsp;kopię bazy danych. Po wdrożeniu uruchamiam test.</li>
-        </ol>
-      </div>
-    </section>
     <section aria-labelledby="build">
       <h2 id="build">Co buduję</h2>
       <div class="build">
@@ -256,70 +245,6 @@
         <img src="../media/brutal-51-1280.webp" srcset="../media/brutal-51-640.webp 640w, ../media/brutal-51-1280.webp 1280w, ../media/brutal-51-1920.webp 1920w" sizes="(min-width: 68rem) 64rem, 94vw" alt="" width="1920" height="738" loading="lazy" decoding="async">
       </picture>
     </div>
-    <section aria-labelledby="stack">
-      <h2 id="stack">Czego używam</h2>
-      <div class="stack">
-        <div>
-          <h3>LLM i RAG</h3>
-          <ul>
-            <li>llama.cpp</li>
-            <li>vLLM</li>
-            <li>Qwen</li>
-            <li>Gemini API</li>
-            <li>Qdrant</li>
-            <li>BM25</li>
-            <li>RRF</li>
-            <li>rerankery</li>
-            <li>embeddingi</li>
-            <li>dekodowanie spekulatywne</li>
-            <li>MCP</li>
-            <li>pydantic</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Wizja komputerowa i&nbsp;ML</h3>
-          <ul>
-            <li>PyTorch</li>
-            <li>RF-DETR</li>
-            <li>RT-DETR</li>
-            <li>ONNX</li>
-            <li>TensorRT</li>
-            <li>TensorRT-LLM</li>
-            <li>kwantyzacja FP16 i INT8</li>
-            <li>kernele Triton</li>
-            <li>OpenCV</li>
-            <li>whisper.cpp</li>
-            <li>sherpa-onnx</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Kod i dane</h3>
-          <ul>
-            <li>Python: FastAPI, pytest, uv</li>
-            <li>Rust: tokio, hyper, Tauri</li>
-            <li>TypeScript: React, Next.js</li>
-            <li>WebAssembly</li>
-            <li>SQL</li>
-            <li>PostgreSQL</li>
-            <li>DuckDB</li>
-            <li>pandas</li>
-            <li>Docker</li>
-            <li>Linux</li>
-            <li>CI/CD</li>
-            <li>Playwright</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Bezpieczeństwo</h3>
-          <ul>
-            <li>obrona przed prompt injection</li>
-            <li>OpenID Connect</li>
-            <li>utwardzanie kontenerów</li>
-            <li>testy penetracyjne</li>
-          </ul>
-        </div>
-      </div>
-    </section>
     <section aria-labelledby="experience">
       <h2 id="experience">Doświadczenie</h2>
       <div>
@@ -475,6 +400,81 @@
             <p>Symulator hali produkcyjnej w&nbsp;przeglądarce. Osiem maszyn przyjmuje zlecenia, psuje się i&nbsp;wraca do pracy, a&nbsp;algorytm planowania przydziela kolejne zlecenia. Pulpity liczą wskaźnik OEE.</p>
           </li>
         </ul>
+      </div>
+    </section>
+    <section aria-labelledby="stack">
+      <h2 id="stack">Czego używam</h2>
+      <div class="stack">
+        <div>
+          <h3>LLM i RAG</h3>
+          <ul>
+            <li>llama.cpp</li>
+            <li>vLLM</li>
+            <li>Qwen</li>
+            <li>Gemini API</li>
+            <li>Qdrant</li>
+            <li>BM25</li>
+            <li>RRF</li>
+            <li>rerankery</li>
+            <li>embeddingi</li>
+            <li>dekodowanie spekulatywne</li>
+            <li>MCP</li>
+            <li>pydantic</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Wizja komputerowa i&nbsp;ML</h3>
+          <ul>
+            <li>PyTorch</li>
+            <li>RF-DETR</li>
+            <li>RT-DETR</li>
+            <li>ONNX</li>
+            <li>TensorRT</li>
+            <li>TensorRT-LLM</li>
+            <li>kwantyzacja FP16 i INT8</li>
+            <li>kernele Triton</li>
+            <li>OpenCV</li>
+            <li>whisper.cpp</li>
+            <li>sherpa-onnx</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kod i dane</h3>
+          <ul>
+            <li>Python: FastAPI, pytest, uv</li>
+            <li>Rust: tokio, hyper, Tauri</li>
+            <li>TypeScript: React, Next.js</li>
+            <li>WebAssembly</li>
+            <li>SQL</li>
+            <li>PostgreSQL</li>
+            <li>DuckDB</li>
+            <li>pandas</li>
+            <li>Docker</li>
+            <li>Linux</li>
+            <li>CI/CD</li>
+            <li>Playwright</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Bezpieczeństwo</h3>
+          <ul>
+            <li>obrona przed prompt injection</li>
+            <li>OpenID Connect</li>
+            <li>utwardzanie kontenerów</li>
+            <li>testy penetracyjne</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="how">
+      <h2 id="how">Jak pracuję</h2>
+      <div>
+        <ol class="how">
+          <li>Najpierw mierzę, potem wybieram: model embeddingów według polskiego benchmarku PIRB, ustawienia serwera modeli według zmierzonej szybkości i&nbsp;zajętości pamięci GPU.</li>
+          <li>Model proponuje, kod sprawdza odpowiedź, a&nbsp;człowiek ją zatwierdza.</li>
+          <li>Gdy przepisuję kod z&nbsp;Pythona na Rusta, testy różnicowe sprawdzają, czy obie wersje zwracają to samo, bajt w&nbsp;bajt.</li>
+          <li>Każde wydanie ma drogę powrotu: punkt wycofania i&nbsp;kopię bazy danych. Po wdrożeniu uruchamiam test.</li>
+        </ol>
       </div>
     </section>
     <section aria-labelledby="research">
