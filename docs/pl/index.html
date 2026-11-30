@@ -109,14 +109,52 @@
         <ellipse class="o3" cx="580" cy="330" rx="560" ry="150" transform="rotate(-11 580 330)"/>
         <ellipse class="o4" cx="580" cy="330" rx="820" ry="220" transform="rotate(-3 580 330)"/>
         <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)"/>
+        <!-- Hero tracker: a box rides a dot of three orbits over arcs clear of the text from 56rem to 1440 px in both languages;
+             each arc is a whole number of dot gaps, phased to the dash animation, so a repeat lands on the next dot. -->
+        <g class="hb" transform="rotate(-5 580 330)">
+          <g opacity="0">
+            <animateMotion path="M580 235A400 95 0 0 1 580 425A400 95 0 0 1 580 235" keyPoints="0.06947;0.17473" keyTimes="0;1" calcMode="linear" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
+            <g>
+              <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
+              <path d="M-8-3V-8H-3M3-8H8V-3M8 3V8H3M-3 8H-8V3"/>
+            </g>
+          </g>
+        </g>
+        <g class="hb" transform="rotate(-8 580 330)">
+          <g opacity="0">
+            <animateMotion path="M580 280A230 50 0 0 1 580 380A230 50 0 0 1 580 280" keyPoints="0.11409;0.40954" keyTimes="0;1" calcMode="linear" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
+            <g>
+              <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
+              <path d="M-8-3V-8H-3M3-8H8V-3M8 3V8H3M-3 8H-8V3"/>
+            </g>
+          </g>
+        </g>
+        <g class="hb" transform="rotate(16 580 330)">
+          <g opacity="0">
+            <animateMotion path="M104 120A520 210 0 0 1 104 540A520 210 0 0 1 104 120" keyPoints="0.23054;0.27221" keyTimes="0;1" calcMode="linear" dur="3.75s" begin="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
+            <g>
+              <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
+              <path d="M-8-3V-8H-3M3-8H8V-3M8 3V8H3M-3 8H-8V3"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <svg class="orbits orbits-top" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+        <ellipse class="o6" cx="250" cy="120" rx="230" ry="46" transform="rotate(-14 250 120)"/>
       </svg>
       <div class="hero-copy">
         <div class="identity">
-          <div class="portrait">
-            <picture>
-              <source type="image/avif" srcset="../media/portrait-2026-400.avif 400w, ../media/portrait-2026-800.avif 800w" sizes="(min-width: 56rem) 176px, (min-width: 40rem) 128px, 96px">
-              <img src="../media/szymon-jedryczko-2026-400.jpg" alt="Portret Szymona Jędryczki" width="400" height="400" fetchpriority="high">
-            </picture>
+          <div class="lock-host">
+            <div class="portrait">
+              <picture>
+                <source type="image/avif" srcset="../media/portrait-2026-400.avif 400w, ../media/portrait-2026-800.avif 800w" sizes="(min-width: 56rem) 176px, (min-width: 40rem) 128px, 96px">
+                <img src="../media/szymon-jedryczko-2026-400.jpg" alt="Portret Szymona Jędryczki" width="400" height="400" fetchpriority="high">
+              </picture>
+            </div>
+            <span class="lock" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
           </div>
           <div class="who">
             <div class="mask"><h1>Szymon Jędryczko</h1></div>
@@ -250,12 +288,54 @@
     <section aria-labelledby="experience">
       <div class="lead">
         <h2 id="experience">Doświadczenie</h2>
-        <picture class="tile">
-          <source type="image/avif" media="(min-width: 56rem)" srcset="../media/tile-51-4x5-400.avif 400w, ../media/tile-51-4x5-800.avif 800w" sizes="240px">
-          <source type="image/webp" media="(min-width: 56rem)" srcset="../media/tile-51-4x5-400.webp 400w, ../media/tile-51-4x5-800.webp 800w" sizes="240px">
-          <source type="image/avif" srcset="../media/tile-51-3x2-700.avif 700w, ../media/tile-51-3x2-1000.avif 1000w" sizes="calc(100vw - 2.5rem)">
-          <img src="../media/tile-51-3x2-700.webp" srcset="../media/tile-51-3x2-700.webp 700w, ../media/tile-51-3x2-1000.webp 1000w" sizes="calc(100vw - 2.5rem)" alt="" width="700" height="467" loading="lazy" decoding="async">
-        </picture>
+        <div class="tile">
+          <div class="tile-move tile-zoom" style="--z4x:.467;--z4y:.853;--z3x:.791;--z3y:.385">
+            <picture>
+              <source type="image/avif" media="(min-width: 56rem)" srcset="../media/tile-51-4x5-400.avif 400w, ../media/tile-51-4x5-800.avif 800w" sizes="240px">
+              <source type="image/webp" media="(min-width: 56rem)" srcset="../media/tile-51-4x5-400.webp 400w, ../media/tile-51-4x5-800.webp 800w" sizes="240px">
+              <source type="image/avif" srcset="../media/tile-51-3x2-700.avif 700w, ../media/tile-51-3x2-1000.avif 1000w" sizes="calc(100vw - 2.5rem)">
+              <img src="../media/tile-51-3x2-700.webp" srcset="../media/tile-51-3x2-700.webp 700w, ../media/tile-51-3x2-1000.webp 1000w" sizes="calc(100vw - 2.5rem)" alt="" width="700" height="467" loading="lazy" decoding="async">
+            </picture>
+            <!-- Tracker tile-51-4x5: blob-tracks.ts, polarity dark, share 0.05, min area 6 cells, max 12 boxes, grid 160 x 200, sizes 240x348:long, zoom 1.35, edges 0.15 to 0.35. -->
+            <div class="trk-frame" data-crop="4x5" style="--ar:0.8;--px:.175;--py:.785;--pw:.438;--ph:.11;--pcx:.467;--pcy:.853">
+              <img class="trk-edges" src="../media/tile-51-4x5-edges-640.avif" srcset="../media/tile-51-4x5-edges-640.avif 640w, ../media/tile-51-4x5-edges-800.avif 800w" sizes="240px" alt="" width="640" height="800" loading="lazy" decoding="async">
+              <div class="trk-layer" aria-hidden="true">
+                <span class="trk" data-id="101" data-xy=".84 .23" data-area=".0031" data-flip="l" data-quiet style="--x:.794;--y:.16;--w:.075;--h:.15;--cx:.605;--cy:.444;--i:0"></span>
+                <span class="trk" data-id="102" data-xy=".38 .40" data-area=".0013" data-quiet data-minor style="--x:.356;--y:.35;--w:.038;--h:.12;--cx:.646;--cy:.396;--i:1"></span>
+                <span class="trk" data-id="103" data-xy=".29 .41" data-area=".0017" data-quiet data-minor style="--x:.269;--y:.37;--w:.038;--h:.11;--cx:.681;--cy:.366;--i:2"></span>
+                <span class="trk" data-id="104" data-xy=".88 .44" data-area=".0034" data-flip="l" data-quiet style="--x:.844;--y:.375;--w:.069;--h:.14;--cx:.598;--cy:.45;--i:3"></span>
+                <span class="trk" data-id="105" data-xy=".21 .44" data-area=".0016" data-quiet data-minor style="--x:.188;--y:.4;--w:.038;--h:.105;--cx:.699;--cy:.377;--i:4"></span>
+                <span class="trk" data-id="106" data-xy=".14 .48" data-area=".0018" data-quiet style="--x:.113;--y:.43;--w:.038;--h:.125;--cx:.62;--cy:.392;--i:5"></span>
+                <span class="trk" data-id="107" data-xy=".33 .60" data-area=".0013" data-quiet data-minor style="--x:.313;--y:.56;--w:.025;--h:.11;--cx:.716;--cy:.384;--i:6"></span>
+                <span class="trk" data-id="108" data-xy=".25 .64" data-area=".0021" style="--x:.219;--y:.585;--w:.044;--h:.125;--cx:.641;--cy:.418;--i:7"></span>
+                <span class="trk" data-id="109" data-xy=".17 .66" data-area=".0017" data-quiet data-minor style="--x:.144;--y:.61;--w:.044;--h:.125;--cx:.598;--cy:.379;--i:8"></span>
+                <span class="trk" data-id="110" data-xy=".09 .69" data-area=".0018" data-quiet style="--x:.075;--y:.64;--w:.031;--h:.12;--cx:.545;--cy:.436;--i:9"></span>
+                <span class="trk" data-id="111" data-xy=".47 .85" data-area=".0162" data-primary style="--x:.175;--y:.785;--w:.438;--h:.11;--cx:.666;--cy:.618;--i:10"></span>
+                <span class="trk" data-id="112" data-xy=".14 .89" data-area=".0007" data-quiet data-minor style="--x:.106;--y:.875;--w:.069;--h:.02;--cx:.554;--cy:.614;--i:11"></span>
+                <svg class="trk-links" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="1" d="M839 227L380 398L294 410L885 438L214 440L136 479L330 602L247 637L170 657L92 692L467 853L144 887"/></svg>
+              </div>
+            </div>
+            <!-- Tracker tile-51-3x2: blob-tracks.ts, polarity dark, share 0.05, min area 6 cells, max 12 boxes, grid 160 x 106, sizes 335x255:short, zoom 1.35, edges 0.15 to 0.35. -->
+            <div class="trk-frame" data-crop="3x2" style="--ar:1.5;--px:.756;--py:.283;--pw:.056;--ph:.226;--pcx:.791;--pcy:.385">
+              <img class="trk-edges" src="../media/tile-51-3x2-edges-640.avif" srcset="../media/tile-51-3x2-edges-640.avif 640w, ../media/tile-51-3x2-edges-1280.avif 1280w" sizes="calc(100vw - 2.5rem)" alt="" width="640" height="426" loading="lazy" decoding="async">
+              <div class="trk-layer" aria-hidden="true">
+                <span class="trk" data-id="101" data-xy=".85 .07" data-area=".0020" data-minor style="--x:.831;--y:0;--w:.031;--h:.123;--cx:.465;--cy:.541;--i:0"></span>
+                <span class="trk" data-id="102" data-xy=".75 .08" data-area=".0035" data-flip="b" data-quiet style="--x:.731;--y:0;--w:.044;--h:.179;--cx:.536;--cy:.443;--i:1"></span>
+                <span class="trk" data-id="103" data-xy=".67 .10" data-area=".0035" data-flip="b" data-quiet style="--x:.644;--y:.019;--w:.05;--h:.217;--cx:.554;--cy:.39;--i:2"></span>
+                <span class="trk" data-id="104" data-xy=".79 .39" data-area=".0045" data-primary style="--x:.756;--y:.283;--w:.056;--h:.226;--cx:.613;--cy:.45;--i:3"></span>
+                <span class="trk" data-id="105" data-xy=".24 .41" data-area=".0024" data-minor style="--x:.213;--y:.33;--w:.038;--h:.189;--cx:.629;--cy:.41;--i:4"></span>
+                <span class="trk" data-id="106" data-xy=".71 .43" data-area=".0038" data-quiet style="--x:.681;--y:.34;--w:.044;--h:.208;--cx:.621;--cy:.422;--i:5"></span>
+                <span class="trk" data-id="107" data-xy=".17 .43" data-area=".0019" data-minor style="--x:.15;--y:.377;--w:.031;--h:.16;--cx:.658;--cy:.35;--i:6"></span>
+                <span class="trk" data-id="108" data-xy=".11 .49" data-area=".0022" data-minor style="--x:.088;--y:.415;--w:.031;--h:.189;--cx:.673;--cy:.382;--i:7"></span>
+                <span class="trk" data-id="109" data-xy=".20 .72" data-area=".0025" data-quiet style="--x:.175;--y:.651;--w:.031;--h:.17;--cx:.705;--cy:.418;--i:8"></span>
+                <span class="trk" data-id="110" data-xy=".90 .75" data-area=".0022" data-minor style="--x:.863;--y:.726;--w:.075;--h:.075;--cx:.497;--cy:.356;--i:9"></span>
+                <span class="trk" data-id="111" data-xy=".14 .76" data-area=".0021" data-minor style="--x:.119;--y:.689;--w:.025;--h:.17;--cx:.667;--cy:.41;--i:10"></span>
+                <span class="trk" data-id="112" data-xy=".07 .81" data-area=".0024" data-quiet style="--x:.063;--y:.726;--w:.025;--h:.189;--cx:.479;--cy:.458;--i:11"></span>
+                <svg class="trk-links" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="1" d="M846 66L755 79L671 103L791 385L236 408L708 427L171 434L109 487L197 722L900 753L135 758L74 813"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div>
         <div class="roles">
@@ -489,12 +569,54 @@
     <section aria-labelledby="how">
       <div class="lead">
         <h2 id="how">Jak pracuję</h2>
-        <picture class="tile">
-          <source type="image/avif" media="(min-width: 56rem)" srcset="../media/tile-37-4x5-400.avif 400w, ../media/tile-37-4x5-800.avif 800w" sizes="240px">
-          <source type="image/webp" media="(min-width: 56rem)" srcset="../media/tile-37-4x5-400.webp 400w, ../media/tile-37-4x5-800.webp 800w" sizes="240px">
-          <source type="image/avif" srcset="../media/tile-37-3x2-700.avif 700w, ../media/tile-37-3x2-1000.avif 1000w" sizes="calc(100vw - 2.5rem)">
-          <img src="../media/tile-37-3x2-700.webp" srcset="../media/tile-37-3x2-700.webp 700w, ../media/tile-37-3x2-1000.webp 1000w" sizes="calc(100vw - 2.5rem)" alt="" width="700" height="467" loading="lazy" decoding="async">
-        </picture>
+        <div class="tile">
+          <div class="tile-move">
+            <picture>
+              <source type="image/avif" media="(min-width: 56rem)" srcset="../media/tile-37-4x5-400.avif 400w, ../media/tile-37-4x5-800.avif 800w" sizes="240px">
+              <source type="image/webp" media="(min-width: 56rem)" srcset="../media/tile-37-4x5-400.webp 400w, ../media/tile-37-4x5-800.webp 800w" sizes="240px">
+              <source type="image/avif" srcset="../media/tile-37-3x2-700.avif 700w, ../media/tile-37-3x2-1000.avif 1000w" sizes="calc(100vw - 2.5rem)">
+              <img src="../media/tile-37-3x2-700.webp" srcset="../media/tile-37-3x2-700.webp 700w, ../media/tile-37-3x2-1000.webp 1000w" sizes="calc(100vw - 2.5rem)" alt="" width="700" height="467" loading="lazy" decoding="async">
+            </picture>
+            <!-- Tracker tile-37-4x5: blob-tracks.ts, polarity dark, share 0.09, min area 6 cells, max 12 boxes, grid 160 x 200, sizes 240x348:long, zoom 1, edges 0.3 to 0.55. -->
+            <div class="trk-frame" data-crop="4x5" style="--ar:0.8;--px:.569;--py:0;--pw:.219;--ph:.125;--pcx:.687;--pcy:.056">
+              <img class="trk-edges" src="../media/tile-37-4x5-edges-640.avif" srcset="../media/tile-37-4x5-edges-640.avif 640w, ../media/tile-37-4x5-edges-800.avif 800w" sizes="240px" alt="" width="640" height="800" loading="lazy" decoding="async">
+              <div class="trk-layer" aria-hidden="true">
+                <span class="trk" data-id="201" data-xy=".69 .06" data-area=".0088" data-flip="b" data-primary style="--x:.569;--y:0;--w:.219;--h:.125;--cx:.539;--cy:.446;--i:0"></span>
+                <span class="trk" data-id="202" data-xy=".47 .14" data-area=".0013" data-minor style="--x:.444;--y:.12;--w:.056;--h:.045;--cx:.527;--cy:.505;--i:1"></span>
+                <span class="trk" data-id="203" data-xy=".65 .19" data-area=".0026" data-flip="l" data-quiet style="--x:.606;--y:.15;--w:.081;--h:.085;--cx:.517;--cy:.525;--i:2"></span>
+                <span class="trk" data-id="204" data-xy=".74 .25" data-area=".0018" data-flip="l" data-quiet style="--x:.694;--y:.21;--w:.081;--h:.07;--cx:.509;--cy:.566;--i:3"></span>
+                <span class="trk" data-id="205" data-xy=".48 .31" data-area=".0019" style="--x:.425;--y:.27;--w:.088;--h:.065;--cx:.605;--cy:.572;--i:4"></span>
+                <span class="trk" data-id="206" data-xy=".48 .52" data-area=".0021" style="--x:.456;--y:.485;--w:.056;--h:.07;--cx:.502;--cy:.519;--i:5"></span>
+                <span class="trk" data-id="207" data-xy=".68 .54" data-area=".0017" data-flip="l" data-quiet data-minor style="--x:.606;--y:.505;--w:.15;--h:.07;--cx:.473;--cy:.493;--i:6"></span>
+                <span class="trk" data-id="208" data-xy=".75 .65" data-area=".0011" data-flip="l" data-minor style="--x:.731;--y:.615;--w:.038;--h:.065;--cx:.531;--cy:.522;--i:7"></span>
+                <span class="trk" data-id="209" data-xy=".48 .78" data-area=".0030" style="--x:.438;--y:.73;--w:.081;--h:.095;--cx:.528;--cy:.557;--i:8"></span>
+                <span class="trk" data-id="210" data-xy=".64 .79" data-area=".0014" data-flip="l" data-quiet data-minor style="--x:.606;--y:.765;--w:.056;--h:.05;--cx:.533;--cy:.586;--i:9"></span>
+                <span class="trk" data-id="211" data-xy=".75 .84" data-area=".0016" data-flip="l" data-minor style="--x:.694;--y:.82;--w:.088;--h:.035;--cx:.587;--cy:.503;--i:10"></span>
+                <span class="trk" data-id="212" data-xy=".82 .86" data-area=".0011" data-flip="l" data-quiet data-minor style="--x:.781;--y:.84;--w:.063;--h:.035;--cx:.55;--cy:.52;--i:11"></span>
+                <svg class="trk-links" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="1" d="M687 56L473 143L648 195L735 250L478 307L484 521L677 540L751 649L480 783L636 794L745 838L816 858"/></svg>
+              </div>
+            </div>
+            <!-- Tracker tile-37-3x2: blob-tracks.ts, polarity dark, share 0.09, min area 6 cells, max 12 boxes, grid 160 x 106, sizes 335x255:short, zoom 1, edges 0.3 to 0.55. -->
+            <div class="trk-frame" data-crop="3x2" style="--ar:1.5;--px:.713;--py:.274;--pw:.1;--ph:.226;--pcx:.764;--pcy:.41">
+              <img class="trk-edges" src="../media/tile-37-3x2-edges-640.avif" srcset="../media/tile-37-3x2-edges-640.avif 640w, ../media/tile-37-3x2-edges-1280.avif 1280w" sizes="calc(100vw - 2.5rem)" alt="" width="640" height="426" loading="lazy" decoding="async">
+              <div class="trk-layer" aria-hidden="true">
+                <span class="trk" data-id="201" data-xy=".74 .03" data-area=".0037" data-flip="b" style="--x:.694;--y:0;--w:.088;--h:.075;--cx:.577;--cy:.414;--i:0"></span>
+                <span class="trk" data-id="202" data-xy=".91 .09" data-area=".0021" data-minor style="--x:.888;--y:0;--w:.05;--h:.179;--cx:.531;--cy:.494;--i:1"></span>
+                <span class="trk" data-id="203" data-xy=".48 .13" data-area=".0038" data-flip="b" style="--x:.425;--y:.057;--w:.088;--h:.123;--cx:.604;--cy:.563;--i:2"></span>
+                <span class="trk" data-id="204" data-xy=".77 .13" data-area=".0019" data-minor style="--x:.738;--y:.094;--w:.081;--h:.075;--cx:.446;--cy:.513;--i:3"></span>
+                <span class="trk" data-id="205" data-xy=".61 .23" data-area=".0024" data-minor style="--x:.581;--y:.142;--w:.044;--h:.16;--cx:.58;--cy:.572;--i:4"></span>
+                <span class="trk" data-id="206" data-xy=".88 .25" data-area=".0024" data-minor style="--x:.838;--y:.17;--w:.069;--h:.142;--cx:.564;--cy:.589;--i:5"></span>
+                <span class="trk" data-id="207" data-xy=".66 .26" data-area=".0025" data-quiet style="--x:.631;--y:.189;--w:.05;--h:.132;--cx:.496;--cy:.506;--i:6"></span>
+                <span class="trk" data-id="208" data-xy=".11 .31" data-area=".0014" data-minor style="--x:.081;--y:.274;--w:.044;--h:.057;--cx:.581;--cy:.656;--i:7"></span>
+                <span class="trk" data-id="209" data-xy=".76 .41" data-area=".0045" data-primary style="--x:.713;--y:.274;--w:.1;--h:.226;--cx:.511;--cy:.601;--i:8"></span>
+                <span class="trk" data-id="210" data-xy=".48 .53" data-area=".0038" style="--x:.456;--y:.462;--w:.056;--h:.132;--cx:.509;--cy:.496;--i:9"></span>
+                <span class="trk" data-id="211" data-xy=".70 .58" data-area=".0042" style="--x:.606;--y:.5;--w:.2;--h:.16;--cx:.476;--cy:.494;--i:10"></span>
+                <span class="trk" data-id="212" data-xy=".50 .97" data-area=".0018" data-minor style="--x:.469;--y:.915;--w:.05;--h:.085;--cx:.6;--cy:.593;--i:11"></span>
+                <svg class="trk-links" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="1" d="M744 31L914 89L478 126L774 133L607 233L876 253L656 255L107 311L764 410L485 528L701 579L499 965"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div>
         <ol class="how">
@@ -516,12 +638,47 @@
     <section aria-labelledby="education">
       <div class="lead">
         <h2 id="education">Wykształcenie</h2>
-        <picture class="tile">
-          <source type="image/avif" media="(min-width: 56rem)" srcset="../media/tile-47-4x5-400.avif 400w, ../media/tile-47-4x5-800.avif 800w" sizes="240px">
-          <source type="image/webp" media="(min-width: 56rem)" srcset="../media/tile-47-4x5-400.webp 400w, ../media/tile-47-4x5-800.webp 800w" sizes="240px">
-          <source type="image/avif" srcset="../media/tile-47-3x2-700.avif 700w, ../media/tile-47-3x2-1000.avif 1000w" sizes="calc(100vw - 2.5rem)">
-          <img src="../media/tile-47-3x2-700.webp" srcset="../media/tile-47-3x2-700.webp 700w, ../media/tile-47-3x2-1000.webp 1000w" sizes="calc(100vw - 2.5rem)" alt="" width="700" height="467" loading="lazy" decoding="async">
-        </picture>
+        <div class="tile">
+          <div class="tile-move">
+            <picture>
+              <source type="image/avif" media="(min-width: 56rem)" srcset="../media/tile-47-4x5-400.avif 400w, ../media/tile-47-4x5-800.avif 800w" sizes="240px">
+              <source type="image/webp" media="(min-width: 56rem)" srcset="../media/tile-47-4x5-400.webp 400w, ../media/tile-47-4x5-800.webp 800w" sizes="240px">
+              <source type="image/avif" srcset="../media/tile-47-3x2-700.avif 700w, ../media/tile-47-3x2-1000.avif 1000w" sizes="calc(100vw - 2.5rem)">
+              <img src="../media/tile-47-3x2-700.webp" srcset="../media/tile-47-3x2-700.webp 700w, ../media/tile-47-3x2-1000.webp 1000w" sizes="calc(100vw - 2.5rem)" alt="" width="700" height="467" loading="lazy" decoding="async">
+            </picture>
+            <!-- Tracker tile-47-4x5: blob-tracks.ts, polarity dark, share 0.05, min area 6 cells, max 12 boxes, grid 160 x 200, sizes 240x348:long, zoom 1, edges 0.15 to 0.35. -->
+            <div class="trk-frame" data-crop="4x5" style="--ar:0.8;--px:.506;--py:.32;--pw:.419;--ph:.265;--pcx:.692;--pcy:.441">
+              <img class="trk-edges" src="../media/tile-47-4x5-edges-640.avif" srcset="../media/tile-47-4x5-edges-640.avif 640w, ../media/tile-47-4x5-edges-800.avif 800w" sizes="240px" alt="" width="640" height="800" loading="lazy" decoding="async">
+              <div class="trk-layer" aria-hidden="true">
+                <span class="trk" data-id="301" data-xy=".69 .44" data-area=".0186" data-primary style="--x:.506;--y:.32;--w:.419;--h:.265;--cx:.445;--cy:.457;--i:0"></span>
+                <span class="trk" data-id="302" data-xy=".77 .50" data-area=".0043" data-flip="l" data-quiet style="--x:.706;--y:.44;--w:.131;--h:.11;--cx:.483;--cy:.506;--i:1"></span>
+                <span class="trk" data-id="303" data-xy=".23 .50" data-area=".0003" data-quiet data-minor style="--x:.219;--y:.49;--w:.025;--h:.025;--cx:.557;--cy:.5;--i:2"></span>
+                <span class="trk" data-id="304" data-xy=".89 .56" data-area=".0019" data-flip="l" data-quiet style="--x:.85;--y:.53;--w:.075;--h:.065;--cx:.513;--cy:.508;--i:3"></span>
+                <span class="trk" data-id="305" data-xy=".60 .58" data-area=".0070" style="--x:.469;--y:.48;--w:.256;--h:.18;--cx:.51;--cy:.577;--i:4"></span>
+                <span class="trk" data-id="306" data-xy=".58 .62" data-area=".0005" data-minor style="--x:.55;--y:.61;--w:.056;--h:.02;--cx:.507;--cy:.478;--i:5"></span>
+                <span class="trk" data-id="307" data-xy=".10 .63" data-area=".0008" data-minor style="--x:.075;--y:.595;--w:.063;--h:.06;--cx:.446;--cy:.522;--i:6"></span>
+                <span class="trk" data-id="308" data-xy=".72 .66" data-area=".0006" data-flip="l" data-quiet data-minor style="--x:.7;--y:.65;--w:.038;--h:.03;--cx:.509;--cy:.435;--i:7"></span>
+                <span class="trk" data-id="309" data-xy=".29 .68" data-area=".0007" data-quiet data-minor style="--x:.269;--y:.65;--w:.038;--h:.065;--cx:.48;--cy:.511;--i:8"></span>
+                <span class="trk" data-id="310" data-xy=".78 .71" data-area=".0015" data-flip="l" style="--x:.725;--y:.68;--w:.1;--h:.06;--cx:.507;--cy:.492;--i:9"></span>
+                <span class="trk" data-id="311" data-xy=".86 .76" data-area=".0010" data-flip="l" style="--x:.831;--y:.735;--w:.069;--h:.045;--cx:.45;--cy:.529;--i:10"></span>
+                <span class="trk" data-id="312" data-xy=".23 .79" data-area=".0004" data-quiet data-minor style="--x:.213;--y:.77;--w:.025;--h:.045;--cx:.5;--cy:.5;--i:11"></span>
+                <svg class="trk-links" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="1" d="M692 441L770 496L233 502L888 563L599 584L578 620L103 626L719 663L287 683L776 710L862 759L225 793"/></svg>
+              </div>
+            </div>
+            <!-- Tracker tile-47-3x2: blob-tracks.ts, polarity dark, share 0.05, min area 6 cells, max 12 boxes, grid 160 x 106, sizes 335x255:short, zoom 1, edges 0.15 to 0.35. -->
+            <div class="trk-frame" data-crop="3x2" style="--ar:1.5;--px:.594;--py:0;--pw:.344;--ph:.387;--pcx:.772;--pcy:.182">
+              <img class="trk-edges" src="../media/tile-47-3x2-edges-640.avif" srcset="../media/tile-47-3x2-edges-640.avif 640w, ../media/tile-47-3x2-edges-1280.avif 1280w" sizes="calc(100vw - 2.5rem)" alt="" width="640" height="426" loading="lazy" decoding="async">
+              <div class="trk-layer" aria-hidden="true">
+                <span class="trk" data-id="301" data-xy=".63 .11" data-area=".0057" data-flip="b" style="--x:.544;--y:0;--w:.144;--h:.292;--cx:.622;--cy:.368;--i:0"></span>
+                <span class="trk" data-id="302" data-xy=".56 .18" data-area=".0004" style="--x:.544;--y:.17;--w:.025;--h:.019;--cx:.5;--cy:.583;--i:1"></span>
+                <span class="trk" data-id="303" data-xy=".77 .18" data-area=".0159" data-flip="b" data-primary style="--x:.594;--y:0;--w:.344;--h:.387;--cx:.519;--cy:.469;--i:2"></span>
+                <span class="trk" data-id="304" data-xy=".77 .25" data-area=".0045" style="--x:.706;--y:.16;--w:.131;--h:.198;--cx:.468;--cy:.431;--i:3"></span>
+                <span class="trk" data-id="305" data-xy=".57 .42" data-area=".0051" data-quiet style="--x:.469;--y:.311;--w:.206;--h:.226;--cx:.495;--cy:.47;--i:4"></span>
+                <svg class="trk-links" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path pathLength="1" d="M633 108L556 181L772 182L768 246L571 418"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <div>
         <ol class="edu">

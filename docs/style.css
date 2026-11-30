@@ -246,41 +246,87 @@ main > section:last-of-type a:focus-visible,
 .orbits .o1 {
   --shift: -973.2;
   --period: 20s;
+  --warp: 0.4;
   stroke-dasharray: 0 11.06;
   stroke-width: 2.2;
-  opacity: 0.34;
+  opacity: 0.5;
 }
 
 .orbits .o2 {
   --shift: -1706.6;
   --period: 40s;
+  --warp: 0.2;
   stroke-dasharray: 0 14.97;
   stroke-width: 2;
-  opacity: 0.3;
+  opacity: 0.48;
 }
 
 .orbits .o3 {
   --shift: -2420.7;
   --period: 60s;
+  --warp: 0.133;
   stroke-dasharray: 0 18.07;
   stroke-width: 2;
-  opacity: 0.26;
+  opacity: 0.42;
 }
 
 .orbits .o4 {
   --shift: -3545.3;
   --period: 120s;
+  --warp: 0.067;
   stroke-dasharray: 0 23.95;
   stroke-width: 1.6;
-  opacity: 0.2;
+  opacity: 0.3;
 }
 
 .orbits .o5 {
   --shift: -2398.0;
   --period: 90s;
+  --warp: 0.089;
   stroke-dasharray: 0 19.98;
   stroke-width: 1.8;
-  opacity: 0.28;
+  opacity: 0.42;
+}
+
+/* Hero tracker boxes: about 22 px brackets at 80% of the hero text colour, no labels. Only from 56rem, where the field has free
+   space beside the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
+.orbits .hb {
+  display: none;
+  stroke-width: 1.5;
+  stroke-linecap: butt;
+  opacity: 0.8;
+}
+
+.orbits .hb path {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (min-width: 56rem) {
+  .orbits .hb {
+    display: inline;
+  }
+
+  .orbits-top {
+    display: none;
+  }
+}
+
+/* Narrow layout: one more ring behind the name, where the field above does not reach. Perimeter (Ramanujan) 966.4 = 80 dots. */
+.orbits-top {
+  inset: 0 0 auto auto;
+  width: 100%;
+  height: 15rem;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.orbits .o6 {
+  --shift: -966.4;
+  --period: 50s;
+  --warp: 0.16;
+  stroke-dasharray: 0 12.08;
+  stroke-width: 2;
+  opacity: 0.4;
 }
 
 /* The portrait is square and sits beside the name: 96 px on phones, 176 px on wide screens. */
@@ -315,6 +361,72 @@ main > section:last-of-type a:focus-visible,
 .portrait img {
   object-fit: cover;
   object-position: 50% 30%;
+}
+
+.lock-host {
+  position: relative;
+  flex: none;
+}
+
+.lock {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+}
+
+.lock > span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor 0 0) var(--corner) / 100% 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) var(--corner) / 1.5px 100% no-repeat;
+}
+
+/* --fly is where each corner starts: off the screen edges, outside the hero, which clips it. */
+.lock > :nth-child(1) {
+  --corner: left top;
+  --fly: -60vw -45svh;
+  inset: 0 auto auto 0;
+}
+
+.lock > :nth-child(2) {
+  --corner: right top;
+  --fly: 60vw -45svh;
+  inset: 0 0 auto auto;
+}
+
+.lock > :nth-child(3) {
+  --corner: left bottom;
+  --fly: -60vw 45svh;
+  inset: auto auto 0 0;
+}
+
+.lock > :nth-child(4) {
+  --corner: right bottom;
+  --fly: 60vw 45svh;
+  inset: auto 0 0 auto;
+}
+
+/* The readout sits on the bottom edge of the photo: the lock's ID, from 60rem also the portrait's centre in the hero. */
+.lock::after {
+  content: "#000" / "";
+  position: absolute;
+  inset: auto auto 6px 6px;
+  padding: 2px 4px;
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .lock::after {
+    counter-reset: lx var(--lx) ly var(--ly);
+    content: "#000 ." counter(lx, decimal-leading-zero) " ." counter(ly, decimal-leading-zero) / "";
+  }
 }
 
 /* The shutter of the entrance: at rest it is parked outside the frame. */
@@ -532,16 +644,313 @@ main > section > div {
   margin-block: 0 1.25rem;
   overflow: clip;
   background: var(--stage);
+  container-type: size;
 }
 
-/* Out of flow, so the image never stretches the tile past its aspect ratio. */
-.tile img {
+/* Out of flow, so the image never stretches the tile past its aspect ratio. The photo and its tracker frames move as one box;
+   it is also a size container, so a frame can mirror the photo's object-fit: cover. */
+.tile-move {
   position: absolute;
   inset: 0 auto auto 0;
-  display: block;
   width: 100%;
   height: 116%;
+  container-type: size;
+}
+
+.tile-move > picture,
+.tile-move > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tile-move > picture img {
   object-fit: cover;
+}
+
+/* Tracker: blob detector boxes from blob-tracks.ts, as shares of the crop, so each crop needs a frame with the photo's rendered
+   geometry. --scan (0 to 1) drives every part; without animation it is 1, the finished frame. */
+@property --scan {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --tick {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --spread {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 6px;
+}
+
+@property --lx {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 18;
+}
+
+@property --ly {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 22;
+}
+
+/* Corner brackets: 8 arms of currentColor over 8 casing arms, drawn as backgrounds so the host keeps both pseudo-elements.
+   The host sets --arm; on photos --case gives the casing that keeps a box readable on bright sky and dark concrete. */
+.trk,
+.trk-frame::before,
+:is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before,
+:is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
+  --t: 1.5px;
+  background:
+    linear-gradient(currentColor 0 0) left top / var(--arm) var(--t),
+    linear-gradient(currentColor 0 0) left top / var(--t) var(--arm),
+    linear-gradient(currentColor 0 0) right top / var(--arm) var(--t),
+    linear-gradient(currentColor 0 0) right top / var(--t) var(--arm),
+    linear-gradient(currentColor 0 0) left bottom / var(--arm) var(--t),
+    linear-gradient(currentColor 0 0) left bottom / var(--t) var(--arm),
+    linear-gradient(currentColor 0 0) right bottom / var(--arm) var(--t),
+    linear-gradient(currentColor 0 0) right bottom / var(--t) var(--arm),
+    linear-gradient(var(--case, transparent) 0 0) left top / var(--arm) 3.5px,
+    linear-gradient(var(--case, transparent) 0 0) left top / 3.5px var(--arm),
+    linear-gradient(var(--case, transparent) 0 0) right top / var(--arm) 3.5px,
+    linear-gradient(var(--case, transparent) 0 0) right top / 3.5px var(--arm),
+    linear-gradient(var(--case, transparent) 0 0) left bottom / var(--arm) 3.5px,
+    linear-gradient(var(--case, transparent) 0 0) left bottom / 3.5px var(--arm),
+    linear-gradient(var(--case, transparent) 0 0) right bottom / var(--arm) 3.5px,
+    linear-gradient(var(--case, transparent) 0 0) right bottom / 3.5px var(--arm);
+  background-repeat: no-repeat;
+}
+
+/* The frame mirrors object-fit: cover of the photo (--ar is the crop's width over its height). Photos keep their colours in both
+   themes, so the frame takes the dark values of the tokens: accent brackets, ink casing and chips, light chip text. */
+.trk-frame {
+  --case: var(--bg);
+  --line: calc(var(--scan) * 1.18);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 100cqh * var(--ar));
+  height: max(100%, 100cqw / var(--ar));
+  translate: -50% -50%;
+  color-scheme: dark;
+  color: var(--accent);
+  pointer-events: none;
+}
+
+.trk-frame[data-crop="4x5"] {
+  display: none;
+}
+
+/* Detector window: an 18% strip above the scan line shows the crop's edge map; at --line 1.18 the strip has left the frame. */
+.trk-edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(calc(var(--line) * 100% - 18%) 0 calc(100% - var(--line) * 100%) 0);
+}
+
+.trk-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid;
+  translate: 0 calc(var(--line) * 100%);
+}
+
+.trk-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* A box acquires as the scan line passes its centroid: scale 2.2 to 1 and opacity 0 to 1. */
+.trk {
+  --arm: clamp(6px, 22%, 14px);
+  --acq: clamp(0, (var(--line) - var(--y) - var(--cy) * var(--h)) * 20, 1);
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: calc(var(--y) * 100%);
+  width: calc(var(--w) * 100%);
+  height: calc(var(--h) * 100%);
+  opacity: var(--acq);
+  scale: calc(2.2 - 1.2 * var(--acq));
+}
+
+.trk[data-primary] {
+  --t: 2px;
+}
+
+/* Centroid: steps by 1 px four times a second, each box on its own phase; the box itself never moves. */
+.trk::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--cx) * 100% - 4.5px);
+  top: calc(var(--cy) * 100% - 4.5px);
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1px 100% no-repeat;
+  translate: calc((mod(var(--tick) + var(--i), 3) - 1) * 1px) calc((mod(var(--tick) * 2 + var(--i), 3) - 1) * 1px);
+}
+
+/* Label: the generator flips it below (b) or to the right edge (l) near a crop edge and silences it where two labels meet. */
+.trk::after {
+  content: "#" attr(data-id) / "";
+  position: absolute;
+  bottom: calc(100% + 3px);
+  left: 0;
+  padding: 2px 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trk[data-flip*="b"]::after {
+  --label-y: top;
+  top: calc(100% + 3px);
+  bottom: auto;
+}
+
+.trk[data-flip*="l"]::after {
+  --label-x: right;
+  left: auto;
+  right: 0;
+}
+
+.trk[data-quiet]::after {
+  content: none;
+}
+
+.trk[data-minor] {
+  display: none;
+}
+
+.trk-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.5;
+}
+
+.trk-links path {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--scan));
+}
+
+@media (min-width: 48rem) {
+  .trk::after {
+    content: "#" attr(data-id) " " attr(data-xy) / "";
+  }
+
+  .trk[data-minor] {
+    display: block;
+  }
+}
+
+@media (min-width: 56rem) {
+  .trk-frame[data-crop="4x5"] {
+    display: block;
+  }
+
+  .trk-frame[data-crop="3x2"] {
+    display: none;
+  }
+}
+
+/* Experience: the camera closes in on the largest box between scan 0.25 and 0.6, then holds; photo, edge map and boxes zoom as one.
+   The origin is the box's centroid in the moving box: 100cqw by 116cqh, the size of .tile-move inside its tile. */
+.tile-zoom {
+  --zx: var(--z3x);
+  --zy: var(--z3y);
+  --zar: 1.5;
+  --zoom: calc(1 + 0.35 * clamp(0, (var(--scan) - 0.25) / 0.35, 1));
+  transform-origin: calc(50% + (var(--zx) - 0.5) * max(100cqw, 116cqh * var(--zar))) calc(50% + (var(--zy) - 0.5) * max(116cqh, 100cqw / var(--zar)));
+  scale: var(--zoom);
+}
+
+/* The labels keep their 12 px through the zoom, pinned at the corner of the box they name. */
+.tile-zoom .trk::after {
+  transform-origin: var(--label-x, left) var(--label-y, bottom);
+  scale: calc(1 / var(--zoom));
+}
+
+@media (min-width: 56rem) {
+  .tile-zoom {
+    --zx: var(--z4x);
+    --zy: var(--z4y);
+    --zar: 0.8;
+  }
+}
+
+/* Locked targets: corners converge from 30vw as the target enters and settle 6 px outside it. */
+:is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"]) {
+  position: relative;
+}
+
+:is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before {
+  --arm: clamp(6px, 22%, 14px);
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--spread));
+  pointer-events: none;
+}
+
+.trk-frame::before {
+  --arm: clamp(6px, 22%, 14px);
+  content: "";
+  position: absolute;
+  left: calc(var(--px) * 100% - var(--spread));
+  top: calc(var(--py) * 100% - var(--spread));
+  width: calc(var(--pw) * 100% + 2 * var(--spread));
+  height: calc(var(--ph) * 100% + 2 * var(--spread));
+}
+
+/* The corners start this far out, so the page clips them sideways at the screen edge (a section edge would cut the settled corners
+   of a heading); clip is not a scroll container, so the sticky headings still stick. */
+main {
+  overflow-x: clip;
+}
+
+/* Control lock: corners settle 3 px outside a block control on hover and keyboard focus; the focus outline stays. In the top bar
+   they sit inside the link, because its row clips. Every control sits on an ink band and a filled button takes the ink colour, so
+   the corners take the focus ring colour. */
+:is(.actions a, .topbar a, main > section:last-of-type .text-link) {
+  position: relative;
+}
+
+:is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
+  --arm: 8px;
+  content: "";
+  position: absolute;
+  inset: -3px;
+  color: var(--accent-on-ink);
+  pointer-events: none;
+  opacity: 0;
+  scale: 1.15;
+}
+
+.topbar a::after {
+  inset: 4px 0;
+  scale: 1;
+}
+
+:is(.actions a, .topbar a, main > section:last-of-type .text-link):is(:hover, :focus-visible)::after {
+  opacity: 1;
+  scale: 1;
 }
 
 /* Contact is an ink band that mirrors the opening band. */
@@ -1423,26 +1832,42 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  /* Photo tiles: the image opens from the left edge as its section enters, then drifts up with the section's scroll.
-     The timeline is the section, so a stuck tile keeps its frame still and only the picture inside moves. */
-  @keyframes tile-open {
+  /* Photo tiles: the photo drifts up with its section's scroll. The timeline is the section, so a stuck tile keeps its frame still
+     and only the picture inside moves. The tracker scan is the tile's entrance, so there is no other wipe. */
+  @keyframes tile-drift {
     from {
-      clip-path: inset(0 100% 0 0);
+      translate: 0 0;
     }
-    /* An explicit end keeps the wipe gradual: inset() to none would be a discrete jump. */
+
     to {
-      clip-path: inset(0);
+      translate: 0 -13.5%;
     }
   }
 
-  @keyframes tile-drift {
+  @keyframes trk-scan {
     from {
-      transform: translateY(0);
+      --scan: 0;
     }
 
     to {
-      transform: translateY(-13.5%);
+      --scan: 1;
     }
+  }
+
+  @keyframes trk-tick {
+    to {
+      --tick: 3;
+    }
+  }
+
+  @keyframes trk-converge {
+    from {
+      --spread: 30vw;
+    }
+  }
+
+  .trk-layer {
+    animation: trk-tick 1s steps(4, jump-none) infinite;
   }
 
   @supports (animation-timeline: view()) {
@@ -1450,17 +1875,122 @@ section > div > p + :is(h3, .project-head) {
       view-timeline: --tile block;
     }
 
-    .tile img {
-      animation: tile-open linear both, tile-drift linear both;
-      animation-timeline: --tile, --tile;
-      animation-range: entry 10% entry 70%, cover 0% cover 100%;
+    .tile-move {
+      animation: tile-drift linear both;
+      animation-timeline: --tile;
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* On a phone the strip scans from its top at the bottom of the screen to its bottom at the top. */
+    .tile {
+      view-timeline: --target block;
+      animation: trk-scan linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* From 56rem the tile is stuck beside its section, so its own view does not move: the scan crosses the tile while the reader
+       reads the section, from the section's top at 60% of the screen to its bottom at the bottom. */
+    @media (min-width: 56rem) {
+      .tile {
+        animation-timeline: --tile;
+        animation-range: entry 40% contain 100%;
+      }
+    }
+
+    :is(#stack, #research, .build .fig, main > section:last-of-type) {
+      view-timeline: --target block;
+    }
+
+    :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before,
+    .trk-frame::before {
+      animation: trk-converge linear both;
+      animation-timeline: --target;
+      animation-range: entry 20% cover 40%;
+    }
+
+    /* The contact address is near the end of the page and never reaches the middle of the screen: its corners follow the last
+       section and settle once the section is in. */
+    #contact + div .text-link[href^="mailto:"]::before {
+      animation-range: entry 0% entry 90%;
     }
   }
 
-  /* Without scroll-driven animation the photo still moves: a slow drift up and back. */
+  /* Without scroll-driven animation the photo still moves: a slow drift up and back, and an 8 s scan loop (6 s scan, 2 s hold). */
   @supports not (animation-timeline: view()) {
-    .tile img {
+    @keyframes trk-loop {
+      0% {
+        --scan: 0;
+      }
+
+      75%,
+      100% {
+        --scan: 1;
+      }
+    }
+
+    .tile-move {
       animation: tile-drift 14s var(--ease) infinite alternate;
+    }
+
+    .tile {
+      animation: trk-loop 8s linear infinite;
+    }
+  }
+
+  /* Portrait lock: the readout rolls its digits over the same flight as the corners. */
+  @keyframes lock-fly {
+    from {
+      translate: var(--fly);
+    }
+  }
+
+  @keyframes lock-tick {
+    from {
+      scale: 1.04;
+    }
+  }
+
+  @keyframes lock-read {
+    from {
+      --lx: 97;
+      --ly: 3;
+    }
+  }
+
+  .lock > span {
+    animation: lock-fly 0.9s var(--ease) 0.15s both;
+  }
+
+  .lock {
+    animation: lock-tick 0.15s var(--ease) 1.05s both;
+  }
+
+  .lock::after {
+    animation: lock-read 0.9s var(--ease) 0.15s both;
+  }
+
+  :is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
+    transition: opacity 0.15s var(--ease), scale 0.15s var(--ease);
+  }
+
+  :is(.actions a, .topbar a, main > section:last-of-type .text-link):is(:hover, :focus-visible)::after {
+    transition-duration: 0.2s;
+  }
+
+  /* Scroll warp: scrolling adds to the orbit clock, so the dots race while the page moves and fall back to their own pace. */
+  @supports (animation-timeline: scroll()) {
+    @keyframes orbit-warp {
+      to {
+        stroke-dashoffset: calc(var(--shift) * var(--warp));
+      }
+    }
+
+    .orbits ellipse {
+      animation: orbit var(--period) linear infinite, orbit-warp linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 800px;
+      animation-composition: replace, add;
     }
   }
 }
@@ -1855,6 +2385,8 @@ section > div > p + :is(h3, .project-head) {
   .topbar,
   .skip,
   .portrait,
+  .lock,
+  .trk-frame,
   .row-glyph,
   .orbits,
   .intro .actions {
