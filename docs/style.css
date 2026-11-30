@@ -1667,8 +1667,9 @@ section > div > p + :is(h3, .project-head) {
       }
     }
 
-    /* The pause in "What I build": each item is a track with spare room under its sticky pin (65svh from 48rem, 40svh on a phone), so the figure builds with the
-       scroll, holds its finished frame for about a third of a screen, and the next item pushes it away. The ranges are lengths of
+    /* The pause in "What I build": each item is a track with spare room under its sticky pin (50svh from 48rem, 40svh on a phone), so the figure builds with the
+       scroll, holds its finished frame for about a fifth of a screen, and the next item pushes it away. 50svh, not more: Experience
+       then starts at 33% of the page at 1280 px (65svh put it at 36%). The ranges are lengths of
        scroll since the track entered the screen ("cover"), not shares of the track: the track is taller than the screen on phones.
        Short screens (landscape, large text, phones under 40em) keep the plain flow. */
     @media (min-height: 30em) and (min-width: 48rem), (min-height: 40em) {
@@ -1721,7 +1722,7 @@ section > div > p + :is(h3, .project-head) {
 
       @media (min-width: 48rem) {
         .build > div::after {
-          block-size: 65svh;
+          block-size: 50svh;
         }
 
         /* The pin is 16 to 19rem tall here, so this centres it within about 1rem. */
