@@ -729,6 +729,7 @@ main > section > div {
    The host sets --arm; on photos --case gives the casing that keeps a box readable on bright sky and dark concrete. */
 .trk,
 .trk-frame::before,
+.portrait::before,
 :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before,
 :is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
   --t: 1.5px;
@@ -750,6 +751,18 @@ main > section > div {
     linear-gradient(var(--case, transparent) 0 0) right bottom / var(--arm) 3.5px,
     linear-gradient(var(--case, transparent) 0 0) right bottom / 3.5px var(--arm);
   background-repeat: no-repeat;
+}
+
+/* Face detection inside the portrait. The face of portrait-2026 at object-position 50% 30% spans 34 to 66% of the crop's width and
+   22 to 68% of its height. */
+.portrait::before {
+  --arm: 10px;
+  --t: 2px;
+  content: "";
+  position: absolute;
+  inset: 22% 32% 32% 34%;
+  z-index: 1;
+  color: var(--accent-on-ink);
 }
 
 /* The frame mirrors object-fit: cover of the photo (--ar is the crop's width over its height). Photos keep their colours in both
@@ -2032,6 +2045,28 @@ section > div > p + :is(h3, .project-head) {
 
   .lock::after {
     animation: lock-read 5s var(--ease) 0.15s infinite both;
+  }
+
+  /* The face box acquires after the lock lands and again with each 5 s read. */
+  @keyframes face-acq {
+    0% {
+      opacity: 0;
+      scale: 1.3;
+    }
+
+    6%,
+    92% {
+      opacity: 1;
+      scale: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .portrait::before {
+    animation: face-acq 5s var(--ease) 1.35s infinite both;
   }
 
   :is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
