@@ -1,7 +1,8 @@
 // Tracker checks against the local docs/ server started by checks/browser.sh: no script, tracker data in range, the scan follows
 // the scroll, the hero boxes move and keep off the text, the portrait lock and the target corners settle, the page never scrolls
 // sideways, one crop of edge maps per view, the control lock on hover and focus, hero boxes on their dots and axis-aligned,
-// the lock readout on a loop, heading corners that hug their text.
+// the lock readout on a loop, heading corners that hug their text, two labels per desktop crop, the scroll warp of o3, the face box
+// in the portrait, a lock-on still in flight at 0.6 s and a primary hero box of at least 56 px.
 const { chromium } = require('playwright');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4480';
@@ -49,6 +50,11 @@ async function checkMarkup(browser, lang, path) {
       }
     }
     if (document.querySelectorAll('.trk-links text, .orbits text').length) out.push('text inside a tracker svg');
+    // A desktop crop labels at most two boxes, the primary and the largest other one: more chips stack into a tag list.
+    for (const frame of document.querySelectorAll('.trk-frame[data-crop="4x5"]')) {
+      const labelled = [...frame.querySelectorAll('.trk:not([data-quiet])')].map((box) => box.dataset.id);
+      if (labelled.length > 2) out.push(`4x5 frame labels ${labelled.length} boxes (${labelled.join(', ')})`);
+    }
     for (const layer of document.querySelectorAll('.trk-layer, .lock')) {
       if (layer.getAttribute('aria-hidden') !== 'true') out.push(`${layer.className} is not aria-hidden`);
     }
@@ -276,6 +282,61 @@ function checkTargetHug(page, label) {
   })).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
+// Scrolling warps the o3 ring: its dash offset, less the part its own clock explains, moves more than 20 units over 400 px.
+async function checkWarp(page, label) {
+  const getWarp = () => page.evaluate(() => {
+    const ring = document.querySelector('.orbits .o3');
+    const clock = ring.getAnimations().find((a) => a.animationName === 'orbit');
+    const shift = parseFloat(getComputedStyle(ring).getPropertyValue('--shift'));
+    return parseFloat(getComputedStyle(ring).strokeDashoffset) - shift * clock.effect.getComputedTiming().progress;
+  });
+  await page.evaluate(() => scrollTo(0, 0));
+  await settle(page);
+  const still = await getWarp();
+  await page.evaluate(() => scrollTo(0, 400));
+  await settle(page);
+  const scrolled = await getWarp();
+  await page.evaluate(() => scrollTo(0, 0));
+  if (!(Math.abs(scrolled - still) > 20)) problems.push(`${label}: o3 warp ${still.toFixed(1)} at scroll 0, ${scrolled.toFixed(1)} at 400`);
+}
+
+// The portrait shows a face detection that loops with the lock read, at every width.
+function checkFace(page, label) {
+  return page.evaluate(() => {
+    const portrait = document.querySelector('.portrait');
+    if (getComputedStyle(portrait, '::before').content === 'none') return ['portrait has no face box'];
+    const loops = document.getAnimations().filter((a) => a.effect?.target === portrait && a.effect.pseudoElement === '::before' && a.effect.getComputedTiming().iterations === Infinity);
+    return loops.length ? [] : ['face box does not loop'];
+  }).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+}
+
+// The lock-on is still in flight at 0.6 s: the corners are on average more than 100 px from their place, so the eye sees them
+// close in. The flight is frozen at 600 ms of its clock, then finished.
+async function checkLockFlight(page, label) {
+  const mean = await page.evaluate(() => {
+    const portrait = document.querySelector('.portrait').getBoundingClientRect();
+    const want = [[portrait.left - 6, portrait.top - 6], [portrait.right + 6, portrait.top - 6], [portrait.left - 6, portrait.bottom + 6], [portrait.right + 6, portrait.bottom + 6]];
+    const spans = [...document.querySelectorAll('.lock > span')];
+    const flights = spans.map((span) => span.getAnimations().find((a) => a.animationName === 'lock-fly'));
+    flights.forEach((a) => { a.pause(); a.currentTime = 600; });
+    const off = spans.map((span, i) => {
+      const r = span.getBoundingClientRect();
+      const corner = [[r.left, r.top], [r.right, r.top], [r.left, r.bottom], [r.right, r.bottom]][i];
+      return Math.hypot(corner[0] - want[i][0], corner[1] - want[i][1]);
+    });
+    flights.forEach((a) => a.finish());
+    return off.reduce((a, b) => a + b, 0) / off.length;
+  });
+  if (!(mean > 100)) problems.push(`${label}: lock corners ${mean.toFixed(0)} px from their place at 0.6 s, the lock-on is over too soon`);
+}
+
+// The primary hero box reads at a glance: its brackets span at least 56 px at 1280.
+function checkMainBoxSize(page, label) {
+  return page.evaluate(() => document.querySelector('.orbits .hb-main path').getBoundingClientRect().width).then((width) => {
+    if (!(width >= 56)) problems.push(`${label}: primary hero box ${width.toFixed(0)} px wide`);
+  });
+}
+
 (async () => {
   const browser = await chromium.launch();
   for (const [lang, path] of Object.entries(PAGES)) await checkMarkup(browser, lang, path);
@@ -300,6 +361,12 @@ function checkTargetHug(page, label) {
         await checkHeroDots(page, label);
         await checkHeroBoxShape(page, label);
       }
+      if (width === 1280) {
+        await checkLockFlight(page, label);
+        await checkMainBoxSize(page, label);
+        await checkWarp(page, label);
+      }
+      await checkFace(page, label);
       await checkLockLoop(page, label);
       await checkTargetHug(page, label);
       await checkScan(page, label, width);
