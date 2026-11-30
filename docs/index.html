@@ -118,14 +118,16 @@
         <!-- Hero tracker: a box rides a dot of three orbits over arcs clear of the text from 56rem to 1440 px in both languages;
              each arc is a whole number of dot gaps, phased to the dash animation, so a repeat lands on the next dot. The dashes of
              these three rings run on the same SMIL clock as the boxes: a CSS animation starts 0.02 to 0.14 s apart from it per load.
-             Each bracket turns back by its ring's angle, so the boxes stand upright like a detector's; the dot marks the tracked object. -->
+             Each bracket turns back by its ring's angle, so the boxes stand upright like a detector's; the dot marks the tracked object.
+             The acquire zoom starts at 1.3: at 1440 px in Polish the o2 box starts 29 px from the role line, and a 40 px box at 1.3 is
+             27 px from its centre to its edge. -->
         <g class="hb hb-main" transform="rotate(-5 580 330)">
           <g opacity="0">
             <animateMotion path="M580 235A400 95 0 0 1 580 425A400 95 0 0 1 580 235" keyPoints="0.06947;0.17473" keyTimes="0;1" calcMode="linear" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
             <g>
-              <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
-              <g transform="rotate(5)"><path d="M-16-6V-16H-6M6-16H16V-6M16 6V16H6M-6 16H-16V6"/></g>
+              <animateTransform attributeName="transform" type="scale" values="1.3;1;1" keyTimes="0;.03;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
+              <g transform="rotate(5)"><path d="M-14-5V-14H-5M5-14H14V-5M14 5V14H5M-5 14H-14V5"/></g>
             </g>
             <circle r="2.5"/>
           </g>
@@ -135,7 +137,7 @@
             <animateMotion path="M580 280A230 50 0 0 1 580 380A230 50 0 0 1 580 280" keyPoints="0.11409;0.40954" keyTimes="0;1" calcMode="linear" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
             <g>
-              <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
+              <animateTransform attributeName="transform" type="scale" values="1.3;1;1" keyTimes="0;.03;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
               <g transform="rotate(8)"><path d="M-11-4V-11H-4M4-11H11V-4M11 4V11H4M-4 11H-11V4"/></g>
             </g>
             <circle r="2.5"/>
@@ -146,7 +148,7 @@
             <animateMotion path="M104 120A520 210 0 0 1 104 540A520 210 0 0 1 104 120" keyPoints="0.23054;0.27221" keyTimes="0;1" calcMode="linear" dur="3.75s" begin="2s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
             <g>
-              <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
+              <animateTransform attributeName="transform" type="scale" values="1.3;1;1" keyTimes="0;.03;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
               <g transform="rotate(-16)"><path d="M-11-4V-11H-4M4-11H11V-4M11 4V11H4M-4 11H-11V4"/></g>
             </g>
             <circle r="2.5"/>
