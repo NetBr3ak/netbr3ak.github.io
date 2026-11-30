@@ -300,17 +300,29 @@ main > section:last-of-type a:focus-visible,
   opacity: 0.42;
 }
 
-/* Hero tracker boxes: about 22 px brackets at 80% of the hero text colour, no labels. Only from 56rem, where the field has free
-   space beside the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
+/* Hero tracker boxes: upright brackets of about 28 px at 80% of the hero text colour around a full-colour dot, the tracked object;
+   the o2 box is the primary track, about 40 px in the accent. No labels. Only from 56rem, where the field has free space beside
+   the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
 .orbits .hb {
   display: none;
   stroke-width: 1.5;
   stroke-linecap: butt;
-  opacity: 0.8;
 }
 
 .orbits .hb path {
   vector-effect: non-scaling-stroke;
+  opacity: 0.8;
+}
+
+.orbits .hb circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.orbits .hb-main path {
+  stroke: var(--accent-on-ink);
+  stroke-width: 2;
+  opacity: 1;
 }
 
 @media (min-width: 56rem) {

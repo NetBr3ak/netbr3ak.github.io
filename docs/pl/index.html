@@ -117,15 +117,17 @@
         </ellipse>
         <!-- Hero tracker: a box rides a dot of three orbits over arcs clear of the text from 56rem to 1440 px in both languages;
              each arc is a whole number of dot gaps, phased to the dash animation, so a repeat lands on the next dot. The dashes of
-             these three rings run on the same SMIL clock as the boxes: a CSS animation starts 0.02 to 0.14 s apart from it per load. -->
-        <g class="hb" transform="rotate(-5 580 330)">
+             these three rings run on the same SMIL clock as the boxes: a CSS animation starts 0.02 to 0.14 s apart from it per load.
+             Each bracket turns back by its ring's angle, so the boxes stand upright like a detector's; the dot marks the tracked object. -->
+        <g class="hb hb-main" transform="rotate(-5 580 330)">
           <g opacity="0">
             <animateMotion path="M580 235A400 95 0 0 1 580 425A400 95 0 0 1 580 235" keyPoints="0.06947;0.17473" keyTimes="0;1" calcMode="linear" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
             <g>
               <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
-              <path d="M-8-3V-8H-3M3-8H8V-3M8 3V8H3M-3 8H-8V3"/>
+              <g transform="rotate(5)"><path d="M-16-6V-16H-6M6-16H16V-6M16 6V16H6M-6 16H-16V6"/></g>
             </g>
+            <circle r="2.5"/>
           </g>
         </g>
         <g class="hb" transform="rotate(-8 580 330)">
@@ -134,8 +136,9 @@
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
             <g>
               <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="5.909s" begin="1.6s" repeatCount="indefinite"/>
-              <path d="M-8-3V-8H-3M3-8H8V-3M8 3V8H3M-3 8H-8V3"/>
+              <g transform="rotate(8)"><path d="M-11-4V-11H-4M4-11H11V-4M11 4V11H4M-4 11H-11V4"/></g>
             </g>
+            <circle r="2.5"/>
           </g>
         </g>
         <g class="hb" transform="rotate(16 580 330)">
@@ -144,8 +147,9 @@
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
             <g>
               <animateTransform attributeName="transform" type="scale" values="2.2;1;1" keyTimes="0;.03;1" dur="3.75s" begin="2s" repeatCount="indefinite"/>
-              <path d="M-8-3V-8H-3M3-8H8V-3M8 3V8H3M-3 8H-8V3"/>
+              <g transform="rotate(-16)"><path d="M-11-4V-11H-4M4-11H11V-4M11 4V11H4M-4 11H-11V4"/></g>
             </g>
+            <circle r="2.5"/>
           </g>
         </g>
       </svg>
