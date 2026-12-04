@@ -2,7 +2,7 @@
 // the scroll, the hero boxes move and keep off the text, the portrait lock and the target corners settle, the page never scrolls
 // sideways, one crop of edge maps per view, the control lock on hover and focus, hero boxes on their dots and axis-aligned,
 // the lock readout on a loop, heading corners that hug their text, two labels per desktop crop, the scroll warp of o3, the face box
-// in the portrait, a lock-on still in flight at 0.6 s and a primary hero box of at least 56 px.
+// in the portrait, a lock-on still in flight at 0.6 s a primary hero box of at least 56 px and on screen from 900 to 1440 px.
 const { chromium } = require('playwright');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4480';
@@ -116,6 +116,20 @@ async function checkHeroBoxes(page, label, width) {
     await page.waitForTimeout(250);
   }
   if (!seen) problems.push(`${label}: no hero box visible over 12 samples`);
+}
+
+// The primary hero box stays on screen: over 14 samples 300 ms apart its right edge is at most 8 px short of the viewport edge.
+async function checkMainBoxEdge(page, label) {
+  let worst = -Infinity;
+  for (let n = 0; n < 14; n++) {
+    const box = await page.evaluate(() => {
+      const g = document.querySelector('.orbits .hb-main > g');
+      return { right: g.getBoundingClientRect().right, opacity: parseFloat(getComputedStyle(g).opacity), innerWidth };
+    });
+    if (box.opacity > 0) worst = Math.max(worst, box.right - (box.innerWidth - 8));
+    await page.waitForTimeout(300);
+  }
+  if (worst > 0) problems.push(`${label}: primary hero box ${worst.toFixed(0)} px past the 8 px margin of the right edge`);
 }
 
 // The four lock corners end within 2 px of the corners of the lock frame, 6 px outside the portrait.
@@ -375,6 +389,18 @@ function checkMainBoxSize(page, label) {
       const want = width >= 896 ? '4x5' : '3x2';
       if ([...edges].join() !== want) problems.push(`${label}: edge maps loaded for ${[...edges].join(', ') || 'no crop'}, expected ${want} only`);
       if (width === 1280) await checkControlLock(page, label);
+      await context.close();
+    }
+  }
+  // Desktop widths between the two above, where the box rides closest to the edge and to the text.
+  for (const [lang, path] of Object.entries(PAGES)) {
+    for (const width of [900, 1024, 1280, 1440]) {
+      const label = `${lang}-${width}-edge`;
+      const context = await browser.newContext({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.goto(BASE + path);
+      await checkHeroBoxes(page, label, width);
+      await checkMainBoxEdge(page, label);
       await context.close();
     }
   }

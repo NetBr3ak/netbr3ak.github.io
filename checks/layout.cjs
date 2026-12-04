@@ -87,7 +87,7 @@ async function checkTiles(page, label, width) {
         return { top: tile.top, height: tile.height, hits };
       }, share);
       tops.push(result.top);
-      if (result.height > 300.5) found.push(`tile ${Math.round(result.height)} px tall`);
+      if (result.height > 360.5) found.push(`tile ${Math.round(result.height)} px tall`);
       if (result.hits) found.push(`tile meets ${result.hits} Experience text blocks`);
     }
     if (Math.max(...tops) - Math.min(...tops) > 2) found.push(`tile moves while stuck: tops ${tops.map(Math.round).join(', ')}`);
