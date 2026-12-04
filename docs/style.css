@@ -448,10 +448,9 @@ main > section:last-of-type a:focus-visible,
   opacity: 0;
 }
 
-/* The readout sits on the bottom edge of the photo: the lock's ID and the portrait's centre in the hero. */
+/* The readout sits on the bottom edge of the photo and shows the lock's ID. */
 .lock::after {
-  counter-reset: lx var(--lx) ly var(--ly);
-  content: "#000 ." counter(lx, decimal-leading-zero) " ." counter(ly, decimal-leading-zero) / "";
+  content: "#000";
   position: absolute;
   inset: auto auto 6px 6px;
   padding: 2px 4px;
@@ -729,18 +728,6 @@ main > section > div {
   initial-value: 6px;
 }
 
-@property --lx {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 18;
-}
-
-@property --ly {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 22;
-}
-
 /* Corner brackets: 8 arms of currentColor over 8 casing arms, drawn as backgrounds so the host keeps both pseudo-elements.
    The host sets --arm; on photos --case gives the casing that keeps a box readable on bright sky and dark concrete. */
 .trk,
@@ -932,10 +919,6 @@ main > section > div {
 }
 
 @media (min-width: 48rem) {
-  .trk::after {
-    content: "#" attr(data-id) " " attr(data-xy) / "";
-  }
-
   .trk[data-minor] {
     display: block;
   }
@@ -2048,8 +2031,7 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  /* Portrait lock: the readout rolls its digits over the same flight as the corners, then the lock reads again every 5 s: a
-     0.9 s roll and a 0.15 s tick, still for the rest of the cycle. 18 and 22 are the --lx and --ly initial values. */
+  /* Portrait lock: the corners fly in over 0.9 s, then the lock ticks and the scan sweeps again every 5 s. */
   @keyframes lock-fly {
     from {
       translate: var(--fly);
@@ -2069,19 +2051,6 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  @keyframes lock-read {
-    0% {
-      --lx: 97;
-      --ly: 3;
-    }
-
-    18%,
-    100% {
-      --lx: 18;
-      --ly: 22;
-    }
-  }
-
   .lock > span {
     /* Ease in and out, not the site's expo-out: the flight stays visible instead of landing in the first 0.3 s. */
     animation: lock-fly 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
@@ -2089,10 +2058,6 @@ section > div > p + :is(h3, .project-head) {
 
   .lock {
     animation: lock-tick 5s var(--ease) 1.05s infinite both;
-  }
-
-  .lock::after {
-    animation: lock-read 5s var(--ease) 0.15s infinite both;
   }
 
   @keyframes lock-sweep {
