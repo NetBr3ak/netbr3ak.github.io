@@ -301,7 +301,7 @@ main > section:last-of-type a:focus-visible,
 }
 
 /* Hero tracker boxes: upright brackets of about 28 px at 80% of the hero text colour around a full-colour dot, the tracked object;
-   the o2 box is the primary track, about 61 px at 1280 in the accent, with a short trail of its ring. No labels. Only from 56rem, where the field has free space beside
+   the o1 box is the primary track, about 76 px at 1280 in the accent, with a short trail of its ring. No labels. Only from 56rem, where the field has free space beside
    the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
 .orbits :is(.hb, .hb-trail) {
   display: none;
