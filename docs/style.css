@@ -924,6 +924,13 @@ main > section > div {
   stroke-dashoffset: calc(1 - var(--scan));
 }
 
+/* On phones the minor boxes are hidden, so the link path through them would end in empty photo. */
+@media (max-width: 47.99rem) {
+  .trk-links {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .trk::after {
     content: "#" attr(data-id) " " attr(data-xy) / "";
