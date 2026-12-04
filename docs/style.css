@@ -305,7 +305,7 @@ main > section:last-of-type a:focus-visible,
    the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
 .orbits .hb {
   display: none;
-  stroke-width: 1.5;
+  stroke-width: 1px;
   stroke-linecap: butt;
 }
 
@@ -321,7 +321,7 @@ main > section:last-of-type a:focus-visible,
 
 .orbits .hb-main path {
   stroke: var(--accent-on-ink);
-  stroke-width: 2;
+  stroke-width: 1px;
   opacity: 1;
 }
 
@@ -400,11 +400,11 @@ main > section:last-of-type a:focus-visible,
 
 .lock > span {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 6px;
+  height: 6px;
   background:
-    linear-gradient(currentColor 0 0) var(--corner) / 100% 1.5px no-repeat,
-    linear-gradient(currentColor 0 0) var(--corner) / 1.5px 100% no-repeat;
+    linear-gradient(currentColor 0 0) var(--corner) / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) var(--corner) / 1px 100% no-repeat;
 }
 
 /* --fly is where each corner starts: off the screen edges, outside the hero, which clips it. */
@@ -446,11 +446,11 @@ main > section:last-of-type a:focus-visible,
   content: "#000";
   position: absolute;
   inset: auto auto 6px 6px;
-  padding: 2px 4px;
+  padding: 1px 3px;
   color-scheme: dark;
   background: var(--bg);
   color: var(--text);
-  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -721,14 +721,13 @@ main > section > div {
   initial-value: 6px;
 }
 
-/* Corner brackets: 8 arms of currentColor over 8 casing arms, drawn as backgrounds so the host keeps both pseudo-elements.
-   The host sets --arm; on photos --case gives the casing that keeps a box readable on bright sky and dark concrete. */
+/* Corner brackets: 8 arms of currentColor, drawn as backgrounds so the host keeps both pseudo-elements. The host sets --arm. */
 .trk,
 .trk-frame::before,
 .portrait::before,
 :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before,
 :is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
-  --t: 1.5px;
+  --t: 1px;
   background:
     linear-gradient(currentColor 0 0) left top / var(--arm) var(--t),
     linear-gradient(currentColor 0 0) left top / var(--t) var(--arm),
@@ -737,23 +736,14 @@ main > section > div {
     linear-gradient(currentColor 0 0) left bottom / var(--arm) var(--t),
     linear-gradient(currentColor 0 0) left bottom / var(--t) var(--arm),
     linear-gradient(currentColor 0 0) right bottom / var(--arm) var(--t),
-    linear-gradient(currentColor 0 0) right bottom / var(--t) var(--arm),
-    linear-gradient(var(--case, transparent) 0 0) left top / var(--arm) 3.5px,
-    linear-gradient(var(--case, transparent) 0 0) left top / 3.5px var(--arm),
-    linear-gradient(var(--case, transparent) 0 0) right top / var(--arm) 3.5px,
-    linear-gradient(var(--case, transparent) 0 0) right top / 3.5px var(--arm),
-    linear-gradient(var(--case, transparent) 0 0) left bottom / var(--arm) 3.5px,
-    linear-gradient(var(--case, transparent) 0 0) left bottom / 3.5px var(--arm),
-    linear-gradient(var(--case, transparent) 0 0) right bottom / var(--arm) 3.5px,
-    linear-gradient(var(--case, transparent) 0 0) right bottom / 3.5px var(--arm);
+    linear-gradient(currentColor 0 0) right bottom / var(--t) var(--arm);
   background-repeat: no-repeat;
 }
 
 /* Face detection inside the portrait. The face of portrait-2026 at object-position 50% 30% spans 34 to 66% of the crop's width and
    22 to 68% of its height. */
 .portrait::before {
-  --arm: 10px;
-  --t: 2px;
+  --arm: 6px;
   content: "";
   position: absolute;
   inset: 22% 32% 32% 34%;
@@ -762,10 +752,9 @@ main > section > div {
 }
 
 /* The frame mirrors object-fit: cover of the photo (--ar is the crop's width over its height). Photos keep their colours in both
-   themes, so the frame takes the dark values of the tokens: accent brackets, ink casing and chips, light chip text.
+   themes, so the frame takes the dark values of the tokens: accent brackets, ink chips, light chip text.
    Negative margins centre it, not translate: a transform would isolate it, and the edge map must blend with the photo below. */
 .trk-frame {
-  --case: var(--bg);
   --line: calc(var(--scan) * 1.18);
   position: absolute;
   left: 50%;
@@ -814,7 +803,7 @@ main > section > div {
 /* A box acquires as the scan line passes its centroid: scale 2.2 to 1 and opacity 0 to 1. The centroid and the label undo the scale,
    so only the brackets zoom; the label fades in once the box is nearly settled. */
 .trk {
-  --arm: clamp(6px, 22%, 14px);
+  --arm: 6px;
   --acq: clamp(0, (var(--line) - var(--y) - var(--cy) * var(--h)) * 20, 1);
   --k: calc(2.2 - 1.2 * var(--acq));
   position: absolute;
@@ -824,10 +813,6 @@ main > section > div {
   height: calc(var(--h) * 100%);
   opacity: var(--acq);
   scale: var(--k);
-}
-
-.trk[data-primary] {
-  --t: 2px;
 }
 
 /* Centroid: steps by 1 px four times a second, each box on its own phase; the box itself never moves. */
@@ -851,10 +836,10 @@ main > section > div {
   position: absolute;
   bottom: calc(100% + 3px);
   left: 0;
-  padding: 2px 4px;
+  padding: 1px 3px;
   background: var(--bg);
   color: var(--text);
-  font: 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font: 10px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   opacity: clamp(0, (var(--acq) - 0.9) * 10, 1);
@@ -914,7 +899,7 @@ main > section > div {
   scale: var(--zoom);
 }
 
-/* The labels keep their 12 px through the zoom, pinned at the corner of the box they name. */
+/* The labels keep their 10 px through the zoom, pinned at the corner of the box they name. */
 .tile-zoom .trk::after {
   scale: calc(1 / (var(--zoom) * var(--k)));
 }
@@ -940,7 +925,7 @@ main > section > div {
 }
 
 :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before {
-  --arm: clamp(6px, 22%, 14px);
+  --arm: 6px;
   content: "";
   position: absolute;
   inset: calc(-1 * var(--spread)) -6px;
@@ -948,7 +933,7 @@ main > section > div {
 }
 
 .trk-frame::before {
-  --arm: clamp(6px, 22%, 14px);
+  --arm: 6px;
   content: "";
   position: absolute;
   left: calc(var(--px) * 100% - var(--spread));
@@ -971,7 +956,7 @@ main {
 }
 
 :is(.actions a, .topbar a, main > section:last-of-type .text-link)::after {
-  --arm: 8px;
+  --arm: 6px;
   content: "";
   position: absolute;
   inset: -3px;
@@ -2004,8 +1989,6 @@ section > div > p + :is(h3, .project-head) {
   @keyframes lock-fly {
     from {
       translate: var(--fly);
-      width: 24px;
-      height: 24px;
     }
   }
 
