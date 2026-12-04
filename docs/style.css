@@ -894,30 +894,6 @@ main > section > div {
   z-index: 1;
 }
 
-.trk-links {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-opacity: 0.5;
-}
-
-.trk-links path {
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--scan));
-}
-
-/* On phones the minor boxes are hidden, so the link path through them would end in empty photo. */
-@media (max-width: 47.99rem) {
-  .trk-links {
-    display: none;
-  }
-}
-
 @media (min-width: 48rem) {
   .trk[data-minor] {
     display: block;
