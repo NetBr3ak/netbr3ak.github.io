@@ -439,6 +439,15 @@ main > section:last-of-type a:focus-visible,
   inset: auto 0 0 auto;
 }
 
+/* Scan line of the 5 s re-read: a 1 px accent line over the portrait, hidden at rest. */
+.lock::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  background: linear-gradient(var(--accent-on-ink) 0 0) no-repeat 0 0 / 100% 1px;
+  opacity: 0;
+}
+
 /* The readout sits on the bottom edge of the photo: the lock's ID and the portrait's centre in the hero. */
 .lock::after {
   counter-reset: lx var(--lx) ly var(--ly);
@@ -2055,6 +2064,28 @@ section > div > p + :is(h3, .project-head) {
 
   .lock::after {
     animation: lock-read 5s var(--ease) 0.15s infinite both;
+  }
+
+  @keyframes lock-sweep {
+    0% {
+      opacity: 1;
+      background-position: 0 0%;
+    }
+
+    18% {
+      opacity: 1;
+      background-position: 0 100%;
+    }
+
+    19%,
+    100% {
+      opacity: 0;
+      background-position: 0 100%;
+    }
+  }
+
+  .lock::before {
+    animation: lock-sweep 5s linear 0.15s infinite both;
   }
 
   /* The face box acquires after the lock lands and again with each 5 s read. */
