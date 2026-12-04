@@ -666,7 +666,7 @@ main > section > div {
 }
 
 /* Photo tiles: decorative (empty alt), one per section in Experience, How I work and Education. On a phone a 3:2 strip under the
-   heading, at most 220 px tall; from 56rem a 4:5 tile of 240 x 300 px under the heading in the label column, sticky with it.
+   heading, at most 220 px tall; from 56rem a 4:5 tile of 288 x 360 px, the full label column, under the heading in the label column, sticky with it.
    The image is taller than its frame, so the scroll drift never shows an edge. */
 .tile {
   position: relative;
@@ -1505,7 +1505,7 @@ section > div > p + :is(h3, .project-head) {
   }
 
   .tile {
-    width: 240px;
+    width: 100%;
     aspect-ratio: 4 / 5;
     max-height: none;
     margin-block: 1.25rem 0;
