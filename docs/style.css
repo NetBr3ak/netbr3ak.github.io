@@ -301,9 +301,9 @@ main > section:last-of-type a:focus-visible,
 }
 
 /* Hero tracker boxes: upright brackets of about 28 px at 80% of the hero text colour around a full-colour dot, the tracked object;
-   the o1 box is the primary track, about 76 px at 1280 in the accent, with a short trail of its ring. No labels. Only from 56rem, where the field has free space beside
+   the o1 box is the primary track, about 76 px at 1280 in the accent. No labels. Only from 56rem, where the field has free space beside
    the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
-.orbits :is(.hb, .hb-trail) {
+.orbits .hb {
   display: none;
   stroke-width: 1.5;
   stroke-linecap: butt;
@@ -319,13 +319,6 @@ main > section:last-of-type a:focus-visible,
   stroke: none;
 }
 
-/* No non-scaling stroke here: Chromium then lays the pathLength dashes along the screen-scaled path and draws two of them. */
-.orbits .hb-trail {
-  fill: none;
-  stroke: var(--accent-on-ink);
-  stroke-width: 0.8;
-}
-
 .orbits .hb-main path {
   stroke: var(--accent-on-ink);
   stroke-width: 2;
@@ -333,7 +326,7 @@ main > section:last-of-type a:focus-visible,
 }
 
 @media (min-width: 56rem) {
-  .orbits :is(.hb, .hb-trail) {
+  .orbits .hb {
     display: inline;
   }
 
