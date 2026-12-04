@@ -902,6 +902,11 @@ main > section > div {
   display: none;
 }
 
+/* Each .trk is its own stacking context (scale), so a later box would paint over an earlier label. */
+.trk:not([data-quiet], [data-minor]) {
+  z-index: 1;
+}
+
 .trk-links {
   position: absolute;
   inset: 0;
