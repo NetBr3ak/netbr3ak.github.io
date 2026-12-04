@@ -1490,6 +1490,11 @@ section > div > p + :is(h3, .project-head) {
     max-width: 40rem;
   }
 
+  /* The proof numbers stay below the headline, which they matched in size and beat in colour. */
+  .proof strong {
+    font-size: var(--fs-h4);
+  }
+
   .orbits {
     inset: 0;
     width: 100%;
