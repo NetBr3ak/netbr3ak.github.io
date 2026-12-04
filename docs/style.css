@@ -1245,7 +1245,7 @@ section > div > p + :is(h3, .project-head) {
   border-style: dashed;
 }
 
-/* Tier 1: the four live demos open with a 4:3 screenshot over the glyph, the name and the text. */
+/* Tier 1: the three live demos open with a 4:3 screenshot over the glyph, the name and the text. */
 .projects > li.demo {
   grid-template-areas: "shot shot" "glyph head" "text text";
 }
@@ -2347,17 +2347,10 @@ section > div > p + :is(h3, .project-head) {
 .g-schedule .m-path { animation-name: m-path; }
 
 .g-voice :is(.v-b1, .v-b2, .v-b3, .v-b4, .v-b5, .v-arrow, .v-l1, .v-l2, .v-l3, .v-l4),
-.g-ask :is(.q-hl, .q-link, .q-a1, .q-a2, .q-a3, .q-tag),
 .g-tokens :is(.tk-b1, .tk-b2, .tk-b3, .tk-pick, .tk-c1, .tk-c2, .tk-c3, .tk-c4, .tk-c5),
 .g-release :is(.rl-s1, .rl-s2, .rl-s3, .rl-v1, .rl-v2, .rl-v3) {
   animation: var(--loop) var(--ez) var(--phase) infinite;
 }
-.g-ask .q-hl { animation-name: q-hl; }
-.g-ask .q-link { animation-name: q-link; }
-.g-ask .q-a1 { animation-name: q-a1; }
-.g-ask .q-a2 { animation-name: q-a2; }
-.g-ask .q-a3 { animation-name: q-a3; }
-.g-ask .q-tag { animation-name: q-tag; }
 .g-tokens .tk-c1 { animation-name: tk-c1; }
 .g-tokens .tk-c2 { animation-name: tk-c2; }
 .g-tokens .tk-c3 { animation-name: tk-c3; }
@@ -2421,12 +2414,6 @@ section > div > p + :is(h3, .project-head) {
 
 @keyframes git-pulse { 0% { opacity: .9; scale: 1; } 70%, 100% { opacity: 0; scale: 2.4; } }
 
-@keyframes q-hl { 0%, 4.8% { scale: 0 1; } 9.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-link { 0%, 10.8% { clip-path: inset(0 100% 0 0); } 16.8%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes q-a1 { 0%, 18% { scale: 0 1; } 22.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-a2 { 0%, 21.6% { scale: 0 1; } 26.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-a3 { 0%, 25.2% { scale: 0 1; } 30%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes q-tag { 0%, 31.2% { scale: 0; } 34.8%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
 
 @keyframes tk-c1 { 0%, 2.4% { scale: 0 1; } 5.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes tk-c2 { 0%, 7.2% { scale: 0 1; } 10.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }

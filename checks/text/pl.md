@@ -4,7 +4,7 @@ Przejdź do treści
 - Projekty
 - Kontakt
 # Szymon Jędryczko
-AI Engineer w Krakowie. Prawie 4 lata w IT, projekty AI w Emitel S.A. od 2025.
+AI Engineer. Prawie 4 lata w IT, projekty AI w Emitel S.A. od 2025.
 Tworzę aplikacje AI i mierzę, czy działają.
 Doprowadzam projekty AI do wdrożenia i szkolę z AI w firmie.
 - [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)
@@ -17,7 +17,7 @@ Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP
 ## Co buduję
 ### RAG: wyszukiwanie w dokumentach
 Schemat wyszukiwania hybrydowego: zapytanie trafia do wyszukiwania po znaczeniu i do BM25, RRF scala wyniki, reranker ustala kolejność, a odpowiedź podaje stronę źródła. reklamacja: termin znaczenie BM25 RRF rerank s. 12
-Model odpowiada na podstawie dokumentów. Wyszukiwanie po znaczeniu łączę z wyszukiwaniem BM25 po słowach kluczowych, a reranker ustala kolejność wyników. W [moim demo](https://tenzanlogic.com/desk/ask/) każdy cytat prowadzi do swojej strony w PDF.
+Model odpowiada na podstawie dokumentów. Wyszukiwanie po znaczeniu łączę z wyszukiwaniem BM25 po słowach kluczowych, a reranker ustala kolejność wyników.
 ### Wizja komputerowa na RF-DETR
 Schemat: model wykrywa dwa pojazdy na drodze, śledzi każdy pod stałym numerem i określa jego typ. 0.94 #07 0.91 #12 osobowy dostawczy wykrycie śledzenie klasyfikacja
 Na RF-DETR buduję wykrywanie i segmentację obiektów na obrazie. Śledzenie nadaje każdemu z nich stały numer, a klasyfikacja określa jego typ.
@@ -41,7 +41,7 @@ Emitel S.A.
 ### Financial Risk Specialist
 Bank Polskiej Spółdzielczości S.A.
 2024
-- Pisałem skrypty VBA do przetwarzania danych. W Excelu tworzyłem prognozy przychodów i pulpity KPI.
+- Automatyzowałem przetwarzanie danych w VBA. W Excelu zbudowałem prognozy przychodów i dashboardy KPI.
 ### Software Engineer
 Eminus Systems
 2023–2024, freelance
@@ -52,10 +52,10 @@ Eminus Systems
 - Testowałem bezpieczeństwo aplikacji internetowych, API i infrastruktury narzędziami Burp Suite, Metasploit i Nmap. Sprawdzałem kod według listy OWASP Top 10.
 
 ## Projekty i open source
-Poza pracą buduję własne programy i poprawiam narzędzia open source, z których korzystam.
+Po godzinach: własne produkty i wkład w open source.
 ### Voxmill: transkrypcja offline na komputerach Apple
-Program
-Napisałem go w Ruście i TypeScripcie. Korzysta z Tauri 2 i whisper.cpp.
+Stos
+Rust, TypeScript, Tauri 2, whisper.cpp.
 Dystrybucja
 Podpisuję kod i aktualizacje. Program przechodzi notaryzację Apple.
 Dokładność
@@ -63,19 +63,17 @@ W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na
 [Voxmill na tenzanlogic.com](https://tenzanlogic.com/voxmill/)
 ### Wkład w open source i inne projekty
 - [Astro #18660](https://github.com/withastro/astro/pull/18660) przyjęte
-  Poprawiłem wstępne ładowanie fontów zmiennych dla zakresu grubości i dodałem test regresji.
+  Przyjęte do Astro: poprawka wstępnego ładowania fontów zmiennych dla zakresu grubości, z testem regresji.
 - [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171) przyjęte
-  Dodałem do API w Ruście informację o postępie przy oznaczaniu mówców i test.
+  Przyjęte do sherpa-onnx: informacja o postępie w API w Ruście przy oznaczaniu mówców, z testem.
 - [num2words #697](https://github.com/savoirfairelinux/num2words/pull/697) otwarte, czeka na przegląd
   Poprawka koryguje złożone polskie liczebniki porządkowe rzędu tysięcy i milionów w bibliotece, która zamienia liczby na słowa. Dodaje też testy regresji.
 - [pyhdf #89](https://github.com/fhs/pyhdf/pull/89) otwarte, czeka na przegląd
   Poprawka pozwala bibliotece pyhdf czytać i zapisywać liczbowe zbiory danych HDF4 w kolejności bajtów little-endian. Dodaje też testy.
-- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) komentarz w zgłoszeniu
-  Opisałem, które zmiany w zapytaniu unieważniają pamięć podręczną promptów w Amazon Bedrock, i poparłem sortowanie narzędzi po nazwie. Poprawkę napisał inny autor.
+- [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) diagnoza w zgłoszeniu
+  Wskazałem, które zmiany w zapytaniu unieważniają pamięć podręczną promptów w Amazon Bedrock. Przyjęta poprawka innego autora sortuje narzędzia po nazwie.
 - [KSeF Guard](https://tenzanlogic.com/ksefguard/) 2026
   Rejestr faktur wystawionych poza KSeF. Liczy ustawowy termin dosłania każdej faktury w dniach roboczych i tworzy PDF z dowodem dotrzymania terminu. Dane faktur zostają w przeglądarce.
-- [Ask](https://tenzanlogic.com/desk/ask/) 2026
-  Odpowiada po polsku i angielsku na pytania o dokumenty fikcyjnej firmy. Cytuje zdanie, podaje jego stronę w PDF i odmawia, gdy dowodów jest za mało. Wyszukiwanie działa w przeglądarce.
 - [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/) 2026
   Mały model językowy działa w przeglądarce na karcie graficznej przez WebGPU, bez serwera. Widoki pokazują pracę modelu przy każdym tokenie, w tym pamięć podręczną KV i dekodowanie spekulatywne.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
@@ -83,7 +81,7 @@ W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
   Silnik w Ruście liczy orbity satelitów na karcie graficznej przez WebGPU i rysuje w przeglądarce do 50 000 obiektów naraz. Około 17 000 z nich to prawdziwe obiekty z katalogu CelesTrak, reszta jest wygenerowana.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
-  Czytnik plików HDF4 i HDF-EOS2 napisany w Ruście, z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy porównują każdą wartość z wynikiem biblioteki HDF4 w C. Prace trwają.
+  Czytnik plików HDF4 i HDF-EOS2 w Ruście, z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy porównują każdą wartość z wynikiem biblioteki HDF4 w C. Prace trwają.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
   Wtyczka do Claude Code. Po każdej edycji uruchamia lintery, kontrolę typów i testy związane ze zmianą. Odrzuca obejścia, np. komentarze noqa i pominięte testy.
 - [Release Field Skills](https://github.com/NetBr3ak/release-field-skills) 2026
