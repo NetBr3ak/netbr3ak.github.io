@@ -267,12 +267,13 @@ function checkHeroBoxShape(page, label) {
   })).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
-// The portrait lock keeps reading: its readout shows the centre digits at every width and rolls again on a loop.
+// The portrait lock keeps reading: its readout shows the ID only, no centre digits, and the lock runs on a loop.
 function checkLockLoop(page, label) {
   return page.evaluate(() => {
     const out = [];
     const lock = document.querySelector('.lock');
-    if (!getComputedStyle(lock, '::after').content.includes('counter(lx')) out.push('lock readout shows no centre digits');
+    const readout = getComputedStyle(lock, '::after').content;
+    if (!readout.includes('#') || readout.includes('counter(')) out.push(`lock readout is not the ID alone: ${readout}`);
     const loops = document.getAnimations().filter((a) => a.effect?.target === lock && a.effect.getComputedTiming().iterations === Infinity);
     if (!loops.length) out.push('lock does not loop');
     return out;
