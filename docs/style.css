@@ -1514,6 +1514,11 @@ section > div > p + :is(h3, .project-head) {
     column-gap: var(--gap);
   }
 
+  /* The What I build rule shows in a 1280 x 800 first screen (757 px in English) instead of 67 px of empty paper. */
+  .hero + section {
+    margin-top: 2rem;
+  }
+
   /* The heading and its tile stay in view in the label column while the section scrolls past. */
   .lead {
     position: sticky;
