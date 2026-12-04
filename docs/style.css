@@ -1328,6 +1328,13 @@ section > div > p + :is(h3, .project-head) {
   aspect-ratio: 4 / 3;
 }
 
+/* The demos are light pages: dimmed, they stop glaring on the dark ground. */
+@media (prefers-color-scheme: dark) {
+  .shot img {
+    filter: brightness(0.8);
+  }
+}
+
 @media (min-width: 48rem) {
   .project-head {
     --glyph: 4.5rem;

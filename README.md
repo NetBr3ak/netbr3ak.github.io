@@ -63,7 +63,7 @@ Each tile carries one tracker frame per crop, pasted into both pages from `scrip
 
 | Image | Source |
 |---|---|
-| Demo screenshots (`docs/media/demo-<name>-<width>`: KSeF Guard, Ask, TinyServe, Paste Shield) | Our own live demos, captured 2026-11-30 with Playwright at 1280 x 800 px, cropped 4:3 from the top left, AVIF and WebP at 480 and 960 px (AVIF at 480 px at most 20 KB); the same files as szymonjedryczko.vercel.app |
+| Demo screenshots (`docs/media/demo-<name>-<width>`: KSeF Guard, Ask, TinyServe, Paste Shield) | Our own live demos, captured with Playwright (Paste Shield on 2026-12-04, after a click on Example once its AI model loaded; the others on 2026-11-30) at 1280 x 800 px, cropped 4:3 from the top left, AVIF and WebP at 480 and 960 px (AVIF at 480 px at most 20 KB); the same files as szymonjedryczko.vercel.app |
 | Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-*.jpg`) | The owner's own photograph |
 | Photo tile 51 (`docs/media/tile-51-*`, edge maps included), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
 | Photo tile 37 (`docs/media/tile-37-*`, edge maps included), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
