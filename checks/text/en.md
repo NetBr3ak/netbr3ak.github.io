@@ -79,7 +79,7 @@ On FLEURS read speech, the Pro model makes 7.7 errors per 100 words in Polish an
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   It replaces names, email addresses, numbers, API keys and passwords with labels before you paste a text into a chatbot, then puts the real values back into the reply. The AI model runs in the browser, and the text never leaves the tab.
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
-  A Rust engine computes satellite orbits on the graphics card with WebGPU and draws up to 50,000 objects at once in the browser. About 17,000 of them are real objects from the CelesTrak catalogue; the rest are generated.
+  A Rust engine computes satellite orbits on the graphics card with WebGPU and draws about 29,400 real objects from the CelesTrak catalogue in the browser.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   A Rust reader for HDF4 and HDF-EOS2 files, the formats of some NASA satellite data. It has Python and WebAssembly bindings, and tests compare every value with the HDF4 C library. Work in progress.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
