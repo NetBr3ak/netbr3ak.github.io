@@ -13,7 +13,7 @@
   --on-primary: light-dark(#fafaf8, #f1f1ef);
   --rule: light-dark(#c7c7c3, #454543);
   /* Accent: the teal of the sky in the first photo band, shared with szymonjedryczko.vercel.app. Used sparingly: links on hover and focus,
-     the proof numbers, one detail per figure. On paper it is dark, on the ink bands light; both clear 4.5:1 on their ground. */
+     the proof numbers, one detail in the RAG and vision figures. On paper it is dark, on the ink bands light; both clear 4.5:1 on their ground. */
   --accent: light-dark(#1d6a6a, #7cbcbc);
   --accent-on-ink: #7cbcbc;
   --leading: 1.55;
@@ -596,7 +596,7 @@ h1 {
   }
 
   .proof {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
 }
@@ -1418,7 +1418,7 @@ section > div > p + :is(h3, .project-head) {
     height: 176px;
   }
 
-  /* The intro spans the full measure, so the three proofs share the width of the sections below; the sentences keep 40rem. */
+  /* The intro spans the full measure, so the two proofs share the width of the sections below; the sentences keep 40rem. */
   .intro {
     max-width: var(--wide);
     margin-top: 2.25rem;
@@ -2160,13 +2160,8 @@ section > div > p + :is(h3, .project-head) {
 .fig-local rect,.fig-local line{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .fig-local text{fill:currentColor;font:inherit;font-size:15px}
 .fig-local .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.fig-local .ra,.fig-local .rb text{font-variant-numeric:tabular-nums}
-.fig-local .ra{font-size:24px}
-.fig-local .rb text{fill:var(--bg);font-size:26px;font-weight:700}
-.fig-local .u{font-size:15px;font-weight:400}
 .fig-local .rule{stroke:color-mix(in srgb,currentColor 35%,transparent)}
 .fig-local .ok{fill:color-mix(in srgb,currentColor 14%,transparent)}
-.fig-local .inv{fill:var(--accent)}
 .fig-local .dr{stroke-dasharray:4 3}
 .fig-local .pc{transform:translateY(-30px)}
 .fig-local .d1,.fig-local .d2{opacity:0}
@@ -2198,10 +2193,6 @@ section > div > p + :is(h3, .project-head) {
 .fig-local:lang(pl) .pc{animation-name:lc-pc-pl}
 .fig-local .pu{animation-name:lc-pu}
 .fig-local:lang(pl) .pu{animation-name:lc-pu-pl}
-.fig-local .rb{animation-name:lc-rb}
-.fig-local:lang(pl) .rb{animation-name:lc-rb-pl}
-.fig-local .ra{animation-name:lc-ra}
-.fig-local:lang(pl) .ra{animation-name:lc-ra-pl}
 @keyframes lc-a0{0%,3.64%{clip-path:inset(0 100% 0 0)}4.73%,100%{clip-path:inset(0)}}
 @keyframes lc-a1{0%,6.73%{clip-path:inset(0 100% 0 0)}7.82%,100%{clip-path:inset(0)}}
 @keyframes lc-a2{0%,9.82%{clip-path:inset(0 100% 0 0)}10.91%,100%{clip-path:inset(0)}}
@@ -2219,8 +2210,6 @@ section > div > p + :is(h3, .project-head) {
 @keyframes lc-sk{0%,12.27%{clip-path:inset(0 100% 0 0)}13.64%,100%{clip-path:inset(0)}}
 @keyframes lc-pc{0%,9.09%{clip-path:inset(0 100% 0 0);transform:none}10.45%{clip-path:inset(0);transform:none}13.64%{clip-path:inset(0);transform:none;animation-timing-function:cubic-bezier(.33,1,.68,1)}15.91%,100%{clip-path:inset(0);transform:translateY(-30px)}}
 @keyframes lc-pu{0%,14.55%{opacity:0;translate:0 -8px}15.91%,100%{opacity:1;translate:0 0}}
-@keyframes lc-rb{0%,16.82%{opacity:0;translate:0 4px}19.55%,100%{opacity:1;translate:0 0}}
-@keyframes lc-ra{0%,23.64%{opacity:0;translate:0 4px}26.36%,100%{opacity:1;translate:0 0}}
 @keyframes lc-v1-pl{0%,7.73%{opacity:0}9.09%,100%{opacity:1}}
 @keyframes lc-d1-pl{0%,7.73%{opacity:1}9.09%,100%{opacity:0}}
 @keyframes lc-g2-pl{0%,10%{clip-path:inset(0 100% 0 0)}11.36%,100%{clip-path:inset(0)}}
@@ -2229,8 +2218,6 @@ section > div > p + :is(h3, .project-head) {
 @keyframes lc-sk-pl{0%,14.09%{clip-path:inset(0 100% 0 0)}15.45%,100%{clip-path:inset(0)}}
 @keyframes lc-pc-pl{0%,10%{clip-path:inset(0 100% 0 0);transform:none}11.36%{clip-path:inset(0);transform:none}15.45%{clip-path:inset(0);transform:none;animation-timing-function:cubic-bezier(.33,1,.68,1)}17.73%,100%{clip-path:inset(0);transform:translateY(-30px)}}
 @keyframes lc-pu-pl{0%,16.55%{opacity:0;translate:0 -8px}17.91%,100%{opacity:1;translate:0 0}}
-@keyframes lc-rb-pl{0%,18.64%{opacity:0;translate:0 4px}21.36%,100%{opacity:1;translate:0 0}}
-@keyframes lc-ra-pl{0%,26.82%{opacity:0;translate:0 4px}29.55%,100%{opacity:1;translate:0 0}}
 @keyframes lc-dat{0%,92.73%{opacity:1}98.18%,100%{opacity:0}}
 
 /* Row glyphs for Projects and open source: 64-unit square drawings inside a square tile.

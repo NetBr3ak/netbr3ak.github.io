@@ -12,7 +12,6 @@ I bring AI projects into production and run AI training sessions at the company.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [80–120 ms to segment a 2560 × 1440 frame with RF-DETR Seg-Large](#experience)
 - 2 changes merged into open-source projects: [Astro #18660](https://github.com/withastro/astro/pull/18660) and [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171)
-- [97–122 tokens/s after speculative decoding, up from 63–75](#build)
 Technical scope: LLM and RAG applications with hybrid search, MCP servers, local inference in llama.cpp, computer vision on RF-DETR and R&D work. I write Python and Rust.
 ## What I build
 ### RAG: document search
@@ -22,7 +21,7 @@ The model answers from documents. I combine search by meaning with BM25 keyword 
 Diagram: the model detects two vehicles on a road, tracks each under a stable ID and classifies it. 0.94 #07 0.91 #12 car van detect track classify
 I build detection and segmentation on RF-DETR. Tracking gives each object a stable ID, and classification names its class.
 ### Models on local hardware
-Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU 63–75 tok/s Mod els run on one G PC rejected PU 97–122 tok/s
+Text generation by an open language model in llama.cpp: plain decoding adds one token at a time, speculative decoding checks several drafted tokens at once and rejects a wrong one. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU Mod els run on one G PC rejected PU
 I run open language models on one graphics card, without sending data to the cloud. I speed them up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass.
 
 ## Experience

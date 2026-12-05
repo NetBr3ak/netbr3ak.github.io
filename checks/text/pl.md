@@ -12,7 +12,6 @@ Doprowadzam projekty AI do wdrożenia i szkolę z AI w firmie.
 - [LinkedIn](https://www.linkedin.com/in/szymon-jedryczko)
 - [80–120 ms na segmentację klatki 2560 × 1440 modelem RF-DETR Seg-Large](#experience)
 - 2 zmiany przyjęte do projektów open source: [Astro #18660](https://github.com/withastro/astro/pull/18660) i [sherpa-onnx #4171](https://github.com/k2-fsa/sherpa-onnx/pull/4171)
-- [97–122 tokenów/s po dekodowaniu spekulatywnym, wcześniej 63–75](#build)
 Zakres techniczny: aplikacje LLM i RAG z wyszukiwaniem hybrydowym, serwery MCP, lokalna inferencja w llama.cpp, wizja komputerowa na RF-DETR i prace R&D. Piszę w Pythonie i Ruście.
 ## Co buduję
 ### RAG: wyszukiwanie w dokumentach
@@ -22,7 +21,7 @@ Model odpowiada na podstawie dokumentów. Wyszukiwanie po znaczeniu łączę z 
 Schemat: model wykrywa dwa pojazdy na drodze, śledzi każdy pod stałym numerem i określa jego typ. 0.94 #07 0.91 #12 osobowy dostawczy wykrycie śledzenie klasyfikacja
 Na RF-DETR buduję wykrywanie i segmentację obiektów na obrazie. Śledzenie nadaje każdemu z nich stały numer, a klasyfikacja określa jego typ.
 ### Modele na lokalnym sprzęcie
-Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122. llama.cpp, otwarty model językowy zwykłe dekodowanie dekodowanie spekulatywne Mod ele dzia łają na jednym G PU 63–75 tok/s Mod ele dzia łają na jednym G PC odrzucony PU 97–122 tok/s
+Generowanie tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie dodaje token po tokenie, dekodowanie spekulatywne sprawdza kilka proponowanych tokenów naraz i odrzuca błędny. llama.cpp, otwarty model językowy zwykłe dekodowanie dekodowanie spekulatywne Mod ele dzia łają na jednym G PU Mod ele dzia łają na jednym G PC odrzucony PU
 Uruchamiam otwarte modele językowe na jednej karcie graficznej, bez wysyłania danych do chmury. Przyspieszam je dekodowaniem spekulatywnym w llama.cpp: model proponuje kilka tokenów naprzód i sprawdza je w jednym przebiegu.
 
 ## Doświadczenie

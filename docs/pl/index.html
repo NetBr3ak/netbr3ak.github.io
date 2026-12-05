@@ -186,7 +186,6 @@
           <ul class="proof" aria-label="Wybrane wyniki">
             <li><a href="#experience"><strong>80–120&nbsp;ms</strong> <span>na segmentację klatki 2560&nbsp;×&nbsp;1440 modelem <span class="nowrap">RF-DETR Seg-Large</span></span></a></li>
             <li><strong>2&nbsp;zmiany przyjęte</strong> <span>do projektów open source: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> i&nbsp;<a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171"><span class="nowrap">sherpa-onnx #4171</span></a></span></li>
-            <li><a href="#build"><strong>97–122&nbsp;tokenów/s</strong> <span>po dekodowaniu spekulatywnym, wcześniej&nbsp;63–75</span></a></li>
           </ul>
           <p class="summary summary-tech">Zakres techniczny: aplikacje LLM i&nbsp;RAG z&nbsp;wyszukiwaniem hybrydowym, serwery MCP, lokalna inferencja w&nbsp;llama.cpp, wizja komputerowa na <span class="nowrap">RF-DETR</span> i&nbsp;prace R&amp;D. Piszę w&nbsp;Pythonie i&nbsp;Ruście.</p>
         </div>
@@ -254,12 +253,12 @@
         <div>
           <div class="pin">
             <h3>Modele na lokalnym sprzęcie</h3>
-            <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Szybkość generowania tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie daje 63–75 tokenów na sekundę, dekodowanie spekulatywne 97–122.</title>
+            <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Generowanie tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie dodaje token po tokenie, dekodowanie spekulatywne sprawdza kilka proponowanych tokenów naraz i odrzuca błędny.</title>
 <text class="hd" x="20" y="30">llama.cpp, otwarty model językowy</text>
 <line class="rule" x1="0" y1="44" x2="400" y2="44"/>
-<text class="lb" x="20" y="70">zwykłe dekodowanie</text>
-<text class="lb" x="20" y="176">dekodowanie spekulatywne</text>
-<g class="dat">
+<text class="lb" x="20" y="104">zwykłe dekodowanie</text>
+<text class="lb" x="20" y="210">dekodowanie spekulatywne</text>
+<g class="dat" transform="translate(0 34)">
 <g class="a0"><rect class="ok" x="20" y="80" width="39" height="30" rx="0"/><text class="m" x="39.5" y="100" text-anchor="middle">Mod</text>
 </g>
 <g class="a1"><rect class="ok" x="63" y="80" width="39" height="30" rx="0"/><text class="m" x="82.5" y="100" text-anchor="middle">ele</text>
@@ -276,7 +275,6 @@
 </g>
 <g class="a7"><rect class="ok" x="339" y="80" width="30" height="30" rx="0"/><text class="m" x="354" y="100" text-anchor="middle">PU</text>
 </g>
-<text class="ra" x="20" y="140">63–75 <tspan class="u">tok/s</tspan></text>
 <g class="g1"><g class="d1"><rect class="dr" x="20" y="186" width="39" height="30" rx="0"/><rect class="dr" x="63" y="186" width="39" height="30" rx="0"/><rect class="dr" x="106" y="186" width="48" height="30" rx="0"/><rect class="dr" x="158" y="186" width="48" height="30" rx="0"/></g><g class="v1"><rect class="ok" x="20" y="186" width="39" height="30" rx="0"/><rect class="ok" x="63" y="186" width="39" height="30" rx="0"/><rect class="ok" x="106" y="186" width="48" height="30" rx="0"/><rect class="ok" x="158" y="186" width="48" height="30" rx="0"/></g><text class="m" x="39.5" y="206" text-anchor="middle">Mod</text>
 <text class="m" x="82.5" y="206" text-anchor="middle">ele</text>
 <text class="m" x="130" y="206" text-anchor="middle">dzia</text>
@@ -290,8 +288,6 @@
 <text class="m" x="369" y="180" text-anchor="end">odrzucony</text>
 <g class="sk"><line x1="336" y1="201" x2="372" y2="201"/></g></g>
 <g class="pu"><rect class="ok" x="339" y="186" width="30" height="30" rx="0"/><text class="m" x="354" y="206" text-anchor="middle">PU</text>
-</g>
-<g class="rb"><rect class="inv" x="12" y="234" width="158" height="38"/><text x="20" y="262">97–122 <tspan class="u">tok/s</tspan></text>
 </g>
 </g></svg></figure>
             <p>Uruchamiam otwarte modele językowe na jednej karcie graficznej, bez wysyłania danych do chmury. Przyspieszam je dekodowaniem spekulatywnym w&nbsp;llama.cpp: model proponuje kilka tokenów naprzód i&nbsp;sprawdza je w&nbsp;jednym przebiegu.</p>

@@ -186,7 +186,6 @@
           <ul class="proof" aria-label="Selected results">
             <li><a href="#experience"><strong>80–120 ms</strong> <span>to segment a 2560 × 1440 frame with <span class="nowrap">RF-DETR Seg-Large</span></span></a></li>
             <li><strong>2 changes merged</strong> <span>into open-source projects: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> and <a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171"><span class="nowrap">sherpa-onnx #4171</span></a></span></li>
-            <li><a href="#build"><strong>97–122 tokens/s</strong> <span>after speculative decoding, up from 63–75</span></a></li>
           </ul>
           <p class="summary summary-tech">Technical scope: LLM and RAG applications with hybrid search, MCP servers, local inference in llama.cpp, computer vision on <span class="nowrap">RF-DETR</span> and R&amp;D work. I write Python and Rust.</p>
         </div>
@@ -254,12 +253,12 @@
         <div>
           <div class="pin">
             <h3>Models on local hardware</h3>
-            <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Text generation speed of an open language model in llama.cpp: plain decoding gives 63–75 tokens per second, speculative decoding 97–122.</title>
+            <figure class="fig fig-local"><svg role="img" aria-labelledby="fig-local-title" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><title id="fig-local-title">Text generation by an open language model in llama.cpp: plain decoding adds one token at a time, speculative decoding checks several drafted tokens at once and rejects a wrong one.</title>
 <text class="hd" x="20" y="30">llama.cpp, open language model</text>
 <line class="rule" x1="0" y1="44" x2="400" y2="44"/>
-<text class="lb" x="20" y="70">plain decoding</text>
-<text class="lb" x="20" y="176">speculative decoding</text>
-<g class="dat">
+<text class="lb" x="20" y="104">plain decoding</text>
+<text class="lb" x="20" y="210">speculative decoding</text>
+<g class="dat" transform="translate(0 34)">
 <g class="a0"><rect class="ok" x="20" y="80" width="41" height="30" rx="0"/><text class="m" x="40.5" y="100" text-anchor="middle">Mod</text>
 </g>
 <g class="a1"><rect class="ok" x="65" y="80" width="41" height="30" rx="0"/><text class="m" x="85.5" y="100" text-anchor="middle">els</text>
@@ -274,7 +273,6 @@
 </g>
 <g class="a6"><rect class="ok" x="272" y="80" width="32" height="30" rx="0"/><text class="m" x="288" y="100" text-anchor="middle">PU</text>
 </g>
-<text class="ra" x="20" y="140">63–75 <tspan class="u">tok/s</tspan></text>
 <g class="g1"><g class="d1"><rect class="dr" x="20" y="186" width="41" height="30" rx="0"/><rect class="dr" x="65" y="186" width="41" height="30" rx="0"/><rect class="dr" x="110" y="186" width="41" height="30" rx="0"/><rect class="dr" x="155" y="186" width="32" height="30" rx="0"/></g><g class="v1"><rect class="ok" x="20" y="186" width="41" height="30" rx="0"/><rect class="ok" x="65" y="186" width="41" height="30" rx="0"/><rect class="ok" x="110" y="186" width="41" height="30" rx="0"/><rect class="ok" x="155" y="186" width="32" height="30" rx="0"/></g><text class="m" x="40.5" y="206" text-anchor="middle">Mod</text>
 <text class="m" x="85.5" y="206" text-anchor="middle">els</text>
 <text class="m" x="130.5" y="206" text-anchor="middle">run</text>
@@ -287,8 +285,6 @@
 <text class="m" x="304" y="180" text-anchor="end">rejected</text>
 <g class="sk"><line x1="269" y1="201" x2="307" y2="201"/></g></g>
 <g class="pu"><rect class="ok" x="272" y="186" width="32" height="30" rx="0"/><text class="m" x="288" y="206" text-anchor="middle">PU</text>
-</g>
-<g class="rb"><rect class="inv" x="12" y="234" width="158" height="38"/><text x="20" y="262">97–122 <tspan class="u">tok/s</tspan></text>
 </g>
 </g></svg></figure>
             <p>I run open language models on one graphics card, without sending data to the cloud. I speed them up with speculative decoding in llama.cpp: the model drafts several tokens ahead and checks them in one pass.</p>
