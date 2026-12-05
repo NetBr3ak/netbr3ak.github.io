@@ -4,7 +4,7 @@ Przejdź do treści
 - Projekty
 - Kontakt
 # Szymon Jędryczko
-AI Engineer. Prawie 4 lata w IT, projekty AI w Emitel S.A. od 2025.
+AI Engineer.
 Tworzę aplikacje AI i mierzę, czy działają.
 Doprowadzam projekty AI do wdrożenia i szkolę z AI w firmie.
 - [Napisz e-mail](mailto:szymonjedryczko1@gmail.com)

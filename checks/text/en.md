@@ -4,7 +4,7 @@ Skip to content
 - Projects
 - Contact
 # Szymon Jędryczko
-AI Engineer. Almost 4 years in IT, AI projects at Emitel S.A. since 2025.
+AI Engineer.
 I build AI applications and measure whether they work.
 I bring AI projects into production and run AI training sessions at the company.
 - [Email me](mailto:szymonjedryczko1@gmail.com)
