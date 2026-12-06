@@ -71,9 +71,9 @@ W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na
   Poprawka pozwala bibliotece pyhdf czytać i zapisywać liczbowe zbiory danych HDF4 w kolejności bajtów little-endian. Dodaje też testy.
 - [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) diagnoza w zgłoszeniu
   Wskazałem, które zmiany w zapytaniu unieważniają pamięć podręczną promptów w Amazon Bedrock. Przyjęta poprawka innego autora sortuje narzędzia po nazwie.
-- [KSeF Guard](https://tenzanlogic.com/ksefguard/) 2026
+- KSeF Guard 2026 projekt wycofany
   Rejestr faktur wystawionych poza KSeF. Liczy ustawowy termin dosłania każdej faktury w dniach roboczych i tworzy PDF z dowodem dotrzymania terminu. Dane faktur zostają w przeglądarce.
-- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/) 2026
+- TinyServe 2026 projekt wycofany
   Mały model językowy działa w przeglądarce na karcie graficznej przez WebGPU, bez serwera. Widoki pokazują pracę modelu przy każdym tokenie, w tym pamięć podręczną KV i dekodowanie spekulatywne.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   Zamienia imiona, adresy e-mail, numery, klucze API i hasła na etykiety, zanim wkleisz tekst do czatbota, a potem wstawia prawdziwe wartości z powrotem do odpowiedzi. Model AI działa w przeglądarce i tekst nie opuszcza karty.

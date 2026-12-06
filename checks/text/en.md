@@ -71,9 +71,9 @@ On FLEURS read speech, the Pro model makes 7.7 errors per 100 words in Polish an
   The fix lets pyhdf read and write little-endian numeric datasets in HDF4 files, and adds tests.
 - [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) issue diagnosis
   Identified which request changes invalidate the Amazon Bedrock prompt cache. The merged fix, by another author, sorts tools by name.
-- [KSeF Guard](https://tenzanlogic.com/ksefguard/) 2026
+- KSeF Guard 2026 deprecated
   A register of invoices issued outside KSeF, Poland's e-invoicing system. It counts the legal deadline for sending each invoice in business days and produces a PDF proof that the deadline was met. Invoice data stays in the browser.
-- [TinyServe](https://tinyserve.tenzanlogic.com/tinyserve/) 2026
+- TinyServe 2026 deprecated
   A small language model runs in the browser on the graphics card with WebGPU, without a server. The app's views show what the model does at each token, including the KV cache and speculative decoding.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   It replaces names, email addresses, numbers, API keys and passwords with labels before you paste a text into a chatbot, then puts the real values back into the reply. The AI model runs in the browser, and the text never leaves the tab.
