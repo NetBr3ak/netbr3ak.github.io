@@ -1544,10 +1544,95 @@ h2, h3 { letter-spacing: -.035em; }
   .hero h1 { font-size: 1.875rem; }
 }
 
-@media screen {
-  .actions a {
-    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+/* Each navigation underline follows the section crossing the reading line.
+   Without named timelines the hover and focus styles still work. */
+.topbar .sections a { position: relative; }
+.topbar .sections a::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 .22rem;
+  height: 2px;
+  background: var(--accent-on-ink);
+  scale: 0 1;
+  transform-origin: left;
+}
+@supports (timeline-scope: --chapters) and (animation-timeline: view()) {
+  body { timeline-scope: --systems, --jobs, --demos, --reach; }
+  section[aria-labelledby="build"] { view-timeline-name: --systems; }
+  section[aria-labelledby="experience"] { view-timeline-name: --jobs; }
+  section[aria-labelledby="after-hours"] { view-timeline-name: --demos; }
+  section[aria-labelledby="contact"] { view-timeline-name: --reach; }
+  @keyframes chapter {
+    0% { scale: 0 1; }
+    100% { scale: 1 1; }
   }
+  .topbar .sections a::before {
+    animation: chapter linear;
+    animation-timeline: var(--chapter);
+    animation-range: entry-crossing 63% exit-crossing 63%;
+  }
+  .topbar a[href="#build"] { --chapter: --systems; }
+  .topbar a[href="#experience"] { --chapter: --jobs; }
+  .topbar a[href="#after-hours"] { --chapter: --demos; }
+  .topbar a[href="#contact"] { --chapter: --reach; }
+  .topbar .sections a[href="#contact"]::before { animation-range: entry-crossing 0% entry-crossing 30%; animation-fill-mode: both; }
+}
+.topbar .sections a:hover::before,
+.topbar .sections a:focus-visible::before { animation: none; scale: 1 1; }
+.hero .role { display: flex; align-items: center; gap: .55em; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.hero .role::before {
+  content: "";
+  width: .44em;
+  height: .44em;
+  background: currentColor;
+  box-shadow: 0 0 0 .21em #72e6cf25;
+  border-radius: 100%;
+  flex: none;
+}
+.hero .proof li { position: relative; }
+.hero .proof li::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto auto 0;
+  background: var(--accent-on-ink);
+  width: 2rem;
+  height: 2px;
+  transform-origin: left;
+  animation: rule-in .7s var(--ease) .2s backwards;
+}
+.hero .proof li:nth-child(2)::before { animation-delay: .32s; }
+@keyframes rule-in { from { scale: 0 1; } }
+.hero .proof a { text-underline-offset: .24em; }
+.hero .actions a { transition: background .2s, color .2s, translate .25s var(--ease); }
+.hero .actions a:active { translate: 0 1px; }
+@media (min-width: 56rem) {
+  .hero .proof { column-gap: 3.5rem; }
+  .hero .identity { gap: 1.65rem; }
+  .hero .role { margin-top: 1.25rem; }
+  .hero .headline { font-size: clamp(1.7rem,2.4vw,2rem); }
+  .topbar .sections ul { gap: 2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row-head .text-link, .projects .row-glyph, .oss .row-glyph {
+    transition: translate .35s var(--ease), color .2s, background-color .25s;
+  }
+  :is(.projects, .oss) > li:has(a):is(:hover, :focus-within) .row-glyph {
+    translate: 0 -3px;
+    color: var(--accent);
+    background-color: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  }
+  @supports (animation-timeline: view()) {
+    @keyframes assemble { from { translate: 0 8px; scale: .96; } }
+    :is(.projects, .oss) > li .row-glyph {
+      animation: assemble linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@media screen {
+  .actions a { transition: background-color .2s var(--ease), color .2s var(--ease); }
 
   /* --wo is the scroll warp (see the end of this block); without a scroll timeline it stays 0. Both ends are lengths: a unitless
      calc() end made Chromium flip between them instead of interpolating. */
