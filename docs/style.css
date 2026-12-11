@@ -245,113 +245,6 @@ main > section:last-of-type a:focus-visible,
   padding: 1.25rem var(--gutter) 2.5rem;
 }
 
-/* Orbit motif behind the text: dots travel along ellipses seen in perspective. */
-.orbits {
-  position: absolute;
-  inset: auto -100% -2rem auto;
-  width: 260%;
-  height: 24rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  pointer-events: none;
-  /* Narrow layout: the rings fade out towards the text at the top left. */
-  mask-image: linear-gradient(to top left, #000 40%, rgb(0 0 0 / 0.3) 60%);
-  -webkit-mask-image: linear-gradient(to top left, #000 40%, rgb(0 0 0 / 0.3) 60%);
-}
-
-.hero-copy {
-  position: relative;
-}
-
-.orbits .o1 {
-  stroke-dasharray: 0 11.06;
-  stroke-width: 2.2;
-  opacity: 0.5;
-}
-
-.orbits .o2 {
-  stroke-dasharray: 0 14.97;
-  stroke-width: 2;
-  opacity: 0.48;
-}
-
-.orbits .o3 {
-  --shift: -2420.7;
-  --period: 60s;
-  --warp: 0.133;
-  stroke-dasharray: 0 18.07;
-  stroke-width: 2;
-  opacity: 0.42;
-}
-
-.orbits .o4 {
-  --shift: -3545.3;
-  --period: 120s;
-  --warp: 0.067;
-  stroke-dasharray: 0 23.95;
-  stroke-width: 1.6;
-  opacity: 0.3;
-}
-
-.orbits .o5 {
-  stroke-dasharray: 0 19.98;
-  stroke-width: 1.8;
-  opacity: 0.42;
-}
-
-/* Hero tracker boxes: upright brackets of about 28 px at 80% of the hero text colour around a full-colour dot, the tracked object;
-   the o1 box is the primary track, about 76 px at 1280 in the accent. No labels. Only from 56rem, where the field has free space beside
-   the text; on narrower screens the text covers the field and the portrait lock carries the hero. */
-.orbits .hb {
-  display: none;
-  stroke-width: 1px;
-  stroke-linecap: butt;
-}
-
-.orbits .hb path {
-  vector-effect: non-scaling-stroke;
-  opacity: 0.8;
-}
-
-.orbits .hb circle {
-  fill: currentColor;
-  stroke: none;
-}
-
-.orbits .hb-main path {
-  stroke: var(--accent-on-ink);
-  stroke-width: 1px;
-  opacity: 1;
-}
-
-@media (min-width: 56rem) {
-  .orbits .hb {
-    display: inline;
-  }
-
-  .orbits-top {
-    display: none;
-  }
-}
-
-/* Narrow layout: one more ring behind the name, where the field above does not reach. Perimeter (Ramanujan) 966.4 = 80 dots. */
-.orbits-top {
-  inset: 0 0 auto auto;
-  width: 100%;
-  height: 15rem;
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
-
-.orbits .o6 {
-  --shift: -966.4;
-  --period: 50s;
-  --warp: 0.16;
-  stroke-dasharray: 0 12.08;
-  stroke-width: 2;
-  opacity: 0.4;
-}
 
 /* The portrait is square and sits beside the name: 96 px on phones, 176 px on wide screens. */
 .identity {
@@ -407,28 +300,28 @@ main > section:last-of-type a:focus-visible,
     linear-gradient(currentColor 0 0) var(--corner) / 1px 100% no-repeat;
 }
 
-/* --fly is where each corner starts: off the screen edges, outside the hero, which clips it. */
+/* --fly is where each corner starts: outside the portrait, clipped to the opening band. */
 .lock > :nth-child(1) {
   --corner: left top;
-  --fly: -60vw -45svh;
+  --fly: -14rem -14rem;
   inset: 0 auto auto 0;
 }
 
 .lock > :nth-child(2) {
   --corner: right top;
-  --fly: 60vw -45svh;
+  --fly: 14rem -14rem;
   inset: 0 0 auto auto;
 }
 
 .lock > :nth-child(3) {
   --corner: left bottom;
-  --fly: -60vw 45svh;
+  --fly: -14rem 14rem;
   inset: auto auto 0 0;
 }
 
 .lock > :nth-child(4) {
   --corner: right bottom;
-  --fly: 60vw 45svh;
+  --fly: 14rem 14rem;
   inset: auto 0 0 auto;
 }
 
@@ -455,15 +348,6 @@ main > section:last-of-type a:focus-visible,
   white-space: nowrap;
 }
 
-/* The shutter of the entrance: at rest it is parked outside the frame. */
-.portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--primary);
-  transform: translateX(101%);
-  pointer-events: none;
-}
 
 .mask {
   overflow: clip;
@@ -1265,6 +1149,40 @@ section > div > p + :is(h3, .project-head) {
   aspect-ratio: 4 / 3;
 }
 
+
+/* A project screenshot comes into focus as it enters the viewport. */
+.shot {
+  overflow: clip;
+  border-radius: .65rem;
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.demo:has(a):is(:hover, :focus-within) .shot {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes frame-in {
+      from { clip-path: inset(0 0 22% 0 round .65rem); translate: 0 1.5rem; }
+      to { clip-path: inset(0 round .65rem); translate: 0 0; }
+    }
+    .shot {
+      animation: frame-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .demo:focus-within .shot { animation: none; }
+  }
+  .shot img { transition: scale .52s cubic-bezier(.16, 1, .3, 1); }
+  .demo:has(a):is(:hover, :focus-within) .shot img { scale: 1.025; }
+}
+
+.build .fig {
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 17%, transparent) .75px, transparent .9px) center / 20px 20px;
+}
+h2, h3 { letter-spacing: -.035em; }
+.tile { border-radius: .45rem; }
+
 /* The demos are light pages: dimmed, they stop glaring on the dark ground. */
 @media (prefers-color-scheme: dark) {
   .shot img {
@@ -1439,14 +1357,6 @@ section > div > p + :is(h3, .project-head) {
     font-size: var(--fs-h4);
   }
 
-  .orbits {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    /* Wide layout: the rings are clear of the text column, which lies left of the portrait. */
-    mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.6) 50%);
-    -webkit-mask-image: linear-gradient(to left, #000 43%, rgb(0 0 0 / 0.6) 50%);
-  }
 
   .role {
     margin-top: 1rem;
@@ -1517,7 +1427,123 @@ section > div > p + :is(h3, .project-head) {
   }
 }
 
-/* Motion. Each rule starts from a state that is already readable; text never leaves full opacity. */
+/* The copy and the diagram share rows. The artwork gets its own column. */
+.topbar, .hero {
+  --primary: #0c1519;
+  --on-primary: #f5faf9;
+  --accent-on-ink: #72e6cf;
+}
+.topbar { box-shadow: inset 0 -1px #ffffff20; }
+.topbar a { text-decoration: none; }
+.topbar nav:last-child a { color: var(--accent-on-ink); }
+.hero {
+  background: radial-gradient(ellipse at 74% 32%, #123035 0%, transparent 46%), var(--primary);
+  padding-inline: var(--pad);
+}
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: clamp(2.25rem, 6vw, 4.5rem) 0 2.5rem;
+}
+.hero .intro { display: contents; }
+.identity, .hero .intro > * { grid-column: 1; min-width: 0; }
+.hero .identity { gap: clamp(1rem, 2vw, 1.5rem); flex-wrap: nowrap; }
+.hero .who { container-type: inline-size; }
+.hero h1 {
+  font-size: min(21.3cqi, 4.75rem);
+  line-height: .96;
+  letter-spacing: -.06em;
+}
+.hero .role {
+  font: 600 clamp(.8rem, 1.4vw, 1rem)/1.35 ui-monospace, monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent-on-ink);
+}
+.hero .headline { margin-top: 2rem; letter-spacing: -.035em; max-width: 24ch; }
+.hero .headline + .summary { max-width: 43ch; line-height: 1.5; }
+.hero .summary-tech { max-width: 90ch; }
+.hero .actions { margin-top: 1.5rem; gap: .625rem; }
+.hero .actions a {
+  font-size: .9375rem;
+  font-weight: 600;
+  padding-inline: 1rem;
+  border-radius: .5rem;
+  border-color: #ffffff52;
+  justify-content: center;
+  gap: .5rem;
+}
+.hero .actions li:first-child a {
+  background: var(--accent-on-ink);
+  color: var(--primary);
+  border-color: transparent;
+}
+.hero .actions a:hover { background: var(--on-primary); color: var(--primary); }
+.hero .actions a::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: currentColor;
+  mask: url("media/link.svg") center/contain;
+  transition: translate .25s var(--ease);
+}
+.hero .actions li:first-child a::before { mask-image: url("media/mail.svg"); }
+.hero .actions a:hover::before { translate: 1px -2px; }
+.hero .proof { margin-top: 2.75rem; }
+.hero .proof li { padding-top: 1.2rem; border-color: #ffffff38; }
+.hero .proof strong { letter-spacing: -.035em; font-size: clamp(1.3rem, 2.3vw, 1.65rem); }
+.hero .proof span { color: #dde6e7; }
+.hero .portrait { border-radius: .375rem; }
+.orbits {
+  grid-area: 2 / 1;
+  width: 32%;
+  justify-self: end;
+  margin-top: 2rem;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  background: url("media/knot.svg") center/90% no-repeat,
+    radial-gradient(circle, #80ebdd50 .65px, transparent .85px) center/18px 18px;
+  mask-image: radial-gradient(circle, black 64%, transparent 72%);
+}
+.orbits .o1 { stroke-width: 4; stroke-dasharray: 0 71.908; }
+.orbits .o3 {
+  --shift: -1464;
+  --period: 60s;
+  --warp: .12;
+  stroke-width: 1.6;
+  stroke-dasharray: 0 6.1;
+  opacity: .48;
+}
+.orbits .hb { display: none; stroke-linecap: butt; }
+.orbits .hb path { stroke: var(--accent-on-ink); vector-effect: non-scaling-stroke; }
+.orbits .hb circle { fill: currentColor; stroke: none; }
+@media (min-width: 56rem) {
+  :root { --bar: 4rem; }
+  .hero-copy { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); }
+  .hero .intro > :is(.proof, .summary-tech) { grid-column: 1 / -1; }
+  .orbits { grid-area: 1 / 2 / 5 / 3; width: 100%; margin-top: 0; }
+  .orbits .hb { display: inline; }
+}
+@media (max-width: 55.999rem) {
+  .hero .identity { flex-wrap: wrap; }
+  .hero .headline { grid-row: 2; max-width: 65%; font-size: clamp(1.35rem, 5.5vw, 2rem); line-height: 1.21; }
+  .hero .headline + .summary { max-width: 54ch; }
+  .hero .proof { margin-top: 1.8rem; }
+  .hero .actions a { padding-inline: .5rem; }
+}
+@media (max-width: 31rem) {
+  .hero h1 { font-size: 2.25rem; }
+  .hero .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero .actions li:first-child { grid-column: 1 / -1; }
+  .hero .actions a { width: 100%; }
+}
+@media (max-width: 374px) {
+  .hero h1 { font-size: 1.875rem; }
+}
+
 @media screen {
   .actions a {
     transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
@@ -1535,87 +1561,24 @@ section > div > p + :is(h3, .project-head) {
     }
   }
 
-  /* o1, o2 and o5 carry the hero boxes, so their dashes run in SMIL with the boxes (see the markup). */
-  .orbits :is(.o3, .o4, .o6) {
-    animation: orbit var(--period) linear infinite;
-  }
-
+  .orbits .o3 { animation: orbit var(--period) linear infinite; }
   @keyframes rise {
-    from {
-      transform: translateY(16px);
-    }
+    from { translate: 0 12px; }
   }
-
-  @keyframes rise-from-mask {
-    from {
-      transform: translateY(125%);
-    }
+  @keyframes typeset {
+    from { translate: 0 105%; }
   }
-
-  @keyframes develop {
-    from {
-      filter: grayscale(1);
-      scale: 1.06;
-    }
+  @keyframes expose {
+    from { clip-path: inset(0 100% 0 0); }
   }
-
-  @keyframes shutter {
-    from {
-      transform: translateX(0);
-    }
+  h1 { animation: typeset .75s var(--ease) both; }
+  .orbits, .role, .headline, .summary, .proof li, .actions li {
+    animation: rise .65s var(--ease) var(--delay, 0s) both;
   }
-
-  h1 {
-    animation: rise-from-mask 0.9s var(--ease) both;
-  }
-
-  .role,
-  .headline,
-  .summary,
-  .proof li,
-  .actions li {
-    animation: rise 0.7s var(--ease) calc(var(--step) * 70ms) both;
-  }
-
-  .role {
-    --step: 1;
-  }
-
-  .headline {
-    --step: 2;
-  }
-
-  .actions li:nth-child(1) {
-    --step: 3;
-  }
-
-  .actions li:nth-child(2) {
-    --step: 4;
-  }
-
-  .actions li:nth-child(3) {
-    --step: 5;
-  }
-
-  .proof li:nth-child(1) {
-    --step: 6;
-  }
-
-  .proof li:nth-child(2) {
-    --step: 7;
-  }
-
-  .proof li:nth-child(3) {
-    --step: 8;
-  }
-
-  .summary {
-    --step: 9;
-  }
-
-  .headline + .summary {
-    --step: 2.5;
-  }
+  .role, .headline { --delay: .08s; }
+  .summary, .actions li { --delay: .15s; }
+  .proof li, .summary-tech { --delay: .23s; }
+  .orbits { animation-duration: 1s; }
 
   .stack > div:nth-child(2) {
     --step: 1;
@@ -1633,12 +1596,12 @@ section > div > p + :is(h3, .project-head) {
     animation: rise 0.6s var(--ease) calc(var(--step, 0) * 80ms) both;
   }
 
-  .portrait img {
-    animation: develop 1.6s var(--ease) 0.15s both;
-  }
-
-  .portrait::after {
-    animation: shutter 0.9s var(--ease) 0.15s both;
+  .portrait img { animation: expose .72s var(--ease) both; }
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes ink { from { opacity: .75; } }
+    .hero :is(h1, .orbits, .role, .headline, .summary, .proof li, .actions li, .portrait img) {
+      animation: ink .18s ease-out;
+    }
   }
 
   @supports (animation-timeline: view()) {
@@ -1650,7 +1613,7 @@ section > div > p + :is(h3, .project-head) {
 
     @keyframes lift {
       from {
-        transform: translateY(1.5rem);
+        transform: translateY(14px);
       }
     }
 
@@ -1988,6 +1951,7 @@ section > div > p + :is(h3, .project-head) {
   /* Portrait lock: the corners fly in over 0.9 s, then the lock ticks and the scan sweeps again every 5 s. */
   @keyframes lock-fly {
     from {
+      opacity: 0;
       translate: var(--fly);
     }
   }
@@ -2005,7 +1969,7 @@ section > div > p + :is(h3, .project-head) {
 
   .lock > span {
     /* Ease in and out, not the site's expo-out: the flight stays visible instead of landing in the first 0.3 s. */
-    animation: lock-fly 0.9s cubic-bezier(0.45, 0, 0.2, 1) 0.15s both;
+    animation: lock-fly 0.9s cubic-bezier(0.45, 0, 0.55, 1) 0.15s both;
   }
 
   .lock {
@@ -2073,7 +2037,7 @@ section > div > p + :is(h3, .project-head) {
       }
     }
 
-    .orbits :is(.o3, .o4, .o6) {
+    .orbits .o3 {
       animation: orbit var(--period) linear infinite, orbit-warp linear both;
       animation-timeline: auto, scroll(root);
       animation-range: normal, 0 800px;

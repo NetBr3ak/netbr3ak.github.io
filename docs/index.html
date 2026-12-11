@@ -103,63 +103,22 @@
   </header>
   <main id="main" tabindex="-1">
     <div class="hero">
-      <svg class="orbits" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <ellipse class="o1" cx="580" cy="330" rx="230" ry="50" transform="rotate(-8 580 330)">
-          <animate attributeName="stroke-dashoffset" to="-973.2" dur="20s" repeatCount="indefinite"/>
-        </ellipse>
-        <ellipse class="o2" cx="580" cy="330" rx="400" ry="95" transform="rotate(-5 580 330)">
-          <animate attributeName="stroke-dashoffset" to="-1706.6" dur="40s" repeatCount="indefinite"/>
-        </ellipse>
-        <ellipse class="o3" cx="580" cy="330" rx="560" ry="150" transform="rotate(-11 580 330)"/>
-        <ellipse class="o4" cx="580" cy="330" rx="820" ry="220" transform="rotate(-3 580 330)"/>
-        <ellipse class="o5" cx="104" cy="330" rx="520" ry="210" transform="rotate(16 580 330)">
-          <animate attributeName="stroke-dashoffset" to="-2398.0" dur="90s" repeatCount="indefinite"/>
-        </ellipse>
-        <!-- Hero tracker: a box rides a dot of three orbits over arcs clear of the text from 56rem to 1440 px in both languages;
-             each arc is a whole number of dot gaps, phased to the dash animation, so a repeat lands on the next dot. The dashes of
-             these three rings run on the same SMIL clock as the boxes: a CSS animation starts 0.02 to 0.14 s apart from it per load.
-             Each bracket turns back by its ring's angle, so the boxes stand upright like a detector's; the dot marks the tracked object.
-             The acquire zoom starts at 1.3. The primary box is 48 units on o1, the ring that stays inside the screen; its 15-gap arc
-             keeps it, zoom included, at least 8 px off the text and 56 px inside the right edge at 900, 1024, 1152, 1280 and 1440 px
-             in both languages (measured). Every path of the .hb group stands upright. -->
-        <g class="hb" transform="rotate(-5 580 330)">
-          <g opacity="0">
-            <animateMotion path="M580 235A400 95 0 0 1 580 425A400 95 0 0 1 580 235" keyPoints="0.19228;0.29754" keyTimes="0;1" calcMode="linear" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
-            <g>
-              <animateTransform attributeName="transform" type="scale" values="1.3;1;1" keyTimes="0;.03;1" dur="4.2105s" begin="1.2s" repeatCount="indefinite"/>
-              <g transform="rotate(5)"><path d="M-11-4V-11H-4M4-11H11V-4M11 4V11H4M-4 11H-11V4"/></g>
-            </g>
-            <circle r="2.5"/>
-          </g>
-        </g>
-        <g class="hb hb-main" transform="rotate(-8 580 330)">
-          <g opacity="0">
-            <animateMotion path="M580 280A230 50 0 0 1 580 380A230 50 0 0 1 580 280" keyPoints="0.13682;0.30727" keyTimes="0;1" calcMode="linear" dur="3.4091s" begin="1.6s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="3.4091s" begin="1.6s" repeatCount="indefinite"/>
-            <g>
-              <animateTransform attributeName="transform" type="scale" values="1.3;1;1" keyTimes="0;.03;1" dur="3.4091s" begin="1.6s" repeatCount="indefinite"/>
-              <g transform="rotate(8)"><path d="M-24-9V-24H-9M9-24H24V-9M24 9V24H9M-9 24H-24V9"/></g>
-            </g>
-            <circle r="2.5"/>
-          </g>
-        </g>
-        <g class="hb" transform="rotate(16 580 330)">
-          <g opacity="0">
-            <animateMotion path="M104 120A520 210 0 0 1 104 540A520 210 0 0 1 104 120" keyPoints="0.00554;0.03054" keyTimes="0;1" calcMode="linear" dur="2.25s" begin="2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.92;1" dur="2.25s" begin="2s" repeatCount="indefinite"/>
-            <g>
-              <animateTransform attributeName="transform" type="scale" values="1.3;1;1" keyTimes="0;.03;1" dur="2.25s" begin="2s" repeatCount="indefinite"/>
-              <g transform="rotate(-16)"><path d="M-11-4V-11H-4M4-11H11V-4M11 4V11H4M-4 11H-11V4"/></g>
-            </g>
-            <circle r="2.5"/>
-          </g>
-        </g>
-      </svg>
-      <svg class="orbits orbits-top" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
-        <ellipse class="o6" cx="250" cy="120" rx="230" ry="46" transform="rotate(-14 250 120)"/>
-      </svg>
       <div class="hero-copy">
+        <svg class="orbits" viewBox="0 0 500 500" aria-hidden="true" focusable="false">
+          <ellipse class="o3" cx="250" cy="250" rx="233" ry="233"/>
+          <ellipse class="o1" cx="250" cy="250" rx="206" ry="206" transform="rotate(-52 250 250)">
+            <animate attributeName="stroke-dashoffset" to="-1294.34" dur="32s" repeatCount="indefinite"/>
+          </ellipse>
+          <g class="hb hb-main" transform="rotate(-52 250 250)">
+            <g>
+              <animateMotion path="M456 250a206 206 0 1 1-412 0a206 206 0 1 1 412 0" dur="32s" repeatCount="indefinite"/>
+              <g transform="rotate(52)">
+                <path d="M-31-18V-31H-18M18-31H31V-18M31 18V31H18M-18 31H-31V18"/>
+                <circle r="3"/>
+              </g>
+            </g>
+          </g>
+        </svg>
         <div class="identity">
           <div class="lock-host">
             <div class="portrait">

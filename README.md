@@ -3,6 +3,8 @@
 The personal profile page of Szymon Jędryczko, in English (`docs/index.html`) and Polish (`docs/pl/index.html`).
 Static HTML with one shared stylesheet: no build step, no JavaScript, no font files and no requests to other sites. The motion is CSS and SVG animation, no JavaScript (entrance, scroll-driven rules, the photo tracker and a reading progress bar inside `@supports (animation-timeline: view())`, SVG `<animate>` for the hero tracker boxes); motion also runs when the system asks for reduced motion (owner rule, 2026-11-30), on every device and width.
 
+Regenerate the hero trefoil with `python3 checks/knot.py > docs/media/knot.svg`. The two language pages share this drawing. The orbit marker follows a separate SVG path, synchronized to the dotted ring. With reduced motion the engraving stays still and the opening text fades in.
+
 Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
 
