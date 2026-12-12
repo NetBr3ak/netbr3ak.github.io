@@ -956,7 +956,8 @@ li::marker {
 }
 
 .build .fig {
-  max-width: 28rem;
+  width: min(100%, 28rem);
+  justify-self: center;
   margin-block: 0.75rem 1rem;
 }
 
@@ -967,17 +968,19 @@ li::marker {
 
   .build .pin {
     grid-template-columns: minmax(0, 1fr) 21rem;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: minmax(auto, 2fr) minmax(auto, 3fr);
     grid-template-areas: "head fig" "text fig";
     column-gap: 2rem;
   }
 
   .build h3 {
     grid-area: head;
+    align-self: end;
   }
 
   .build p {
     grid-area: text;
+    align-self: start;
   }
 
   .build .fig {
@@ -1417,7 +1420,7 @@ h2, h3 { letter-spacing: -.035em; }
   }
 
   .build .fig {
-    max-width: none;
+    width: 100%;
   }
 
   h2 {
@@ -1812,16 +1815,11 @@ h2, h3 { letter-spacing: -.035em; }
         display: block;
         block-size: 2px;
         margin-block-start: 0.35rem;
-        background: currentColor;
+        background: var(--accent);
         transform-origin: left;
         animation: draw linear both;
         animation-timeline: --build;
         animation-range: cover 65svh cover 105svh;
-      }
-
-      /* The local drawing finishes before the rest of the 4.3 s build, so its title rule stops with it. */
-      .build .pin:has(.fig-local) h3::after {
-        animation-range: cover 65svh cover calc(65svh + 40svh * 2.9 / 4.3);
       }
 
       @media (min-width: 48rem) {
@@ -1831,7 +1829,7 @@ h2, h3 { letter-spacing: -.035em; }
 
         /* The pin is 16 to 19rem tall here, so this centres it within about 1rem. */
         .build .pin {
-          top: calc(50svh - 9rem);
+          top: max(var(--bar), 50svh - 9rem);
           min-block-size: 0;
           align-content: normal;
         }
@@ -1840,16 +1838,12 @@ h2, h3 { letter-spacing: -.035em; }
         .build .pin h3::after {
           animation-range: cover 40svh cover 100svh;
         }
-
-        .build .pin:has(.fig-local) h3::after {
-          animation-range: cover 40svh cover calc(40svh + 60svh * 2.9 / 4.3);
-        }
       }
 
       /* From 56rem the pin is about 22.5rem tall (30rem figure), so the same centring takes 11.25rem. */
       @media (min-width: 56rem) {
         .build .pin {
-          top: calc(50svh - 11.25rem);
+          top: max(var(--bar), 50svh - 11.25rem);
         }
       }
     }
@@ -2164,141 +2158,126 @@ h2, h3 { letter-spacing: -.035em; }
 /* Figures in "What I build": CSS-only loops of 11 s; the base styles are the finished frame, which a browser without animation shows. */
 .fig { margin: 0; color: inherit; }
 .fig svg { display: block; width: 100%; height: auto; overflow: visible; }
-/* rag */
-.fig-rag { --m: color-mix(in srgb, currentColor 35%, transparent); }
-.fig-rag svg { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
-.fig-rag svg * { vector-effect: non-scaling-stroke; }
-.fig-rag text { fill: currentColor; stroke: none; font: inherit; font-size: 15px; }
-.fig-rag .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.fig-rag .mu { stroke: var(--m); }
-.fig-rag .fm { fill: var(--m); stroke: none; }
-.fig-rag .fs { fill: currentColor; stroke: none; }
-.fig-rag .cp { fill: var(--accent); stroke: none; }
-.fig-rag .ct { fill: var(--bg); }
-.fig-rag .q, .fig-rag .nr, .fig-rag .kw, .fig-rag .al, .fig-rag .cp, .fig-rag .ct { transform-box: fill-box; transform-origin: center; }
-.fig-rag .kw, .fig-rag .al { transform-origin: left center; }
-.fig-rag [class] { animation-duration: 11s; animation-timing-function: cubic-bezier(.16,1,.3,1); animation-iteration-count: infinite; }
-.fig-rag .dat,.fig-rag .d1,.fig-rag .d2,.fig-rag .d3,.fig-rag .d4,.fig-rag .d5 { animation-timing-function: linear; }
-.fig-rag .dat{animation-name:rag-dat}.fig-rag .pr{animation-name:rag-pr}.fig-rag .pt{animation-name:rag-pt}.fig-rag .d1{animation-name:rag-d1}.fig-rag .ll{animation-name:rag-ll}.fig-rag .q{animation-name:rag-q}.fig-rag .nr{animation-name:rag-nr}.fig-rag .d2{animation-name:rag-d2}.fig-rag .kw{animation-name:rag-kw}.fig-rag .d3{animation-name:rag-d3}.fig-rag .rr{animation-name:rag-rr}.fig-rag .rt{animation-name:rag-rt}.fig-rag .d4{animation-name:rag-d4}.fig-rag .rl{animation-name:rag-rl}.fig-rag .wn{animation-name:rag-wn}.fig-rag .d5{animation-name:rag-d5}.fig-rag .ab{animation-name:rag-ab}.fig-rag .al{animation-name:rag-al}.fig-rag .cp{animation-name:rag-cp}.fig-rag .ct{animation-name:rag-cp}.fig-rag .ra{animation-name:rag-ra}.fig-rag .rb{animation-name:rag-rb}.fig-rag .rc{animation-name:rag-rc}.fig-rag .rd{animation-name:rag-rd}
-@keyframes rag-pr{0%,0%{opacity:0}2.73%,100%{opacity:1}}
-@keyframes rag-pt{0%,0.91%{clip-path:inset(0 100% 0 0)}5%,100%{clip-path:inset(0)}}
-@keyframes rag-d1{0%,4.09%{clip-path:inset(0 -3px 100% -3px)}7.73%,100%{clip-path:inset(0 -3px 0 -3px)}}
-@keyframes rag-ll{0%,7.27%{clip-path:inset(0 100% 0 0)}10.45%,100%{clip-path:inset(0)}}
-@keyframes rag-q{0%,7.27%{scale:0}10.45%,100%{scale:1}}
-@keyframes rag-nr{0%,9.55%{scale:0}12.27%,100%{scale:1}}
-@keyframes rag-d2{0%,10.45%{clip-path:inset(-3px 100% -3px 0)}13.64%,100%{clip-path:inset(-3px 0 -3px 0)}}
-@keyframes rag-kw{0%,9.55%{scale:0 1}13.64%,100%{scale:1 1}}
-@keyframes rag-d3{0%,14.09%{clip-path:inset(0 -3px 100% -3px)}17.73%,100%{clip-path:inset(0 -3px 0 -3px)}}
-@keyframes rag-rr{0%,16.82%{opacity:0}19.09%,100%{opacity:1}}
-@keyframes rag-rt{0%,17.27%{clip-path:inset(0 100% 0 0)}20%,100%{clip-path:inset(0)}}
-@keyframes rag-d4{0%,19.09%{clip-path:inset(0 -3px 100% -3px)}21.36%,100%{clip-path:inset(0 -3px 0 -3px)}}
-@keyframes rag-rl{0%,25.91%{clip-path:inset(0 100% 0 0)}28.18%,100%{clip-path:inset(0)}}
-@keyframes rag-wn{0%,30.45%{opacity:0}32.27%,100%{opacity:1}}
-@keyframes rag-d5{0%,30.91%{clip-path:inset(-3px 100% -3px 0)}33.18%,100%{clip-path:inset(-3px 0 -3px 0)}}
-@keyframes rag-ab{0%,32.27%{opacity:0}34.09%,100%{opacity:1}}
-@keyframes rag-al{0%,32.73%{scale:0 1}35.91%,100%{scale:1 1}}
-@keyframes rag-cp{0%,35.91%{opacity:0;scale:0.6}39.09%,100%{opacity:1;scale:1}}
-@keyframes rag-rb{0%,20.91%{opacity:0;translate:-14px -22px}23.64%{opacity:1;translate:0 -22px}27.27%{opacity:1;translate:0 -22px;animation-timing-function:cubic-bezier(.33,1,.68,1)}30.91%,100%{opacity:1;translate:0 0}}
-@keyframes rag-rc{0%,21.45%{opacity:0;translate:-14px -22px}24.18%{opacity:1;translate:0 -22px}27.27%{opacity:1;translate:0 -22px;animation-timing-function:cubic-bezier(.33,1,.68,1)}30.91%,100%{opacity:1;translate:0 0}}
-@keyframes rag-ra{0%,22%{opacity:0;translate:-14px 44px}24.73%{opacity:1;translate:0 44px}27.27%{opacity:1;translate:0 44px;animation-timing-function:cubic-bezier(.33,1,.68,1)}30.91%,100%{opacity:1;translate:0 0}}
-@keyframes rag-rd{0%,22.55%{opacity:0;translate:-14px 0px}25.27%,100%{opacity:1;translate:0 0px}}
-@keyframes rag-dat{0%,92.73%{opacity:1}98.18%,100%{opacity:0}}
+/* Each drawing reaches its complete, unanimated state at 4.3s (39% of the fallback loop). */
+.fig svg {
+  --sheet: var(--bg);
+  --line: color-mix(in srgb, currentColor 32%, transparent);
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+  text-anchor: middle;
+}
+.fig text {
+  fill: currentColor;
+  stroke: none;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.fig .code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: -.04em;
+}
+.fig .guide { stroke: var(--line); }
+.fig .shade { stroke: none; fill: var(--line); }
+.fig .nodes { stroke-width: 6; }
+.fig .carbon { fill: currentColor; }
+.fig .paper { fill: var(--sheet); }
+.fig .tint { fill: color-mix(in srgb, var(--accent) 15%, var(--sheet)); }
+.fig .signal { stroke: var(--accent); stroke-width: 2; }
+.fig .solid, .fig .correct { fill: var(--accent); stroke: var(--accent); }
+.fig .etch { stroke: var(--sheet); }
+.fig .reverse, .fig .correct text { fill: var(--sheet); }
 
-.fig-vision{--dim:color-mix(in srgb,currentColor 35%,transparent);--ez:cubic-bezier(.16,1,.3,1)}
-.fig-vision svg :is(path,rect){fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.fig-vision .dim{stroke:var(--dim)}
-.fig-vision .trail{stroke-width:3;stroke-dasharray:.1 7;clip-path:inset(0 0 49% 0)}
-.fig-vision .box{stroke-dasharray:5 4;transform-box:fill-box;transform-origin:center}
-.fig-vision .chip{transform-box:fill-box;transform-origin:center}
-.fig-vision .ind{stroke:var(--accent);stroke-width:2}
-.fig-vision text{fill:currentColor;font:inherit;font-size:15px}
-.fig-vision .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.fig-vision .veh,.fig-vision .top,.fig-vision .bot{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:linear}
-.fig-vision .v1{animation-name:fv-m1,fv-f}.fig-vision .v2{animation-name:fv-m2,fv-f}
-.fig-vision .top1{animation-name:fv-a1}.fig-vision .top2{animation-name:fv-a2}
-.fig-vision .bot1{animation-name:fv-q1}.fig-vision .bot2{animation-name:fv-q2}
-.fig-vision .box,.fig-vision .conf,.fig-vision .id,.fig-vision .chip,.fig-vision .cls,.fig-vision .ind,.fig-vision .trail{animation-duration:11s;animation-iteration-count:infinite;animation-timing-function:var(--ez)}
-.fig-vision .box{animation-name:fv-b}.fig-vision .conf{animation-name:fv-c}.fig-vision .id{animation-name:fv-i}
-.fig-vision .chip{animation-name:fv-ch}.fig-vision .cls{animation-name:fv-ct}
-.fig-vision .ind{animation-name:fv-n}
-.fig-vision .trail{animation-name:fv-t;animation-timing-function:linear}
-@keyframes fv-m1{0%{transform:translate(165.5px,133px) scale(.360);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(112.7px,229.4px) scale(.911);animation-timing-function:linear}100%{transform:translate(103.4px,246.4px) scale(1.008)}}
-@keyframes fv-a1{0%{transform:translate(165.5px,103.2px);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(112.7px,163.3px);animation-timing-function:linear}100%{transform:translate(103.4px,173.9px)}}
-@keyframes fv-q1{0%{transform:translate(165.5px,139px);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(112.7px,235.4px);animation-timing-function:linear}100%{transform:translate(103.4px,252.4px)}}
-@keyframes fv-m2{0%{transform:translate(248.3px,158.2px) scale(.420);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(269.8px,197.5px) scale(.607);animation-timing-function:linear}100%{transform:translate(273.6px,204.4px) scale(.640)}}
-@keyframes fv-a2{0%{transform:translate(248.3px,111.9px);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(269.8px,133.2px);animation-timing-function:linear}100%{transform:translate(273.6px,137px)}}
-@keyframes fv-q2{0%{transform:translate(248.3px,164.2px);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{transform:translate(269.8px,203.5px);animation-timing-function:linear}100%{transform:translate(273.6px,210.4px)}}
-@keyframes fv-f{0%{opacity:0}3%,93.3%{opacity:1}100%{opacity:0}}
-@keyframes fv-b{0%,2.73%{opacity:0;transform:scale(1.3)}5.45%,100%{opacity:1;transform:scale(1)}}
-@keyframes fv-c{0%,5%{opacity:0}7.73%,93.3%{opacity:1}100%{opacity:0}}
-@keyframes fv-i{0%,10.91%{opacity:0}13.64%,93.3%{opacity:1}100%{opacity:0}}
-@keyframes fv-ct{0%,19.55%{opacity:0}22.27%,93.3%{opacity:1}100%{opacity:0}}
-@keyframes fv-ch{0%,19.09%{opacity:0;transform:scale(.6)}21.82%,93.3%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@keyframes fv-n{0%{transform:translateX(-266px);opacity:0}3%{opacity:1}10.91%{transform:translateX(-266px)}12.27%,19.09%{transform:translateX(-133px)}20.45%{transform:none}93.3%{transform:none;opacity:1}100%{transform:none;opacity:0}}
-@keyframes fv-t{0%,11.82%{opacity:0;clip-path:inset(0 0 100% 0)}11.83%{opacity:1;clip-path:inset(0 0 68% 0);animation-timing-function:cubic-bezier(.33,1,.68,1)}40%{clip-path:inset(0 0 49% 0);animation-timing-function:linear}93.3%{opacity:1;clip-path:inset(0 0 36% 0)}100%{opacity:0;clip-path:inset(0 0 34% 0)}}
+.fig :where([class], .serial > g) {
+  animation-duration: 11s;
+  animation-timing-function: cubic-bezier(.3, 0, .2, 1);
+  animation-iteration-count: infinite;
+}
+/* Both batches, including the corrected token, finish before the serial row. */
+.fig .serial > g:first-child { animation-name: frame-a; }
+.fig .acquire, .fig .batch-one, .fig .serial > g:nth-child(2) { animation-name: frame-b; }
+.fig .identify, .fig .checked { animation-name: frame-c; }
+.fig .match, .fig .batch-two, .fig .serial > g:nth-child(3) { animation-name: frame-d; }
+.fig .fusion, .fig .strike, .fig .serial > g:nth-child(4) { animation-name: frame-e; }
+.fig .ranking, .fig .serial > g:nth-child(5) { animation-name: frame-f; }
+.fig .verify, .fig .serial > g:nth-child(6) { animation-name: frame-g; }
+.fig .classify, .fig .serial > g:nth-child(7) { animation-name: frame-h; }
+.fig .result, .fig .serial > g:last-child { animation-name: frame-i; }
+@keyframes frame-a { 0%, 100% { opacity: 0; } 3%, 94% { opacity: 1; } }
+@keyframes frame-b { 0%,  4%, 100% { opacity: 0; }  7%, 94% { opacity: 1; } }
+@keyframes frame-c { 0%,  8%, 100% { opacity: 0; } 11%, 94% { opacity: 1; } }
+@keyframes frame-d { 0%, 12%, 100% { opacity: 0; } 15%, 94% { opacity: 1; } }
+@keyframes frame-e { 0%, 16%, 100% { opacity: 0; } 19%, 94% { opacity: 1; } }
+@keyframes frame-f { 0%, 20%, 100% { opacity: 0; } 23%, 94% { opacity: 1; } }
+@keyframes frame-g { 0%, 24%, 100% { opacity: 0; } 27%, 94% { opacity: 1; } }
+@keyframes frame-h { 0%, 31%, 100% { opacity: 0; } 34%, 94% { opacity: 1; } }
+@keyframes frame-i { 0%, 35%, 100% { opacity: 0; } 39%, 94% { opacity: 1; } }
 
-.fig-local rect,.fig-local line{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.fig-local text{fill:currentColor;font:inherit;font-size:15px}
-.fig-local .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.fig-local .rule{stroke:color-mix(in srgb,currentColor 35%,transparent)}
-.fig-local .ok{fill:color-mix(in srgb,currentColor 14%,transparent)}
-.fig-local .dr{stroke-dasharray:4 3}
-.fig-local .pc{transform:translateY(-30px)}
-.fig-local .d1,.fig-local .d2{opacity:0}
-.fig-local .dat *{animation-duration:11s;animation-timing-function:cubic-bezier(.16,1,.3,1);animation-iteration-count:infinite}
-.fig-local .dat{animation-duration:11s;animation-iteration-count:infinite}
-.fig-local .a0{animation-name:lc-a0}
-.fig-local .a1{animation-name:lc-a1}
-.fig-local .a2{animation-name:lc-a2}
-.fig-local .a3{animation-name:lc-a3}
-.fig-local .a4{animation-name:lc-a4}
-.fig-local .a5{animation-name:lc-a5}
-.fig-local .a6{animation-name:lc-a6}
-.fig-local .a7{animation-name:lc-a7}
-.fig-local .g1{animation-name:lc-g1}
-.fig-local .dat{animation-name:lc-dat;animation-timing-function:linear}
-.fig-local .v1{animation-name:lc-v1}
-.fig-local:lang(pl) .v1{animation-name:lc-v1-pl}
-.fig-local .d1{animation-name:lc-d1}
-.fig-local:lang(pl) .d1{animation-name:lc-d1-pl}
-.fig-local .g2{animation-name:lc-g2}
-.fig-local:lang(pl) .g2{animation-name:lc-g2-pl}
-.fig-local .v2{animation-name:lc-v2}
-.fig-local:lang(pl) .v2{animation-name:lc-v2-pl}
-.fig-local .d2{animation-name:lc-d2}
-.fig-local:lang(pl) .d2{animation-name:lc-d2-pl}
-.fig-local .sk{animation-name:lc-sk}
-.fig-local:lang(pl) .sk{animation-name:lc-sk-pl}
-.fig-local .pc{animation-name:lc-pc}
-.fig-local:lang(pl) .pc{animation-name:lc-pc-pl}
-.fig-local .pu{animation-name:lc-pu}
-.fig-local:lang(pl) .pu{animation-name:lc-pu-pl}
-@keyframes lc-a0{0%,3.64%{clip-path:inset(0 100% 0 0)}4.73%,100%{clip-path:inset(0)}}
-@keyframes lc-a1{0%,6.73%{clip-path:inset(0 100% 0 0)}7.82%,100%{clip-path:inset(0)}}
-@keyframes lc-a2{0%,9.82%{clip-path:inset(0 100% 0 0)}10.91%,100%{clip-path:inset(0)}}
-@keyframes lc-a3{0%,12.91%{clip-path:inset(0 100% 0 0)}14%,100%{clip-path:inset(0)}}
-@keyframes lc-a4{0%,16%{clip-path:inset(0 100% 0 0)}17.09%,100%{clip-path:inset(0)}}
-@keyframes lc-a5{0%,19.09%{clip-path:inset(0 100% 0 0)}20.18%,100%{clip-path:inset(0)}}
-@keyframes lc-a6{0%,22.18%{clip-path:inset(0 100% 0 0)}23.27%,100%{clip-path:inset(0)}}
-@keyframes lc-a7{0%,25.27%{clip-path:inset(0 100% 0 0)}26.36%,100%{clip-path:inset(0)}}
-@keyframes lc-g1{0%,3.64%{clip-path:inset(0 100% 0 0)}5%,100%{clip-path:inset(0)}}
-@keyframes lc-v1{0%,7.27%{opacity:0}8.64%,100%{opacity:1}}
-@keyframes lc-d1{0%,7.27%{opacity:1}8.64%,100%{opacity:0}}
-@keyframes lc-g2{0%,9.09%{clip-path:inset(0 100% 0 0)}10.45%,100%{clip-path:inset(0)}}
-@keyframes lc-v2{0%,12.27%{opacity:0}13.64%,100%{opacity:1}}
-@keyframes lc-d2{0%,12.27%{opacity:1}13.64%,100%{opacity:0}}
-@keyframes lc-sk{0%,12.27%{clip-path:inset(0 100% 0 0)}13.64%,100%{clip-path:inset(0)}}
-@keyframes lc-pc{0%,9.09%{clip-path:inset(0 100% 0 0);transform:none}10.45%{clip-path:inset(0);transform:none}13.64%{clip-path:inset(0);transform:none;animation-timing-function:cubic-bezier(.33,1,.68,1)}15.91%,100%{clip-path:inset(0);transform:translateY(-30px)}}
-@keyframes lc-pu{0%,14.55%{opacity:0;translate:0 -8px}15.91%,100%{opacity:1;translate:0 0}}
-@keyframes lc-v1-pl{0%,7.73%{opacity:0}9.09%,100%{opacity:1}}
-@keyframes lc-d1-pl{0%,7.73%{opacity:1}9.09%,100%{opacity:0}}
-@keyframes lc-g2-pl{0%,10%{clip-path:inset(0 100% 0 0)}11.36%,100%{clip-path:inset(0)}}
-@keyframes lc-v2-pl{0%,14.09%{opacity:0}15.45%,100%{opacity:1}}
-@keyframes lc-d2-pl{0%,14.09%{opacity:1}15.45%,100%{opacity:0}}
-@keyframes lc-sk-pl{0%,14.09%{clip-path:inset(0 100% 0 0)}15.45%,100%{clip-path:inset(0)}}
-@keyframes lc-pc-pl{0%,10%{clip-path:inset(0 100% 0 0);transform:none}11.36%{clip-path:inset(0);transform:none}15.45%{clip-path:inset(0);transform:none;animation-timing-function:cubic-bezier(.33,1,.68,1)}17.73%,100%{clip-path:inset(0);transform:translateY(-30px)}}
-@keyframes lc-pu-pl{0%,16.55%{opacity:0;translate:0 -8px}17.91%,100%{opacity:1;translate:0 0}}
-@keyframes lc-dat{0%,92.73%{opacity:1}98.18%,100%{opacity:0}}
+.fig .reject { translate: 0 48px; animation-name: frame-d; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Split the query into two searches, merge their hits and move the best passage to the top. */
+  .fig .branch { animation-name: split-query; }
+  .fig .field { animation-name: turn-field; }
+  .fig .layers { animation-name: spread-paper; --lift: 10px; }
+  .fig .top-sheet { animation-name: spread-paper; --lift: 20px; }
+  .fig .merge { animation-name: merge-hits; }
+  .fig .winner { animation-name: reorder; --shift: 38px; }
+  .fig .lower { animation-name: reorder; --shift: -19px; }
+  .fig .cite { animation-name: cite; }
+  @keyframes split-query {
+    0%, 2%, 100% { clip-path: inset(-3px 50%); }
+    7%, 94% { clip-path: inset(-3px); }
+  }
+  @keyframes turn-field {
+    0%, 3%, 100% { rotate: 45deg; }
+    13%, 94% { rotate: 0deg; }
+  }
+  @keyframes spread-paper {
+    0%, 3%, 100% { translate: 0 var(--lift); }
+    12%, 94% { translate: none; }
+  }
+  @keyframes merge-hits {
+    0%, 13%, 100% { clip-path: inset(-3px -3px 100%); }
+    18%, 94% { clip-path: inset(-3px); }
+  }
+  @keyframes reorder {
+    0%, 24%, 100% { translate: 0 var(--shift); }
+    30%, 94% { translate: none; }
+  }
+  @keyframes cite {
+    0%, 29%, 100% { clip-path: inset(-3px 100% -3px -3px); }
+    35%, 94% { clip-path: inset(-3px); }
+  }
+
+  /* Detection precedes movement. Both IDs follow their vehicles until classification. */
+  .fig .car { --drive: 72px -36px; animation-name: drive; }
+  .fig .van { --drive: 32px -16px; animation-name: drive; }
+  .fig .phase { animation-name: track-phase; }
+  @keyframes drive {
+    0%, 8%, 100% { translate: var(--drive); }
+    31%, 94% { translate: none; }
+  }
+  @keyframes track-phase {
+    0%, 8%, 100% { translate: -262px; }
+    11%, 30% { translate: -131px; }
+    33%, 94% { translate: none; }
+  }
+
+  /* The rejected draft leaves its slot before the corrected token arrives. */
+  .fig .die { animation-name: seat-die; }
+  .fig .reject { animation-name: frame-d, reject-token; }
+  @keyframes seat-die {
+    0%, 100% { translate: 0 -12px; }
+    6%, 94% { translate: none; }
+  }
+  @keyframes reject-token {
+    0%, 19%, 100% { translate: none; }
+    24%, 94% { translate: 0 48px; }
+  }
+}
 
 /* Row glyphs for Projects and open source: 64-unit square drawings inside a square tile.
    Decorative (the tile is aria-hidden; the row text carries every fact) and language-neutral (no <text>, no <title>),

@@ -8,6 +8,10 @@ Regenerate the hero trefoil with `python3 checks/knot.py > docs/media/knot.svg`.
 Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
 
+## What I build
+
+Each language page contains three hand-drawn SVGs. A point cloud and a document stack feed a ranked citation. Vehicle labels stay attached to their boxes as the vehicles move. A processor compares serial and speculative decoding, moving the rejected draft below its replacement. All three scenes use the first 4.3 seconds of the same 11 second CSS cycle. The heading rule follows the drawing on browsers with scroll timelines. Reduced motion keeps the objects in place and fades in the results.
+
 ## Files
 
 | File | Purpose |
