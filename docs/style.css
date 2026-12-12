@@ -181,8 +181,7 @@ main > section:last-of-type a:not(.actions a):hover {
   }
 }
 
-/* Phones: smaller links and gaps, so every section link fits its row and none is cut at the edge (PL 272 px in 286 at 375).
-   Under 22rem the first link goes: What I build follows the hero directly (PL 203 px in 235 at 320). */
+/* Keep all four section links in reach on narrow phones. Enlarged text can still scroll inside the row. */
 @media (max-width: 26rem) {
   .topbar {
     gap: 0.5rem;
@@ -194,9 +193,26 @@ main > section:last-of-type a:not(.actions a):hover {
   }
 }
 
-@media (max-width: 22rem) {
-  .topbar .sections li:first-child {
-    display: none;
+@media (width < 375px) {
+  .topbar {
+    font-size: .8125rem;
+    padding-inline: 2vw;
+    gap: .375rem;
+  }
+
+  .topbar .sections ul {
+    gap: .375rem;
+  }
+}
+
+@media (width < 345px) {
+  .topbar {
+    font-size: .78125rem;
+    gap: .25rem;
+  }
+
+  .topbar .sections ul {
+    gap: .25rem;
   }
 }
 
@@ -850,7 +866,7 @@ main {
   scale: 1.15;
 }
 
-.topbar a::after {
+.topbar nav a[href]::after {
   inset: 4px 0;
   scale: 1;
 }
@@ -1559,9 +1575,7 @@ h2, h3 { letter-spacing: -.035em; }
 @supports (timeline-scope: --chapters) and (animation-timeline: view()) {
   body { timeline-scope: --systems, --jobs, --demos, --reach; }
   section[aria-labelledby="build"] { view-timeline-name: --systems; }
-  section[aria-labelledby="experience"] { view-timeline-name: --jobs; }
   section[aria-labelledby="after-hours"] { view-timeline-name: --demos; }
-  section[aria-labelledby="contact"] { view-timeline-name: --reach; }
   @keyframes chapter {
     0% { scale: 0 1; }
     100% { scale: 1 1; }
@@ -1569,13 +1583,21 @@ h2, h3 { letter-spacing: -.035em; }
   .topbar .sections a::before {
     animation: chapter linear;
     animation-timeline: var(--chapter);
-    animation-range: entry-crossing 63% exit-crossing 63%;
+    animation-range: entry 63% exit 63%;
   }
   .topbar a[href="#build"] { --chapter: --systems; }
   .topbar a[href="#experience"] { --chapter: --jobs; }
   .topbar a[href="#after-hours"] { --chapter: --demos; }
   .topbar a[href="#contact"] { --chapter: --reach; }
-  .topbar .sections a[href="#contact"]::before { animation-range: entry-crossing 0% entry-crossing 30%; animation-fill-mode: both; }
+  .topbar .sections a[href="#contact"]::before { animation-range: entry 0% entry 90%; animation-fill-mode: both; }
+}
+@supports not ((timeline-scope: --chapters) and (animation-timeline: view())) {
+  body:has(#build:target) .topbar a[href="#build"]::before,
+  body:has(#experience:target) .topbar a[href="#experience"]::before,
+  body:has(#after-hours:target) .topbar a[href="#after-hours"]::before,
+  body:has(#contact:target) .topbar a[href="#contact"]::before {
+    scale: 1 1;
+  }
 }
 .topbar .sections a:hover::before,
 .topbar .sections a:focus-visible::before { animation: none; scale: 1 1; }
@@ -1972,6 +1994,11 @@ h2, h3 { letter-spacing: -.035em; }
       view-timeline: --tile block;
     }
 
+    /* The nav and photo share this section. A later view-timeline shorthand would replace the nav timeline. */
+    main > section[aria-labelledby="experience"] {
+      view-timeline-name: --tile, --jobs;
+    }
+
     .tile-move {
       animation: tile-drift linear both;
       animation-timeline: --tile;
@@ -1994,8 +2021,12 @@ h2, h3 { letter-spacing: -.035em; }
       }
     }
 
-    :is(#stack, #research, .build .fig, main > section:last-of-type) {
+    :is(#stack, #research, .build .fig) {
       view-timeline: --target block;
+    }
+
+    main > section:last-of-type {
+      view-timeline-name: --target, --reach;
     }
 
     :is(#stack, #research, .build .fig, main > section:last-of-type .text-link[href^="mailto:"])::before {
