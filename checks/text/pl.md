@@ -72,13 +72,13 @@ W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na
 - [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) diagnoza w zgłoszeniu
   Wskazałem, które zmiany w zapytaniu unieważniają pamięć podręczną promptów w Amazon Bedrock. Przyjęta poprawka innego autora sortuje narzędzia po nazwie.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
-  Zamienia imiona, adresy e-mail, numery, klucze API i hasła na etykiety, zanim wkleisz tekst do czatbota, a potem wstawia prawdziwe wartości z powrotem do odpowiedzi. Model AI działa w przeglądarce i tekst nie opuszcza karty.
+  Przed wysłaniem tekstu do czatbota zamień imiona, adresy e-mail i klucze API na etykiety. Wklej odpowiedź, żeby przywrócić oryginalne wartości. Model działa w przeglądarce.
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
-  Silnik w Ruście liczy orbity satelitów na karcie graficznej przez WebGPU i rysuje w przeglądarce około 29 400 prawdziwych obiektów z katalogu CelesTrak.
+  Wybierz satelitę i zobacz jego orbitę. Silnik w Ruście wykorzystuje WebGPU do obliczania położenia około 29 400 obiektów z katalogu CelesTrak.
 - [Helio](https://helio.tenzanlogic.com/helio/pl/) 2026
-  Porównuje odczyty falowników i wykrywa przestoje w instalacji fotowoltaicznej. Szacuje, o ile spadła wtedy produkcja energii i ile to kosztowało.
+  Który falownik przestał działać i na jak długo? Raport porównuje odczyty z instalacji fotowoltaicznej i szacuje koszt utraconej energii.
 - [Millwright](https://tenzanlogic.com/millwright/) 2025
-  Symulator hali produkcyjnej w przeglądarce. Osiem maszyn przyjmuje zlecenia, psuje się i wraca do pracy, a algorytm planowania przydziela kolejne zlecenia. Pulpity liczą wskaźnik OEE.
+  Zobacz, jak awaria jednej z ośmiu maszyn zmienia plan produkcji. Symulator przydziela zlecenia i pokazuje, jak przestoje wpływają na efektywność maszyn (OEE).
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   Czytnik plików HDF4 i HDF-EOS2 w Ruście, z interfejsami dla Pythona i WebAssembly. W tych formatach NASA udostępnia część danych satelitarnych. Testy porównują każdą wartość z wynikiem biblioteki HDF4 w C. Prace trwają.
 - [BETON](https://github.com/NetBr3ak/beton) 2026

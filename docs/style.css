@@ -1149,6 +1149,11 @@ section > div > p + :is(h3, .project-head) {
   grid-template-areas: "shot shot" "glyph head" "text text";
 }
 
+.demo .text-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 .demo .text-link::before {
   content: "";
   position: absolute;
@@ -1191,6 +1196,8 @@ section > div > p + :is(h3, .project-head) {
     }
     .demo:focus-within .shot { animation: none; }
   }
+  .demo .text-link::after { transition: translate .25s ease; }
+  .demo:is(:hover, :focus-within) .text-link::after { translate: .2em -.2em; }
   .shot img { transition: scale .52s cubic-bezier(.16, 1, .3, 1); }
   .demo:is(:hover, :focus-within) .shot img { scale: 1.025; }
 }

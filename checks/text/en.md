@@ -72,13 +72,13 @@ On FLEURS read speech, the Pro model makes 7.7 errors per 100 words in Polish an
 - [OpenClaw #127562](https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337) issue diagnosis
   Identified which request changes invalidate the Amazon Bedrock prompt cache. The merged fix, by another author, sorts tools by name.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
-  It replaces names, email addresses, numbers, API keys and passwords with labels before you paste a text into a chatbot, then puts the real values back into the reply. The AI model runs in the browser, and the text never leaves the tab.
+  Replace names, email addresses and API keys with labels before sending text to a chatbot. Paste the reply to restore the original values. The model runs in your browser.
 - [AstrOS](https://tenzanlogic.com/astros/) 2026
-  A Rust engine computes satellite orbits on the graphics card with WebGPU and draws about 29,400 real objects from the CelesTrak catalogue in the browser.
+  Pick a satellite and follow its orbit. A Rust engine uses WebGPU to calculate the positions of about 29,400 objects from the CelesTrak catalogue.
 - [Helio](https://helio.tenzanlogic.com/helio/en/) 2026
-  It compares readings from solar inverters to detect outages. The report estimates how much energy the plant lost and what that energy was worth.
+  Which inverter went offline, and for how long? The report compares readings from a solar plant and estimates the value of the lost energy.
 - [Millwright](https://tenzanlogic.com/millwright/) 2025
-  A shop-floor simulator in the browser. Eight machines take orders, break down and recover, and a scheduler assigns each next order. Dashboards compute OEE.
+  See how a breakdown on one of eight machines changes the production schedule. The simulator assigns orders and shows how downtime affects overall equipment effectiveness (OEE).
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   A Rust reader for HDF4 and HDF-EOS2 files, the formats of some NASA satellite data. It has Python and WebAssembly bindings, and tests compare every value with the HDF4 C library. Work in progress.
 - [BETON](https://github.com/NetBr3ak/beton) 2026

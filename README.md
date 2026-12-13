@@ -5,7 +5,7 @@ Static HTML with one shared stylesheet: no build step, no JavaScript, no font fi
 
 Regenerate the hero trefoil with `python3 checks/knot.py > docs/media/knot.svg`. The two language pages share this drawing. The orbit marker follows a separate SVG path, synchronized to the dotted ring. With reduced motion the engraving stays still and the opening text fades in.
 
-Status: published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
+Published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
 
 ## What I build
@@ -18,7 +18,7 @@ Each language page contains three hand-drawn SVGs. A point cloud and a document 
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
 | `docs/style.css` | Layout, type, the light and dark colour schemes (same ink and paper palette as szymonjedryczko.vercel.app) the CSS motion, the teal accent (links on hover and focus, the proof numbers, one detail in the RAG and vision figures), the three photo tiles (a 3:2 strip under the heading on a phone, a 4:5 tile sticky with the heading in the label column from 56rem; drifting with their section's scroll inside `@supports (animation-timeline: view())`, a slow drift loop elsewhere), the photo tracker (see below), the corner locks on the portrait, two headings, the figures, the contact address and the controls and the three looping figures of "What I build" (inline SVG in the pages: built by the scroll with a sticky pause inside `@supports (animation-timeline: view())`, 11 s CSS loops elsewhere, the finished frame is the base style for a browser without animation), the 3.5 to 9 s glyph loops of the project rows and the git graphs of the open-source rows (drawn by scroll inside `@supports (animation-timeline: view())`, finished drawing elsewhere) |
-| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) the four demo screenshots of the project cards `demo-<name>-<lang>-<date>-<width>` and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) and their edge maps `tile-<n>-<ratio>-edges-<width>` (grey AVIF, lines widened by ffmpeg dilation so they draw 1 to 2 px on screen; 4:5 at 320, 480 and 640 px for the 288 px tile, 3:2 at 640 and 1280 px; at most 8 KB at 480 px, 12 KB at 640 px and 20 KB at 1280 px) |
+| `docs/media/` | The square portrait (AVIF 400 and 800 px, JPEG 400 px fallback made from the 640 px original) the four screenshots of the project cards `demo-<name>-<lang>-<date>-<width>` and the three photo tiles `tile-<n>-<ratio>-<width>` (AVIF and WebP; 4:5 at 400 and 800 px, 3:2 at 700 and 1000 px; each AVIF at most 60 KB; the same files and names as szymonjedryczko.vercel.app) and their edge maps `tile-<n>-<ratio>-edges-<width>` (grey AVIF, lines widened by ffmpeg dilation so they draw 1 to 2 px on screen; 4:5 at 320, 480 and 640 px for the 288 px tile, 3:2 at 640 and 1280 px; at most 8 KB at 480 px, 12 KB at 640 px and 20 KB at 1280 px) |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -69,7 +69,7 @@ Each tile carries one tracker frame per crop, pasted into both pages from `scrip
 
 | Image | Source |
 |---|---|
-| Demo screenshots (`docs/media/demo-*`) | Playwright captured Paste Shield, AstrOS, Helio and Millwright in Polish and English on 2026-12-13. They show the built-in invoice example, the ISS in WebGPU, a report on public inverter data and a simulated shop floor. Both sites serve the same AVIF and WebP files at 480 and 960 px, with a 20 KB limit for 480 px AVIF files. |
+| Project screenshots (`docs/media/demo-*`) | Playwright captured Paste Shield, AstrOS, Helio and Millwright in Polish and English on 2026-12-13. They show the built-in invoice example, the ISS in WebGPU, a report on public inverter data and a simulated shop floor. Both sites serve the same AVIF and WebP files at 480 and 960 px, with a 20 KB limit for 480 px AVIF files. |
 | Portrait (`docs/media/portrait-2026-*.avif`, `docs/media/szymon-jedryczko-2026-*.jpg`) | The owner's own photograph |
 | Photo tile 51 (`docs/media/tile-51-*`, edge maps included), concrete block facade with a teal sky | Steve Pancrate, [Pexels photo 4328662](https://www.pexels.com/photo/4328662/), Pexels licence (free use) |
 | Photo tile 37 (`docs/media/tile-37-*`, edge maps included), stacked rust balconies | Darya Grey_Owl, [Pexels photo 18718391](https://www.pexels.com/photo/18718391/), Pexels licence (free use) |
