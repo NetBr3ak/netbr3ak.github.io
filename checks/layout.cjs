@@ -112,18 +112,31 @@ async function checkLinks(page, label) {
   if (top < bar || top > innerHeight) problems.push(`${label}: Experience heading at ${Math.round(top)} px after the click, bar ends at ${Math.round(bar)}`);
 }
 
-// Projects: each demo card has one decorative lazy screenshot with its size; at 1280 the demo cards sit in two columns;
-// no two cells of the lists overlap.
+// Every demo opens from its localised screenshot. At 1280 the cards fill two columns without overlaps.
 function checkProjects(page, label, width) {
   return page.evaluate((width) => {
     const found = [];
     const demos = [...document.querySelectorAll('.projects > li.demo')];
-    if (demos.length !== 4) found.push(`${demos.length} demo cards`);
-    for (const card of demos) {
+    const lang = document.documentElement.lang;
+    const slugs = ['paste-shield', 'astros', 'helio', 'millwright'];
+    if (demos.length !== slugs.length) found.push(`${demos.length} demo cards`);
+    for (const [index, card] of demos.entries()) {
+      const slug = slugs[index];
+      const url = slug === 'helio' ? `https://helio.tenzanlogic.com/helio/${lang}/` : `https://tenzanlogic.com/${slug}/`;
+      if (card.querySelector('a')?.href !== url || document.querySelectorAll(`.projects a[href="${url}"]`).length !== 1) {
+        found.push(`expected one linked demo for ${slug}`);
+      }
       const imgs = card.querySelectorAll('img');
       const img = imgs[0];
+      if (!img?.src.includes(`/media/demo-${slug}-${lang}-`)) found.push(`wrong screenshot for ${slug} in ${lang}`);
       if (imgs.length !== 1 || img.getAttribute('alt') !== '' || !img.getAttribute('width') || !img.getAttribute('height') || img.getAttribute('loading') !== 'lazy') {
-        found.push(`demo card ${card.querySelector('a').textContent} needs one img with alt="", width, height and loading="lazy"`);
+        found.push(`demo card ${slug} needs one img with alt="", width, height and loading="lazy"`);
+        continue;
+      }
+      img.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const { x, y, width: w, height: h } = img.getBoundingClientRect();
+      if (document.elementFromPoint(x + w / 2, y + h / 2)?.closest('a')?.href !== url) {
+        found.push(`screenshot does not open ${slug}`);
       }
     }
     if (width >= 1280 && new Set(demos.map((c) => Math.round(c.getBoundingClientRect().left))).size !== 2) found.push('demo cards are not in two columns');
@@ -180,9 +193,9 @@ async function checkPhoneRows(page, label) {
         await checkOrder(page, label);
         await checkHero(page, label, width);
         await checkTiles(page, label, width);
-        await checkProjects(page, label, width);
         await checkLinks(page, label);
       }
+      await checkProjects(page, label, width);
       await context.close();
     }
     for (const width of [900, 1280, 1440]) {

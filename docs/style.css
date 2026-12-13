@@ -1084,12 +1084,6 @@ section > div > p + :is(h3, .project-head) {
   list-style: none;
 }
 
-.projects strong {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
 :is(.projects, .oss) > li + li {
   margin-top: 0;
 }
@@ -1148,9 +1142,18 @@ section > div > p + :is(h3, .project-head) {
   border-style: dashed;
 }
 
-/* Tier 1: the three live demos open with a 4:3 screenshot over the glyph, the name and the text. */
+/* One link and one tab stop for the whole demo, including its screenshot. */
 .projects > li.demo {
+  position: relative;
+  isolation: isolate;
   grid-template-areas: "shot shot" "glyph head" "text text";
+}
+
+.demo .text-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .shot {
@@ -1159,6 +1162,9 @@ section > div > p + :is(h3, .project-head) {
   margin-block-end: 0.75rem;
   border: 1px solid var(--rule);
   background: var(--stage);
+  overflow: clip;
+  border-radius: .65rem;
+  transition: border-color .25s ease, box-shadow .25s ease;
 }
 
 .shot img {
@@ -1168,14 +1174,7 @@ section > div > p + :is(h3, .project-head) {
   aspect-ratio: 4 / 3;
 }
 
-
-/* A project screenshot comes into focus as it enters the viewport. */
-.shot {
-  overflow: clip;
-  border-radius: .65rem;
-  transition: border-color .25s ease, box-shadow .25s ease;
-}
-.demo:has(a):is(:hover, :focus-within) .shot {
+.demo:is(:hover, :focus-within) .shot {
   border-color: var(--accent);
   box-shadow: 0 8px 22px -12px color-mix(in srgb, var(--accent) 45%, transparent);
 }
@@ -1193,7 +1192,7 @@ section > div > p + :is(h3, .project-head) {
     .demo:focus-within .shot { animation: none; }
   }
   .shot img { transition: scale .52s cubic-bezier(.16, 1, .3, 1); }
-  .demo:has(a):is(:hover, :focus-within) .shot img { scale: 1.025; }
+  .demo:is(:hover, :focus-within) .shot img { scale: 1.025; }
 }
 
 .build .fig {
@@ -1202,7 +1201,7 @@ section > div > p + :is(h3, .project-head) {
 h2, h3 { letter-spacing: -.035em; }
 .tile { border-radius: .45rem; }
 
-/* The demos are light pages: dimmed, they stop glaring on the dark ground. */
+/* Soften bright screenshots on a dark background. */
 @media (prefers-color-scheme: dark) {
   .shot img {
     filter: brightness(0.8);
@@ -1230,8 +1229,11 @@ h2, h3 { letter-spacing: -.035em; }
     column-gap: 0.9rem;
   }
 
+  .projects > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
   .projects > li.demo {
-    grid-template-areas: "shot shot" "glyph head" "text text";
     padding-block: 1rem 1.5rem;
   }
 }
@@ -1641,7 +1643,7 @@ h2, h3 { letter-spacing: -.035em; }
   .row-head .text-link, .projects .row-glyph, .oss .row-glyph {
     transition: translate .35s var(--ease), color .2s, background-color .25s;
   }
-  :is(.projects, .oss) > li:has(a):is(:hover, :focus-within) .row-glyph {
+  :is(.projects, .oss) > li:is(:hover, :focus-within) .row-glyph {
     translate: 0 -3px;
     color: var(--accent);
     background-color: color-mix(in srgb, var(--accent) 8%, var(--bg));
@@ -2336,8 +2338,21 @@ h2, h3 { letter-spacing: -.035em; }
 .g-checks .b-edit { stroke-width: 3; }
 .g-checks .b-no { opacity: 0; }
 
-/* Deadline (KSeF Guard): a logged invoice, its legal window to the deadline flag, sent inside it, then the proof. */
-.g-deadline .d-sent { translate: 24px 0; }
+/* Helio compares expected output with the production lost during an outage. */
+.g-solar .sun-loss { stroke: var(--accent); stroke-width: 1.5; }
+@media (prefers-reduced-motion: no-preference) {
+  .g-solar .sun-output { animation: sun-output var(--loop) linear var(--phase) infinite; }
+  .g-solar .sun-loss { animation: sun-loss var(--loop) var(--ez) var(--phase) infinite; }
+}
+@keyframes sun-output {
+  0% { clip-path: inset(0 100% 0 0); }
+  46%, 92% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0); opacity: 0; }
+}
+@keyframes sun-loss {
+  0%, 30%, 100% { opacity: 0; }
+  38%, 92% { opacity: 1; }
+}
 
 /* Redact (Paste Shield): text lines, then the sensitive parts are covered one by one. */
 .g-redact .p-line { stroke-width: 3; stroke-linecap: butt; }
@@ -2345,9 +2360,6 @@ h2, h3 { letter-spacing: -.035em; }
 /* Schedule (Millwright): machine 3 breaks down, so the incoming order moves to machine 4. */
 .g-schedule { --loop: 8s; }
 .g-schedule .m-path { stroke-dasharray: 2 2; }
-
-/* Tokens (TinyServe): a row of tokens fills one by one; three candidates for the next one, the tallest wins. */
-.g-tokens .tb { transform-box: fill-box; transform-origin: center bottom; }
 
 /* Voice (Voxmill): five sound-wave bars grow, an arrow, then four lines of text are written. */
 .g-voice .v-line { stroke-width: 3; stroke-linecap: butt; }
@@ -2362,7 +2374,6 @@ h2, h3 { letter-spacing: -.035em; }
 
 .g-reader :is(.r-scan, .r1, .r2, .r3, .r4, .r5),
 .g-checks :is(.b-edit, .k1, .k2, .k3, .b-no, .b-back),
-.g-deadline :is(.d-doc, .d-span, .d-flag, .d-sent, .d-ok, .d-proof),
 .g-redact :is(.p1, .p2, .p3),
 .g-schedule :is(.m-order, .m-down, .m-path) {
   animation: var(--loop) var(--ez) var(--phase) infinite;
@@ -2379,12 +2390,6 @@ h2, h3 { letter-spacing: -.035em; }
 .g-checks .k3 { animation-name: k3; }
 .g-checks .b-no { animation-name: b-no; }
 .g-checks .b-back { animation-name: b-back; }
-.g-deadline .d-doc { animation-name: d-doc; }
-.g-deadline .d-span { animation-name: d-span; }
-.g-deadline .d-flag { animation-name: d-flag; }
-.g-deadline .d-sent { animation-name: d-sent; }
-.g-deadline .d-ok { animation-name: d-ok; }
-.g-deadline .d-proof { animation-name: d-proof; }
 .g-redact .p1 { animation-name: p1; }
 .g-redact .p2 { animation-name: p2; }
 .g-redact .p3 { animation-name: p3; }
@@ -2393,19 +2398,9 @@ h2, h3 { letter-spacing: -.035em; }
 .g-schedule .m-path { animation-name: m-path; }
 
 .g-voice :is(.v-b1, .v-b2, .v-b3, .v-b4, .v-b5, .v-arrow, .v-l1, .v-l2, .v-l3, .v-l4),
-.g-tokens :is(.tk-b1, .tk-b2, .tk-b3, .tk-pick, .tk-c1, .tk-c2, .tk-c3, .tk-c4, .tk-c5),
 .g-release :is(.rl-s1, .rl-s2, .rl-s3, .rl-v1, .rl-v2, .rl-v3) {
   animation: var(--loop) var(--ez) var(--phase) infinite;
 }
-.g-tokens .tk-c1 { animation-name: tk-c1; }
-.g-tokens .tk-c2 { animation-name: tk-c2; }
-.g-tokens .tk-c3 { animation-name: tk-c3; }
-.g-tokens .tk-c4 { animation-name: tk-c4; }
-.g-tokens .tk-b1 { animation-name: tk-b1; }
-.g-tokens .tk-b2 { animation-name: tk-b2; }
-.g-tokens .tk-b3 { animation-name: tk-b3; }
-.g-tokens .tk-pick { animation-name: tk-pick; }
-.g-tokens .tk-c5 { animation-name: tk-c5; }
 .g-voice .v-b1 { animation-name: v-b1; }
 .g-voice .v-b2 { animation-name: v-b2; }
 .g-voice .v-b3 { animation-name: v-b3; }
@@ -2443,13 +2438,6 @@ h2, h3 { letter-spacing: -.035em; }
 @keyframes b-back { 0%, 21.6% { clip-path: inset(100% 0 0 0); } 27.6%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 @keyframes k3 { 0%, 32.4% { clip-path: inset(0 100% 0 0); } 35.4%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 
-@keyframes d-doc { 0% { scale: .6; opacity: 0; } 3.6%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
-@keyframes d-span { 0%, 6% { scale: 0 1; } 16.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes d-flag { 0%, 15.6% { opacity: 0; } 18%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes d-sent { 0%, 19.2% { translate: 0 0; opacity: 0; } 20.4% { translate: 0 0; opacity: 1; } 27.6%, 92% { translate: 24px 0; opacity: 1; } 100% { translate: 24px 0; opacity: 0; } }
-@keyframes d-ok { 0%, 27.6% { clip-path: inset(0 100% 0 0); } 31.2%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes d-proof { 0%, 32.4% { scale: .6; opacity: 0; } 37.2%, 92% { scale: 1; opacity: 1; } 100% { scale: 1; opacity: 0; } }
-
 @keyframes p1 { 0%, 8% { scale: 0 1; } 16%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes p2 { 0%, 20% { scale: 0 1; } 28%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes p3 { 0%, 32% { scale: 0 1; } 40%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
@@ -2459,17 +2447,6 @@ h2, h3 { letter-spacing: -.035em; }
 @keyframes m-path { 0%, 24% { opacity: 0; } 28%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 @keyframes git-pulse { 0% { opacity: .9; scale: 1; } 70%, 100% { opacity: 0; scale: 2.4; } }
-
-
-@keyframes tk-c1 { 0%, 2.4% { scale: 0 1; } 5.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-c2 { 0%, 7.2% { scale: 0 1; } 10.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-c3 { 0%, 12% { scale: 0 1; } 15%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-c4 { 0%, 16.8% { scale: 0 1; } 19.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-b1 { 0%, 22.8% { scale: 1 0; } 27.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-b2 { 0%, 25.2% { scale: 1 0; } 30%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-b3 { 0%, 27.6% { scale: 1 0; } 32.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes tk-pick { 0%, 36% { opacity: 0; } 38.4%, 92% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes tk-c5 { 0%, 39.6% { scale: 0 1; } 43.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 
 @keyframes v-b1 { 0%, 2% { scale: 1 0; } 6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes v-b2 { 0%, 4% { scale: 1 0; } 8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
@@ -2577,9 +2554,5 @@ h2, h3 { letter-spacing: -.035em; }
     padding: 0;
     border: 0;
     text-decoration: underline;
-  }
-
-  .projects strong {
-    min-height: 0;
   }
 }
