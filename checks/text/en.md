@@ -52,13 +52,13 @@ Eminus Systems
 
 ## Projects and open source
 After hours: own products and open-source work.
-### Voxmill: offline transcription on Apple computers
-Stack
-Rust, TypeScript, Tauri 2, whisper.cpp.
+### Voxmill: cloud transcription for meetings
+Status
+The service is in preparation. The earlier version for Apple computers used Rust, TypeScript, Tauri 2 and whisper.cpp.
 Distribution
-I sign the code and updates. The app goes through Apple notarisation.
+I signed the code and updates of the earlier version. The app went through Apple notarisation.
 Accuracy
-On FLEURS read speech, the Pro model makes 7.7 errors per 100 words in Polish and 6.7 in English. [Method and results](https://tenzanlogic.com/en/voxmill/help/#pliki).
+On the [FLEURS](https://huggingface.co/datasets/google/fleurs) test set of read speech, the Pro model of the earlier version made 7.7 errors per 100 words in Polish (758 recordings) and 6.7 in English (647 recordings). My measurement on a MacBook Air M2, September 2026.
 [Voxmill on tenzanlogic.com](https://tenzanlogic.com/en/voxmill/)
 ### Open-source contributions and other projects
 - [Astro #18660](https://github.com/withastro/astro/pull/18660) merged

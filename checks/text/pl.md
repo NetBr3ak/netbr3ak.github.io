@@ -52,13 +52,13 @@ Eminus Systems
 
 ## Projekty i open source
 Po godzinach: własne produkty i wkład w open source.
-### Voxmill: transkrypcja offline na komputerach Apple
-Stos
-Rust, TypeScript, Tauri 2, whisper.cpp.
+### Voxmill: transkrypcja spotkań w chmurze
+Stan
+Usługa jest w przygotowaniu. Wcześniejsza wersja na komputery Apple powstała w Rust i TypeScript, z Tauri 2 i whisper.cpp.
 Dystrybucja
-Podpisuję kod i aktualizacje. Program przechodzi notaryzację Apple.
+Podpisywałem kod i aktualizacje wcześniejszej wersji. Program przechodził notaryzację Apple.
 Dokładność
-W nagraniach czytanej mowy ze zbioru FLEURS model Pro popełnia 7,7 błędu na 100 słów po polsku i 6,7 po angielsku. [Metoda i wyniki](https://tenzanlogic.com/voxmill/pomoc/#pliki).
+W nagraniach czytanej mowy ze zbioru testowego [FLEURS](https://huggingface.co/datasets/google/fleurs) model Pro wcześniejszej wersji popełniał 7,7 błędu na 100 słów po polsku (758 nagrań) i 6,7 po angielsku (647 nagrań). Mój pomiar na MacBooku Air M2, wrzesień 2026.
 [Voxmill na tenzanlogic.com](https://tenzanlogic.com/voxmill/)
 ### Wkład w open source i inne projekty
 - [Astro #18660](https://github.com/withastro/astro/pull/18660) przyjęte
