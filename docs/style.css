@@ -4,7 +4,7 @@
   --paper: #ffffff;
   --wash: #f4f6f9;
   --ink: #16181d;
-  --ink-2: #535a66;
+  --ink-2: #4b525d;
   --line: #acb2bd;
   --hair: #d9dce2;
   /* Azure marks what is active. Cobalt is its pressed state. Sky appears only as light, never as small text. */
@@ -422,7 +422,8 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .demo .text-link { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); letter-spacing: -.025em; }
 .demo .row-head + p { margin-top: .25rem; }
 .demo .film { margin-top: 1.25rem; }
-.projects { margin-top: var(--row); }
+/* The line of the last film hangs 2 px under it. */
+.projects { margin-top: var(--row); padding-bottom: 2px; }
 .projects .demo + li { margin-top: var(--row); }
 @media (min-width: 56rem) {
   .demo { display: grid; grid-template-columns: var(--columns); column-gap: var(--gap); align-items: start; }
