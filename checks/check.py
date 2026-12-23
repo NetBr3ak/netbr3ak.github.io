@@ -131,7 +131,7 @@ files = [p for p in Path(".").rglob("*") if p.is_file() and not {".git", "test-r
 for path in files:
     if path.name.lower() == "llms.txt":
         problems.append(f"{path}: llms.txt must not exist")
-    if path.suffix not in {".png", ".avif", ".jpg", ".webp"}:  # binary images hold no text to scan
+    if path.suffix not in {".png", ".avif", ".jpg", ".webp", ".mp4"}:  # binary images hold no text to scan
         check_file(path)
 for card in (Path("docs/og.png"), Path("docs/pl/og.png")):
     png = card.read_bytes()[:24] if card.exists() else b""
@@ -146,12 +146,10 @@ def contrast(a, b):
     high, low = sorted((luminance(a), luminance(b)), reverse=True)
     return (high + 0.05) / (low + 0.05)
 
-# The accent is text on hover and on the proof numbers, and the ground of the figure pills: 4.5:1 on every surface it meets.
+# Every text colour of the one light theme: 4.5:1 on each surface it meets.
 css = Path("docs/style.css").read_text(encoding="utf-8")
-token = lambda name: re.search(rf"--{name}: (?:light-dark\((#\w{{6}}), (#\w{{6}})\)|(#\w{{6}}));", css).groups()
-accent, bg, stage, primary = (token(n) for n in ("accent", "bg", "stage", "primary"))
-on_ink = token("accent-on-ink")[2]
-pairs = [(accent[0], bg[0]), (accent[0], stage[0]), (accent[1], bg[1]), (accent[1], stage[1]), (on_ink, primary[0]), (on_ink, primary[1])]
-problems.extend(f"docs/style.css: accent {a} on {b} is {contrast(a, b):.2f}:1 (needs 4.5)" for a, b in pairs if contrast(a, b) < 4.5)
+token = lambda name: re.search(rf"--{name}: (#\w{{6}});", css).group(1)
+pairs = [("azure", "paper"), ("azure", "wash"), ("cobalt", "paper"), ("ink-2", "paper"), ("ink-2", "wash"), ("paper", "azure")]
+problems.extend(f"docs/style.css: {a} on {b} is {contrast(token(a), token(b)):.2f}:1 (needs 4.5)" for a, b in pairs if contrast(token(a), token(b)) < 4.5)
 print("\n".join(problems) or "ok: both pages pass every static check")
 sys.exit(1 if problems else 0)

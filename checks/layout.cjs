@@ -1,10 +1,10 @@
 // Layout checks against the local docs/ server started by checks/browser.sh: section order, hero, type scale,
-// photo tiles, section links and project cards, heading words and phone rows, in both languages.
+// images, section links and project cards, heading words and phone rows, in both languages.
 const { chromium } = require('playwright');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:4480';
 const PAGES = { en: '/', pl: '/pl/' };
-const ORDER = ['build', 'experience', 'after-hours', 'stack', 'how', 'research', 'education', 'contact'];
+const ORDER = ['build', 'experience', 'after-hours', 'stack', 'how', 'education', 'contact'];
 const problems = [];
 
 async function open(browser, path, width, height = 800) {
@@ -60,39 +60,19 @@ function checkType(page, label) {
   }).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
-// Photo tiles: decorative and lazy; on a phone a strip of at most 220 px across the column; at 1280 a tile of at most
-// 300 px that stays put while Experience scrolls and never covers its text.
-async function checkTiles(page, label, width) {
-  const found = await page.evaluate(() => [...document.querySelectorAll('.tile img')]
-    .filter((img) => img.getAttribute('alt') !== '' || img.getAttribute('loading') !== 'lazy').map((img) => `tile ${img.src} needs alt="" and loading="lazy"`));
-  if (width < 900) {
-    found.push(...await page.evaluate(() => [...document.querySelectorAll('.tile')].flatMap((tile) => {
-      const r = tile.getBoundingClientRect();
-      const column = tile.closest('section').getBoundingClientRect();
-      return [r.height > 220.5 && `strip ${Math.round(r.height)} px tall`, Math.abs(r.width - column.width) > 1 && `strip ${Math.round(r.width)} of ${Math.round(column.width)} px wide`].filter(Boolean);
-    })));
-  } else {
-    const tops = [];
-    for (const share of [0.2, 0.45, 0.7]) {
-      const result = await page.evaluate((share) => {
-        const section = document.querySelector('section[aria-labelledby="experience"]');
-        const lead = section.querySelector('.lead');
-        const start = section.getBoundingClientRect().top + scrollY;
-        scrollTo(0, start + share * (section.offsetHeight - lead.offsetHeight - 100));
-        const tile = section.querySelector('.tile').getBoundingClientRect();
-        const hits = [...section.querySelectorAll('.roles :is(h3, p, li)')].filter((el) => {
-          const r = el.getBoundingClientRect();
-          return r.left < tile.right && r.right > tile.left && r.top < tile.bottom && r.bottom > tile.top;
-        }).length;
-        return { top: tile.top, height: tile.height, hits };
-      }, share);
-      tops.push(result.top);
-      if (result.height > 360.5) found.push(`tile ${Math.round(result.height)} px tall`);
-      if (result.hits) found.push(`tile meets ${result.hits} Experience text blocks`);
-    }
-    if (Math.max(...tops) - Math.min(...tops) > 2) found.push(`tile moves while stuck: tops ${tops.map(Math.round).join(', ')}`);
-  }
-  found.forEach((p) => problems.push(`${label}: ${p}`));
+// No stock photos: the portrait and the first frames of the films are the only images. At 1280 the name of the current job
+// stays beside its text while the text scrolls.
+async function checkImages(page, label, width) {
+  const count = await page.locator('main img').count();
+  if (count !== 8) problems.push(`${label}: ${count} images, expected the portrait and seven first frames`);
+  if (width < 900) return;
+  const covered = await page.evaluate(() => {
+    const job = document.querySelector('.roles article');
+    scrollTo(0, job.getBoundingClientRect().top + scrollY + 60);
+    const name = job.querySelector('div').getBoundingClientRect();
+    return name.top < document.querySelector('.topbar').getBoundingClientRect().bottom || name.right > job.querySelector('ul').getBoundingClientRect().left;
+  });
+  if (covered) problems.push(`${label}: the job name is covered or covers its text`);
 }
 
 // Section links: still in view after 5,000 px of scroll, and a click brings Experience into view.
@@ -112,17 +92,26 @@ async function checkLinks(page, label) {
   if (top < bar || top > innerHeight) problems.push(`${label}: Experience heading at ${Math.round(top)} px after the click, bar ends at ${Math.round(bar)}`);
 }
 
-// Every demo opens from its localised screenshot. At 1280 the cards fill two columns without overlaps.
+// Every demo has one link, its localised film and a target that covers the film. At 1280 the cards fill two columns without overlaps.
 function checkProjects(page, label, width) {
   return page.evaluate((width) => {
     const found = [];
     const demos = [...document.querySelectorAll('.projects > li.demo')];
     const lang = document.documentElement.lang;
-    const slugs = ['paste-shield', 'astros', 'helio', 'millwright'];
+    const urls = {
+      'paste-shield': 'https://tenzanlogic.com/paste-shield/',
+      astros: 'https://tenzanlogic.com/astros/',
+      helio: `https://helio.tenzanlogic.com/helio/${lang}/`,
+      millwright: 'https://tenzanlogic.com/millwright/',
+      'llm-wasm': 'https://github.com/NetBr3ak/llm.wasm',
+      hdfour: 'https://github.com/NetBr3ak/hdfour',
+      beton: 'https://github.com/NetBr3ak/beton',
+    };
+    const slugs = Object.keys(urls);
     if (demos.length !== slugs.length) found.push(`${demos.length} demo cards`);
     for (const [index, card] of demos.entries()) {
       const slug = slugs[index];
-      const url = slug === 'helio' ? `https://helio.tenzanlogic.com/helio/${lang}/` : `https://tenzanlogic.com/${slug}/`;
+      const url = urls[slug];
       if (card.querySelector('a')?.href !== url || document.querySelectorAll(`.projects a[href="${url}"]`).length !== 1) {
         found.push(`expected one linked demo for ${slug}`);
       }
@@ -135,8 +124,8 @@ function checkProjects(page, label, width) {
       }
       img.scrollIntoView({ block: 'center', behavior: 'instant' });
       const { x, y, width: w, height: h } = img.getBoundingClientRect();
-      if (document.elementFromPoint(x + w / 2, y + h / 2)?.closest('a')?.href !== url) {
-        found.push(`screenshot does not open ${slug}`);
+      if (document.elementFromPoint(x + w / 2, y + h / 2) !== card.querySelector('.film button')) {
+        found.push(`a click on the film does not reach its stop target: ${slug}`);
       }
     }
     if (width >= 1280 && new Set(demos.map((c) => Math.round(c.getBoundingClientRect().left))).size !== 2) found.push('demo cards are not in two columns');
@@ -172,7 +161,7 @@ async function checkHeadingWords(page, label) {
   for (const word of await getSplitWords(page, 'main h2')) problems.push(`${label}: h2 word ${word} breaks over two lines`);
 }
 
-// Phones: the section links fit their row, so no link is cut at the edge; the contact address stays on one line.
+// The section links fit their row, so no link is cut at the edge; the contact address stays on one line.
 async function checkPhoneRows(page, label) {
   const nav = await page.evaluate(() => {
     const el = document.querySelector('.topbar .sections');
@@ -192,7 +181,7 @@ async function checkPhoneRows(page, label) {
       if (width !== 320) {
         await checkOrder(page, label);
         await checkHero(page, label, width);
-        await checkTiles(page, label, width);
+        await checkImages(page, label, width);
         await checkLinks(page, label);
       }
       await checkProjects(page, label, width);
@@ -203,7 +192,7 @@ async function checkPhoneRows(page, label) {
       await checkHeadingWords(page, `${lang}-${width}`);
       await context.close();
     }
-    for (const width of [320, 375, 412]) {
+    for (const width of [320, 375, 412, 900, 1280]) {
       const { context, page } = await open(browser, path, width);
       await checkPhoneRows(page, `${lang}-${width}`);
       await context.close();

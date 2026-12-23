@@ -371,7 +371,7 @@ section > h2 + * { margin-top: 1.5rem; }
 }
 
 /* Rows under a hairline: jobs, open-source work, repositories and tools. */
-.roles article, .oss li, .projects li:not(.demo), .stack > div { padding-top: 1.25rem; border-top: 1px solid var(--hair); }
+.roles article, .oss li, .stack > div { padding-top: 1.25rem; border-top: 1px solid var(--hair); }
 .roles article + article { margin-top: 2rem; }
 .employer { margin-top: .4rem; }
 .employer, .period { color: var(--ink-2); }
@@ -400,18 +400,18 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; }
 .oss, .projects { list-style: none; }
 .oss li, .projects li { max-width: none; }
-.oss li + li, .projects li:not(.demo) + li { margin-top: 1.25rem; }
+.oss li + li { margin-top: 1.25rem; }
 .row-glyph { flex: none; width: 3rem; aspect-ratio: 1; }
 .row-head .text-link { font: 700 1.125rem/1.2 var(--sans); letter-spacing: -.02em; }
 .row-head > span { display: block; font-size: .9375rem; line-height: 1.45; color: var(--ink-2); }
 [data-state="merged"] .pr-state { color: var(--azure); font-weight: 500; }
-:is(.oss, .projects) li:not(.demo) { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: start; }
-:is(.oss, .projects) li:not(.demo) > .row-head { margin-top: -.55rem; }
-:is(.oss, .projects) li:not(.demo) > p:last-child { grid-column: 1 / -1; margin-top: .6rem; }
+.oss li { display: grid; grid-template-columns: 4rem minmax(0, 1fr); align-items: start; }
+.oss li > .row-head { margin-top: -.55rem; }
+.oss li > p:last-child { grid-column: 1 / -1; margin-top: .6rem; }
 @media (min-width: 56rem) {
   .project-head { margin: 0; }
-  :is(.oss, .projects) li:not(.demo) { grid-template-columns: 4rem calc(var(--axis) - 4rem) minmax(0, 1fr); }
-  :is(.oss, .projects) li:not(.demo) > p:last-child { grid-column: 3; margin-top: 0; }
+  .oss li { grid-template-columns: 4rem calc(var(--axis) - 4rem) minmax(0, 1fr); }
+  .oss li > p:last-child { grid-column: 3; margin-top: 0; }
 }
 
 .demo .row-head { margin-top: -.5rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; }
@@ -421,12 +421,13 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .projects { margin-top: var(--row); }
 .projects .demo + li { margin-top: var(--row); }
 @media (min-width: 56rem) {
-  /* AstrOS and Helio share a row. Its columns follow the shapes of the two films, so both have one height. */
+  /* AstrOS and Helio share a row, and so do llm.wasm and hdfour. The columns follow the shapes of the two films, so both have one height. */
   .projects { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 33fr); column-gap: var(--gap); }
   .projects > li { grid-column: 1 / -1; }
   .demo { display: grid; grid-template-columns: var(--columns); column-gap: var(--gap); align-items: start; }
   .demo .film { margin-top: 0; }
-  .demo:is(:nth-child(2), :nth-child(3)) { grid-column: auto; grid-row: 2 / span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 1.25rem; }
+  .demo:is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6)) { grid-column: auto; grid-row: 2 / span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 1.25rem; }
+  .demo:is(:nth-child(5), :nth-child(6)) { grid-row: 5 / span 2; }
 }
 
 /* A film. The first frame lies under it, so a late or refused film never leaves a hole. */
@@ -464,9 +465,9 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .glyph .dim { stroke: var(--dim); }
 .glyph .ink { fill: currentColor; stroke: none; }
 .glyph .ink.dim { fill: var(--dim); }
-.glyph :is(.t, .tl, .git-step, .git-ring, .git-pulse) { transform-box: fill-box; transform-origin: center; }
+.glyph :is(.t, .tl, .git-step, .git-ring) { transform-box: fill-box; transform-origin: center; }
 .glyph .tl { transform-origin: left center; }
-.glyph [class*="v-"], .glyph [class*="rl-"], .g-reader :is(.r-scan, .r1, .r2, .r3, .r4, .r5), .g-checks :is(.b-edit, .k1, .k2, .k3, .b-no, .b-back) {
+.glyph [class*="v-"] {
   animation: var(--loop) var(--ease) infinite;
 }
 
@@ -483,62 +484,16 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .g-voice .v-l3 { animation-name: v-l3; }
 .g-voice .v-l4 { animation-name: v-l4; }
 
-/* hdfour: a line reads the file row by row, each row becomes cells; the corrupt row becomes an error, and the rows after it still arrive. */
-.g-reader .r-scan { stroke: var(--azure); stroke-width: 2; opacity: 0; }
-.g-reader .r-err { stroke-dasharray: 2 2; }
-.g-reader .r-scan { animation-name: r-scan; }
-.g-reader .r1 { animation-name: r1; }
-.g-reader .r2 { animation-name: r2; }
-.g-reader .r3 { animation-name: r3; }
-.g-reader .r4 { animation-name: r4; }
-.g-reader .r5 { animation-name: r5; }
-.g-reader .r-scan { animation-timing-function: linear; }
-
-/* BETON: an edit, then lint, types and tests; the failed test goes back to the code, and the next edit passes. */
-.g-checks .b-edit { stroke-width: 3; }
-.g-checks :is(.k1, .k2, .k3), .g-release :is(.rl-v1, .rl-v2, .rl-v3) { stroke: var(--azure); stroke-width: 2; }
-.g-checks .b-no { opacity: 0; }
-.g-checks .b-edit { animation-name: b-edit; }
-.g-checks .k1 { animation-name: k1; }
-.g-checks .k2 { animation-name: k2; }
-.g-checks .k3 { animation-name: k3; }
-.g-checks .b-no { animation-name: b-no; }
-.g-checks .b-back { animation-name: b-back; }
-
-/* Release Field Skills: three questions, each answered in turn. */
-.g-release .rl-s1 { animation-name: rl-s1; }
-.g-release .rl-v1 { animation-name: rl-v1; }
-.g-release .rl-s2 { animation-name: rl-s2; }
-.g-release .rl-v2 { animation-name: rl-v2; }
-.g-release .rl-s3 { animation-name: rl-s3; }
-.g-release .rl-v3 { animation-name: rl-v3; }
-
-/* Pull requests: the commits of the branch arrive in order. A hollow, pulsing head is not merged yet. */
+/* Pull requests: the commits of the branch arrive in order. */
 .git { translate: -.55rem; }
-.git > path:not(.dim, .git-step, .git-tie) { stroke: var(--azure); }
-.git :is(.git-pending, .git-tie) { stroke-dasharray: 2 3; }
-.git :is(.git-ring, .git-pulse) { stroke: var(--azure); opacity: 0; }
+.git > path:not(.dim, .git-step) { stroke: var(--azure); }
+.git .git-ring { stroke: var(--azure); opacity: 0; }
 .git .git-step { animation: git-step var(--loop) var(--ease) calc(var(--at) * 3s) infinite backwards; }
 .git .git-ring { animation: git-ring var(--loop) var(--ease) calc(var(--at) * 3s) infinite; }
-.git .git-pulse { animation: git-pulse 2.4s var(--ease) infinite; }
 
 @keyframes git-step { 0%, 100% { opacity: 0; scale: .3; } 6%, 94% { opacity: 1; scale: 1; } }
 @keyframes git-ring { 0% { opacity: .9; scale: 1; } 25%, 100% { opacity: 0; scale: 2.4; } }
-@keyframes git-pulse { 0% { opacity: .9; scale: 1; } 70%, 100% { opacity: 0; scale: 2.4; } }
 
-/* Scan from y 20 (2.4%) to y 48 (27.6%): row y is reached at 2.4% + 0.9 x (y - 20). */
-@keyframes r-scan { 0% { translate: 0 0; opacity: 0; } 2.4% { translate: 0 0; opacity: 1; } 27.6% { translate: 0 28px; opacity: 1; } 31.2%, 100% { translate: 0 28px; opacity: 0; } }
-@keyframes r1 { 0%, 2.4% { scale: 0 1; } 4.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r2 { 0%, 8.7% { scale: 0 1; } 11.1%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r3 { 0%, 15% { scale: 0 1; } 17.4%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r4 { 0%, 21.3% { scale: 0 1; } 23.7%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes r5 { 0%, 27.6% { scale: 0 1; } 30%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes b-edit { 0% { scale: 0 1; } 4.8%, 27.6% { scale: 1 1; } 28.2% { scale: .15 1; } 31.2%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes k1 { 0%, 7.2% { clip-path: inset(0 100% 0 0); } 10.2%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes k2 { 0%, 13.2% { clip-path: inset(0 100% 0 0); } 16.2%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes b-no { 0%, 19.2% { opacity: 0; scale: .4; } 21%, 30% { opacity: 1; scale: 1; } 31.8%, 100% { opacity: 0; scale: 1; } }
-@keyframes b-back { 0%, 21.6% { clip-path: inset(100% 0 0 0); } 27.6%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes k3 { 0%, 32.4% { clip-path: inset(0 100% 0 0); } 35.4%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 @keyframes v-b1 { 0%, 2%, 100% { scale: 1 .2; } 6%, 92% { scale: 1 1; } }
 @keyframes v-b2 { 0%, 4%, 100% { scale: 1 .2; } 8%, 92% { scale: 1 1; } }
 @keyframes v-b3 { 0%, 6%, 100% { scale: 1 .2; } 10%, 92% { scale: 1 1; } }
@@ -549,12 +504,6 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 @keyframes v-l2 { 0%, 23% { scale: 0 1; } 29%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes v-l3 { 0%, 28% { scale: 0 1; } 34%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
 @keyframes v-l4 { 0%, 33% { scale: 0 1; } 39%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-s1 { 0%, 3.6% { scale: 0 1; } 9.6%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-v1 { 0%, 9.6% { clip-path: inset(0 100% 0 0); } 14.4%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes rl-s2 { 0%, 16.8% { scale: 0 1; } 22.8%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-v2 { 0%, 22.8% { clip-path: inset(0 100% 0 0); } 27.6%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
-@keyframes rl-s3 { 0%, 30% { scale: 0 1; } 36%, 92% { scale: 1 1; opacity: 1; } 100% { scale: 1 1; opacity: 0; } }
-@keyframes rl-v3 { 0%, 36% { clip-path: inset(0 100% 0 0); } 40.8%, 92% { clip-path: inset(0); opacity: 1; } 100% { clip-path: inset(0); opacity: 0; } }
 
 /* Tools: the group on the left, its members from the axis on. */
 .stack > div + div { margin-top: 1.25rem; }

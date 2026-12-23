@@ -31,7 +31,7 @@ Paste Shield, AstrOS, Helio and Millwright show screen recordings. Every film th
 | `docs/style.css` | Colour tokens, layout, type and all CSS motion |
 | `docs/films.js` | Behaviour of the films, described above |
 | `docs/media/portrait-2026.avif` | The square portrait, 768 px, the same file as on szymonjedryczko.vercel.app |
-| `docs/media/demo-<name>-<lang>-<shape>*` | One recording per project, language and shape. `wide` is 1152 px wide, twice the desktop frame; `tall` is the phone recording and plays below 36rem. Each has an AV1 file, an H.264 file for browsers without AV1, the first frame (WebP) and the animated AVIF. A visitor with AV1 loads about 1.1 MB of wide or 1.5 MB of tall films |
+| `docs/media/demo-<name>-<lang>-<shape>*` | One recording per project, language and shape. `wide` is 1152 px wide, twice the desktop frame; `tall` is the phone recording and plays below 36rem. Each has an AV1 file, an H.264 file for browsers without AV1, the first frame (WebP) and the animated AVIF. A visitor with AV1 loads about 1.9 MB of wide or 2.6 MB of tall films |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -67,5 +67,5 @@ It scrolls both pages in small steps at 1280 x 800 and 375 x 812 with reduced mo
 
 | Image | Source |
 |---|---|
-| Project recordings (`docs/media/demo-*`) | Recorded with Playwright by the author from Paste Shield, AstrOS, Helio and Millwright in Polish and English; the same files as on szymonjedryczko.vercel.app. They show a built-in example message, the ISS in WebGPU, a report on public inverter data and a simulated shop floor. |
+| Project recordings (`docs/media/demo-*`) | Recorded with Playwright by the author from Paste Shield, AstrOS, Helio, Millwright, llm.wasm, hdfour and BETON; the same files as on szymonjedryczko.vercel.app. They show a built-in example message, the ISS in WebGPU, a report on public inverter data, a simulated shop floor, a recorded answer of Qwen3.5-2B at its measured speed, a MOD13A2 file (data: NASA LP DAAC) and a drawing with the real messages of BETON. llm.wasm and hdfour have the same film in both languages. |
 | Portrait (`docs/media/portrait-2026.avif`) | The owner's own photograph |

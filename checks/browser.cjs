@@ -87,7 +87,7 @@ function getLineLengths(page, selector) {
           const families = [...(await getFonts(context, page, 'h1')), ...(await getFonts(context, page, '.intro p + p'))];
           notes.push(`${lang} fonts in h1 and intro: ${[...new Set(families)].join(', ')}`);
           if (new Set(families).size !== 1) problems.push(`${label}: h1 and intro use more than one font`);
-          for (const sel of ['.intro p + p', 'section[aria-labelledby="research"] p']) {
+          for (const sel of ['.intro p + p', 'section[aria-labelledby="education"] p']) {
             const lengths = await getLineLengths(page, sel);
             notes.push(`${lang} ${sel}: ${Math.min(...lengths)} to ${Math.max(...lengths)} characters per line`);
           }
@@ -117,7 +117,9 @@ function getLineLengths(page, selector) {
       await cdp.send('Page.setFontSizes', { fontSizes: { standard: 32, fixed: 26 } });
       await page.reload();
       const enlarged = await getHeadingSize();
-      if (Math.abs(enlarged - 2 * normal) > 0.1) problems.push(`${label}: heading grew from ${normal} to ${enlarged}px, expected double`);
+      if (enlarged < normal) problems.push(`${label}: heading shrank from ${normal} to ${enlarged}px`);
+      const summary = await page.locator('.summary').first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+      if (summary < 32) problems.push(`${label}: text is ${summary}px at a 32px default`);
       const surnameLines = await heading.evaluate(el => {
         const text = el.firstChild;
         const range = document.createRange();
@@ -132,20 +134,20 @@ function getLineLengths(page, selector) {
     }
   }
 
-  // Keyboard path: Tab must visit every link in DOM order; one focus frame per scheme on an inline link.
+  // Keyboard path: Tab must visit every link and every film in DOM order; one focus frame per scheme on an inline link.
   for (const scheme of ['light', 'dark']) {
     for (const [lang, path] of Object.entries(PAGES)) {
       const { context, page } = await open(browser, path, { width: 1280, height: 800, scheme });
-      const links = await page.locator('a').count();
+      const links = await page.locator('a, .film button').count();
       const order = [];
       for (let i = 0; i < links; i++) {
         await page.keyboard.press('Tab');
-        order.push(await page.evaluate(() => [...document.querySelectorAll('a')].indexOf(document.activeElement)));
+        order.push(await page.evaluate(() => [...document.querySelectorAll('a, .film button')].indexOf(document.activeElement)));
         if (i === 1 && lang === 'en') await page.screenshot({ path: `${OUT}/en-1280-${scheme}-focus.png` });
       }
       const expected = [...Array(links).keys()];
       if (order.join() !== expected.join()) problems.push(`${lang}-${scheme}: tab order ${order.join(',')} differs from DOM order ${expected.join(',')}`);
-      else if (scheme === 'light') notes.push(`${lang} tab order equals DOM order of ${links} links`);
+      else if (scheme === 'light') notes.push(`${lang} tab order equals DOM order of ${links} links and films`);
       await context.close();
     }
   }

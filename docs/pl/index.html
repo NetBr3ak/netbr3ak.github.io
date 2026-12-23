@@ -66,13 +66,8 @@
   "mentions": [
     {
       "@type": "SoftwareSourceCode",
-      "name": "HSPMN",
-      "codeRepository": "https://github.com/NetBr3ak/hspmn"
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "BETON",
-      "codeRepository": "https://github.com/NetBr3ak/beton"
+      "name": "llm.wasm",
+      "codeRepository": "https://github.com/NetBr3ak/llm.wasm"
     },
     {
       "@type": "SoftwareSourceCode",
@@ -81,8 +76,8 @@
     },
     {
       "@type": "SoftwareSourceCode",
-      "name": "Release Field Skills",
-      "codeRepository": "https://github.com/NetBr3ak/release-field-skills"
+      "name": "BETON",
+      "codeRepository": "https://github.com/NetBr3ak/beton"
     }
   ]
 }
@@ -121,7 +116,7 @@
           <li><a href="#experience"><strong>80–120&nbsp;ms</strong> <span>na segmentację klatki 2560&nbsp;×&nbsp;1440 modelem <span class="nowrap">RF-DETR Seg-Large</span></span></a></li>
           <li><strong>2&nbsp;zmiany przyjęte</strong> <span>do projektów open source: <a href="https://github.com/withastro/astro/pull/18660">Astro #18660</a> i&nbsp;<a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171"><span class="nowrap">sherpa-onnx #4171</span></a></span></li>
         </ul>
-        <p class="summary summary-tech">Zakres techniczny: aplikacje LLM i&nbsp;RAG z&nbsp;wyszukiwaniem hybrydowym, serwery MCP, lokalne modele w&nbsp;llama.cpp, wizja komputerowa na <span class="nowrap">RF-DETR</span> i&nbsp;prace R&amp;D. Piszę w&nbsp;Pythonie i&nbsp;Ruście.</p>
+        <p class="summary summary-tech">Zajmuję się aplikacjami LLM i&nbsp;RAG z&nbsp;wyszukiwaniem hybrydowym, serwerami MCP, lokalnymi modelami w&nbsp;llama.cpp, wizją komputerową z&nbsp;użyciem <span class="nowrap">RF-DETR</span> i&nbsp;pracami R&amp;D. Piszę w&nbsp;Pythonie i&nbsp;Ruście.</p>
       </div>
     </div>
 
@@ -157,7 +152,7 @@
           <p>Model odpowiada na podstawie dokumentów. Wyszukiwanie po znaczeniu łączę z&nbsp;wyszukiwaniem po słowach kluczowych (BM25), a&nbsp;reranker ustala kolejność wyników.</p>
         </article>
         <article>
-          <h3>Wizja komputerowa na RF-DETR</h3>
+          <h3>Wizja komputerowa z&nbsp;RF-DETR</h3>
           <figure class="fig fig-vision"><svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-vision-title">
             <title id="fig-vision-title">Schemat: model wykrywa dwa pojazdy na drodze, śledzi każdy pod stałym numerem i określa jego typ.</title>
             <defs><pattern id="shoulder" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M3 0V6" stroke="var(--line)"/></pattern><g id="tyre" transform="skewY(-26.565)"><ellipse rx="7.5" ry="9" fill="currentColor"/><ellipse rx="4" ry="5.5" fill="var(--paper)"/></g><g id="detection"><rect x="-66" y="-65" width="132" height="105" stroke-width="1.5"/><path fill="var(--azure)" d="M-66-65V-90H25V-65Z"/></g></defs>
@@ -238,10 +233,9 @@
           </div>
           <ul>
             <li>Prowadzę projekty AI od pomysłu do wdrożenia: aplikacje LLM, RAG, serwery MCP i&nbsp;modele uruchamiane lokalnie. Zajmuję się też wizją komputerową i&nbsp;pracami R&amp;D.</li>
-            <li>Zbudowałem na <span class="nowrap">RF-DETR</span> system, który analizuje obraz z&nbsp;kamer (strumienie RTSP): wykrywa, śledzi i&nbsp;klasyfikuje obiekty oraz odczytuje tablice rejestracyjne. Model <span class="nowrap">RF-DETR</span> Seg-Large segmentuje klatkę 2560&nbsp;×&nbsp;1440 w&nbsp;80–120&nbsp;ms na jednej karcie graficznej. Osobny detektor <span class="nowrap">RF-DETR</span> Large, dostrojony na 1439&nbsp;zdjęciach, osiąga 77,2% mAP@50 na 147&nbsp;innych zdjęciach testowych.</li>
+            <li>Zbudowałem na <span class="nowrap">RF-DETR</span> system, który analizuje obraz z&nbsp;kamer: wykrywa, śledzi i&nbsp;klasyfikuje obiekty oraz odczytuje tablice rejestracyjne. Model <span class="nowrap">RF-DETR</span> Seg-Large segmentuje klatkę 2560&nbsp;×&nbsp;1440 w&nbsp;80–120&nbsp;ms na jednej karcie graficznej.</li>
             <li>Piszę w&nbsp;Pythonie i&nbsp;Ruście serwery MCP oraz aplikacje LLM, w&nbsp;których model wywołuje narzędzia i&nbsp;zwraca JSON zgodny ze schematem.</li>
-            <li>Prowadzę szkolenia z&nbsp;AI i&nbsp;występuję na wewnętrznych konferencjach firmy.</li>
-            <li>W&nbsp;2025&nbsp;roku uruchamiałem produkcyjnie otwarte modele językowe w&nbsp;TensorRT-LLM oraz modele wizyjne (YOLO, RT-DETR) jako silniki TensorRT na CUDA. Przyspieszałem je kompilacją w&nbsp;PyTorchu, eksportem do ONNX i&nbsp;kwantyzacją FP16 oraz INT8.</li>
+            <li>Prowadzę w&nbsp;firmie szkolenia z&nbsp;AI.</li>
           </ul>
         </article>
         <article>
@@ -251,7 +245,7 @@
             <p class="period">2025</p>
           </div>
           <ul>
-            <li>Utrzymywałem systemy IoT w&nbsp;sieciach LoRaWAN, stroiłem RabbitMQ i&nbsp;budowałem systemy zbierania logów i&nbsp;metryk w&nbsp;ELK i&nbsp;Grafanie.</li>
+            <li>Utrzymywałem systemy IoT oraz zbierałem ich logi i&nbsp;metryki.</li>
           </ul>
         </article>
         <article>
@@ -325,27 +319,12 @@
           <p class="row-head"><a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171" class="text-link">sherpa-onnx #4171</a> <span class="pr-state">przyjęte</span></p>
           <p>API w&nbsp;Ruście podaje teraz postęp podczas podziału nagrania na mówców. Dodałem też test.</p>
         </li>
-        <li data-state="open">
-          <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V60"/><path d="M18 14C18 22 42 18 42 26V40"/><path class="dim git-pending" d="M42 48C42 54 18 52 18 58"/><circle class="ink dim git-step" cx="18" cy="8" r="2.5" style="--at:.13"/><circle class="ink git-step" cx="42" cy="28" r="3.5" style="--at:.44"/><circle class="ink git-step" cx="42" cy="36" r="3.5" style="--at:.56"/><circle class="git-head git-step" cx="42" cy="44" r="4" style="--at:.69"/><circle class="git-pulse" cx="42" cy="44" r="4"/></svg></span>
-          <p class="row-head"><a href="https://github.com/savoirfairelinux/num2words/pull/697" class="text-link">num2words #697</a> <span class="pr-state">otwarte, czeka na przegląd</span></p>
-          <p>Poprawka dotyczy złożonych polskich liczebników porządkowych rzędu tysięcy i&nbsp;milionów w&nbsp;bibliotece, która zamienia liczby na słowa. Dodaje też testy regresji.</p>
-        </li>
-        <li data-state="open">
-          <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V60"/><path d="M18 14C18 22 42 18 42 26V40"/><path class="dim git-pending" d="M42 48C42 54 18 52 18 58"/><circle class="ink dim git-step" cx="18" cy="8" r="2.5" style="--at:.13"/><circle class="ink git-step" cx="42" cy="28" r="3.5" style="--at:.44"/><circle class="ink git-step" cx="42" cy="36" r="3.5" style="--at:.56"/><circle class="git-head git-step" cx="42" cy="44" r="4" style="--at:.69"/><circle class="git-pulse" cx="42" cy="44" r="4"/></svg></span>
-          <p class="row-head"><a href="https://github.com/fhs/pyhdf/pull/89" class="text-link">pyhdf #89</a> <span class="pr-state">otwarte, czeka na przegląd</span></p>
-          <p>Poprawka pozwala bibliotece pyhdf czytać i&nbsp;zapisywać liczbowe zbiory danych HDF4 w&nbsp;kolejności bajtów little-endian. Dodaje też testy.</p>
-        </li>
-        <li data-state="comment">
-          <span class="row-glyph" aria-hidden="true"><svg class="glyph git" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M18 4V54"/><path class="dim" d="M18 14C18 22 42 18 42 26V36C42 44 18 40 18 48"/><path class="git-tie" d="M50 21L44.5 27"/><rect class="ink git-step" x="48" y="11" width="11" height="9" style="--at:.24"/><circle class="ink dim git-step" cx="42" cy="30" r="3" style="--at:.47"/><circle class="ink git-step" cx="18" cy="48" r="4.5" style="--at:.75"/><circle class="git-ring" cx="18" cy="48" r="4.5" style="--at:.75"/><path class="git-step" d="M11 54H22L25 57L22 60H11Z" style="--at:.9"/></svg></span>
-          <p class="row-head"><a href="https://github.com/openclaw/openclaw/issues/127562#issuecomment-5382681337" class="text-link">OpenClaw #127562</a> <span class="pr-state">diagnoza w&nbsp;zgłoszeniu</span></p>
-          <p>Wskazałem, które zmiany w&nbsp;zapytaniu unieważniają pamięć podręczną promptów w&nbsp;Amazon Bedrock. Przyjęta poprawka innego autora sortuje narzędzia po nazwie.</p>
-        </li>
       </ul>
       <ul class="projects">
         <li class="demo">
           <div>
             <p class="row-head"><a href="https://tenzanlogic.com/paste-shield/" class="text-link">Paste Shield</a> <span class="period">2026</span></p>
-            <p>Zanim wyślesz tekst do czatbota, zamień w&nbsp;nim imiona, adresy e-mail i&nbsp;klucze API na etykiety. Potem wklej odpowiedź, żeby przywrócić prawdziwe dane. Model działa w&nbsp;przeglądarce.</p>
+            <p>Zanim wyślesz tekst do czatbota, zamień w&nbsp;nim imiona i&nbsp;nazwiska, adresy e-mail i&nbsp;klucze API na etykiety. Potem wklej odpowiedź, żeby przywrócić prawdziwe dane. Wykrywanie działa w&nbsp;przeglądarce i&nbsp;może coś pominąć, więc sprawdź tekst.</p>
           </div>
           <div class="film" style="--wide:1152 / 720;--tall:1170 / 1590">
             <picture>
@@ -422,20 +401,65 @@
             <span class="progress" aria-hidden="true"><span></span></span>
           </div>
         </li>
-        <li>
-          <span class="row-glyph" aria-hidden="true"><svg class="glyph g-reader" viewBox="0 0 64 64" focusable="false"><path d="M6 8H22L28 14V56H6ZM22 8V14H28"/><path class="dim" d="M10 20H24M10 27H24M10 34H24M10 48H24"/><path d="M14 38.5L19 43.5M19 38.5L14 43.5"/><path class="r-scan" d="M3 20H31"/><g class="ink tl r1"><rect x="36" y="17" width="9" height="6"/><rect x="47" y="17" width="9" height="6"/></g><g class="ink tl r2"><rect x="36" y="24" width="9" height="6"/><rect x="47" y="24" width="9" height="6"/></g><g class="ink tl r3"><rect x="36" y="31" width="9" height="6"/><rect x="47" y="31" width="9" height="6"/></g><g class="tl r4"><rect class="r-err" x="36" y="38" width="20" height="6"/><path d="M46 39.4V41.2"/><circle class="ink" cx="46" cy="42.6" r=".7"/></g><g class="ink tl r5"><rect x="36" y="45" width="9" height="6"/><rect x="47" y="45" width="9" height="6"/></g></svg></span>
-          <p class="row-head"><a href="https://github.com/NetBr3ak/hdfour" class="text-link">hdfour</a> <span class="period">2026</span></p>
-          <p>Czytnik plików HDF4 i&nbsp;HDF-EOS2 w&nbsp;Ruście, z&nbsp;interfejsami dla Pythona i&nbsp;WebAssembly. W&nbsp;tych formatach NASA udostępnia część danych satelitarnych. Testy porównują każdą wartość z&nbsp;wynikiem biblioteki HDF4 w&nbsp;C. Prace trwają.</p>
+        <li class="demo">
+          <div>
+            <p class="row-head"><a href="https://github.com/NetBr3ak/llm.wasm" class="text-link">llm.wasm</a> <span class="period">2026</span></p>
+            <p>Czat z&nbsp;modelem językowym, który działa w&nbsp;karcie przeglądarki, na Twoim komputerze. Obliczenia wykonuje gotowy silnik wllama, czyli llama.cpp w&nbsp;WebAssembly. Film odtwarza zapisaną odpowiedź w&nbsp;zmierzonym tempie.</p>
+          </div>
+          <div class="film" style="--wide:1152 / 698;--tall:1170 / 1590">
+            <picture>
+              <source media="(width < 36rem)" srcset="../media/demo-llm-wasm-pl-tall.webp">
+              <img src="../media/demo-llm-wasm-pl-wide.webp" alt="" width="1152" height="698" loading="lazy" decoding="async">
+            </picture>
+            <video autoplay muted loop playsinline loading="lazy">
+              <source media="(width < 36rem)" src="../media/demo-llm-wasm-pl-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
+              <source media="(width < 36rem)" src="../media/demo-llm-wasm-pl-tall-h264.mp4" type="video/mp4">
+              <source src="../media/demo-llm-wasm-pl-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="../media/demo-llm-wasm-pl-wide-h264.mp4" type="video/mp4">
+            </video>
+            <button type="button" aria-pressed="false" aria-label="Zatrzymaj film llm.wasm"></button>
+            <span class="progress" aria-hidden="true"><span></span></span>
+          </div>
         </li>
-        <li>
-          <span class="row-glyph" aria-hidden="true"><svg class="glyph g-checks" viewBox="0 0 64 64" focusable="false"><path class="dim" d="M6 10H31"/><path class="tl b-edit" d="M34 10H47"/><path d="M51 5V15"/><path class="dim" d="M6 26H28M6 39H22M6 52H26"/><rect x="35" y="20" width="13" height="12"/><rect x="35" y="33" width="13" height="12"/><rect x="35" y="46" width="13" height="12"/><path class="k1" d="M38 26.5L40.5 29L45 23.5"/><path class="k2" d="M38 39.5L40.5 42L45 36.5"/><path class="t b-no" d="M38.5 49.5L44.5 55.5M44.5 49.5L38.5 55.5"/><path class="k3" d="M38 52.5L40.5 55L45 49.5"/><path class="dim b-back" d="M48 52H57V10H54.5M56.5 7.5L54 10L56.5 12.5"/></svg></span>
-          <p class="row-head"><a href="https://github.com/NetBr3ak/beton" class="text-link">BETON</a> <span class="period">2026</span></p>
-          <p>Wtyczka do Claude Code. Po każdej edycji uruchamia lintery, kontrolę typów i&nbsp;testy związane ze zmianą. Odrzuca obejścia, np. komentarze noqa i&nbsp;pominięte testy.</p>
+        <li class="demo">
+          <div>
+            <p class="row-head"><a href="https://github.com/NetBr3ak/hdfour" class="text-link">hdfour</a> <span class="period">2026</span></p>
+            <p>Biblioteka w&nbsp;Ruście, która czyta pliki HDF4, stary format danych satelitarnych NASA. Działa też w&nbsp;Pythonie i&nbsp;w&nbsp;przeglądarce, bez biblioteki HDF4 w&nbsp;C. Testy porównują jej odczyt z&nbsp;odczytem tamtej biblioteki bajt po bajcie. Prace trwają. Na filmie dane MOD13A2: NASA LP DAAC.</p>
+          </div>
+          <div class="film" style="--wide:1152 / 720;--tall:1170 / 1590">
+            <picture>
+              <source media="(width < 36rem)" srcset="../media/demo-hdfour-pl-tall.webp">
+              <img src="../media/demo-hdfour-pl-wide.webp" alt="" width="1152" height="720" loading="lazy" decoding="async">
+            </picture>
+            <video autoplay muted loop playsinline loading="lazy">
+              <source media="(width < 36rem)" src="../media/demo-hdfour-pl-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
+              <source media="(width < 36rem)" src="../media/demo-hdfour-pl-tall-h264.mp4" type="video/mp4">
+              <source src="../media/demo-hdfour-pl-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="../media/demo-hdfour-pl-wide-h264.mp4" type="video/mp4">
+            </video>
+            <button type="button" aria-pressed="false" aria-label="Zatrzymaj film hdfour"></button>
+            <span class="progress" aria-hidden="true"><span></span></span>
+          </div>
         </li>
-        <li>
-          <span class="row-glyph" aria-hidden="true"><svg class="glyph g-release" viewBox="0 0 64 64" focusable="false"><path d="M6 7H20V21H6ZM13 10V17M10 14.5L13 17.5L16 14.5"/><rect class="ink" x="6" y="29" width="14" height="2"/><rect class="ink" x="6" y="34" width="14" height="2"/><path d="M6 43H15L20 48V57H6ZM15 43V48H20"/><path class="dim tl rl-s1" d="M26 14H44"/><path class="dim tl rl-s2" d="M26 32H44"/><path class="dim tl rl-s3" d="M26 50H44"/><path class="rl-v1" d="M50 14L53.5 17.5L59 10.5"/><path class="rl-v2" d="M50 32L53.5 35.5L59 28.5"/><path class="rl-v3" d="M50 50L53.5 53.5L59 46.5"/></svg></span>
-          <p class="row-head"><a href="https://github.com/NetBr3ak/release-field-skills" class="text-link">Release Field Skills</a> <span class="period">2026</span></p>
-          <p>Trzy zestawy instrukcji dla agentów AI, które pomagają wydać nową wersję programu. Agent sprawdza, czy ta wersja się instaluje i&nbsp;czy opublikowane wyniki pomiarów naprawdę jej dotyczą. Sprawdza też, czy starsze wersje programu i&nbsp;istniejące pliki nadal działają.</p>
+        <li class="demo">
+          <div>
+            <p class="row-head"><a href="https://github.com/NetBr3ak/beton" class="text-link">BETON</a> <span class="period">2026</span></p>
+            <p>Wtyczka do Claude Code. Po każdej zmianie pliku uruchamia linter, kontrolę typów i&nbsp;powiązane testy, a&nbsp;błędy odsyła do modelu. Odrzuca też typowe obejścia, na przykład oznaczenie testu jako pominiętego. Film to rysunek z&nbsp;prawdziwymi komunikatami programu.</p>
+          </div>
+          <div class="film" style="--wide:1152 / 720;--tall:1170 / 1590">
+            <picture>
+              <source media="(width < 36rem)" srcset="../media/demo-beton-pl-tall.webp">
+              <img src="../media/demo-beton-pl-wide.webp" alt="" width="1152" height="720" loading="lazy" decoding="async">
+            </picture>
+            <video autoplay muted loop playsinline loading="lazy">
+              <source media="(width < 36rem)" src="../media/demo-beton-pl-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
+              <source media="(width < 36rem)" src="../media/demo-beton-pl-tall-h264.mp4" type="video/mp4">
+              <source src="../media/demo-beton-pl-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="../media/demo-beton-pl-wide-h264.mp4" type="video/mp4">
+            </video>
+            <button type="button" aria-pressed="false" aria-label="Zatrzymaj film BETON"></button>
+            <span class="progress" aria-hidden="true"><span></span></span>
+          </div>
         </li>
       </ul>
     </section>
@@ -514,15 +538,6 @@
           <li>Gdy przepisuję kod z&nbsp;Pythona na Rusta, testy różnicowe sprawdzają, czy obie wersje zwracają to samo, bajt w&nbsp;bajt.</li>
           <li>Każde wydanie można cofnąć: mam punkt przywracania i&nbsp;kopię bazy danych. Po wdrożeniu uruchamiam test.</li>
         </ol>
-      </div>
-    </section>
-    <section aria-labelledby="research">
-      <span class="light" aria-hidden="true"></span>
-      <h2 id="research">Badania</h2>
-      <div>
-        <h3>HSPMN: hybrydowe modele językowe, 2026</h3>
-        <p>Kod badawczy w&nbsp;PyTorchu do szkicu artykułu o&nbsp;modelu, który kieruje tokeny do Gated DeltaNet lub Native Sparse Attention. Repozytorium zawiera też modele gęste, które służą do porównań.</p>
-        <p><a href="https://github.com/NetBr3ak/hspmn" class="text-link">HSPMN na GitHubie</a></p>
       </div>
     </section>
     <section aria-labelledby="education">
