@@ -5,58 +5,64 @@
 <title>Source of og.png</title>
 <link rel="stylesheet" href="../docs/style.css">
 <style>
-  /* checks/browser.cjs screenshots this page at 1200 x 630 in the light scheme and writes og.png. */
-  /* The card is a still: no motion, no progress bar. */
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-  }
-  body::before {
-    display: none;
-  }
+  /* checks/browser.cjs screenshots this page at 1200 x 630 for docs/og.png. The layout is the opening of the page. */
   body {
-    background: var(--primary);
-    color: var(--on-primary);
+    display: grid;
+    grid-template-columns: 314px 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: 42px;
     width: 1200px;
     height: 630px;
-    padding: 88px 96px;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    position: relative;
+    padding: 60px 72px 52px;
   }
-  /* The portrait fills the right half, as in the opening band of the page. */
-  .portrait {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 560px;
-    height: 630px;
-    object-fit: cover;
-    object-position: 50% 30%;
+  .identity {
+    font-size: 92px;
   }
-  h1 {
-    margin: 0;
-    max-width: 540px;
-    font-size: 88px;
+  /* The card is a still: the light rests on the axis. */
+  .light {
+    --axis: 356px;
+    --length: 320px;
+    height: 3px;
+    margin: 26px 0 30px;
   }
-  .role {
-    margin-top: 20px;
-    max-width: 540px;
-    font-size: 40px;
+  .light::before,
+  .light::after {
+    animation: none;
+  }
+  .identity,
+  .light {
+    grid-column: 1 / -1;
+  }
+  img {
+    grid-row: 3 / span 2;
+    width: 270px;
+    height: 270px;
   }
   .topics {
-    margin-top: 12px;
-    max-width: 540px;
+    margin-top: -6px;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .address {
+    margin: 0 0 -3px;
     font-size: 28px;
-    opacity: 0.8;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--ink-2);
   }
 </style>
 </head>
 <body>
-<img class="portrait" src="../docs/media/szymon-jedryczko-2026-640.jpg" width="560" height="630" alt="Portrait of Szymon Jędryczko">
-<h1>Szymon Jędryczko</h1>
-<p class="role">AI Engineer</p>
+<div class="identity">
+  <h1>Szymon Jędryczko</h1>
+  <p class="role">AI Engineer</p>
+</div>
+<span class="light" aria-hidden="true"></span>
+<img src="../docs/media/portrait-2026.avif" width="270" height="270" alt="Portrait of Szymon Jędryczko">
 <p class="topics">LLM · RAG · computer vision</p>
+<p class="address">netbr3ak.github.io</p>
 </body>
 </html>
