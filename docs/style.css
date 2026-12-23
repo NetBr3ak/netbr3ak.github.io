@@ -441,13 +441,8 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .projects { margin-top: var(--row); }
 .projects .demo + li { margin-top: var(--row); }
 @media (min-width: 56rem) {
-  /* AstrOS and Helio share a row, and so do llm.wasm and hdfour. The columns follow the shapes of the two films, so both have one height. */
-  .projects { display: grid; grid-template-columns: minmax(0, 34fr) minmax(0, 33fr); column-gap: var(--gap); }
-  .projects > li { grid-column: 1 / -1; }
   .demo { display: grid; grid-template-columns: var(--columns); column-gap: var(--gap); align-items: start; }
   .demo .film { margin-top: 0; }
-  .demo:is(:nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6)) { grid-column: auto; grid-row: 2 / span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 1.25rem; }
-  .demo:is(:nth-child(5), :nth-child(6)) { grid-row: 5 / span 2; }
 }
 
 /* A film. The first frame lies under it, so a late or refused film never leaves a hole. */
