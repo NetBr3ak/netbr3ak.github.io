@@ -29,7 +29,7 @@ Paste Shield, AstrOS, Helio and Millwright show screen recordings. Every film th
 |---|---|
 | `docs/index.html`, `docs/pl/index.html` | The two pages, with head tags and JSON-LD (ProfilePage with a Person) |
 | `docs/style.css` | Colour tokens, layout, type and all CSS motion |
-| `docs/films.js` | Behaviour of the films and the drawings, described above |
+| `docs/films.js` | Behaviour of the films and the drawings, described above, and the mark of the active section in the bar |
 | `docs/media/portrait-2026.avif` | The square portrait, 768 px, the same file as on szymonjedryczko.vercel.app |
 | `docs/media/demo-<name>-<lang>-<shape>*` | One recording per project, language and shape. `wide` is 1152 px wide, twice the desktop frame; `tall` is the phone recording and plays below 36rem. Each has an AV1 file, an H.264 file for browsers without AV1, the first frame (WebP) and the animated AVIF. A visitor with AV1 loads about 1.9 MB of wide or 2.6 MB of tall films |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |

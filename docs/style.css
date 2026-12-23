@@ -114,23 +114,7 @@ h2 { scroll-margin-top: calc(var(--bar) + 2.75rem); }
   transform-origin: left;
   transition: scale .2s var(--ease);
 }
-.topbar a:is(:hover, :focus-visible)::before { scale: 1 1; }
-/* The line of a link grows with the scroll while its section crosses the middle of the screen. */
-@supports (timeline-scope: --build) and (animation-timeline: view()) {
-  body { timeline-scope: --build, --experience, --projects, --contact; }
-  section[aria-labelledby="build"] { view-timeline-name: --build; }
-  section[aria-labelledby="experience"] { view-timeline-name: --experience; }
-  section[aria-labelledby="after-hours"] { view-timeline-name: --projects; }
-  section[aria-labelledby="contact"] { view-timeline-name: --contact; }
-  .topbar [href="#build"] { --section-timeline: --build; }
-  .topbar [href="#experience"] { --section-timeline: --experience; }
-  .topbar [href="#after-hours"] { --section-timeline: --projects; }
-  .topbar [href="#contact"] { --section-timeline: --contact; }
-  .sections a:not(:hover, :focus-visible)::before { animation: read linear; animation-timeline: var(--section-timeline); animation-range: entry 63% exit 63%; }
-  /* Contact never leaves the screen at the bottom, so its line follows the arrival and then stays. */
-  .sections a[href="#contact"]:not(:hover, :focus-visible)::before { animation-range: entry 0% entry 90%; animation-fill-mode: both; }
-}
-@keyframes read { from { scale: 0 1; } to { scale: 1 1; } }
+.topbar a:is(:hover, :focus-visible, [aria-current])::before { scale: 1 1; }
 @media (min-width: 40rem) {
   .topbar, .topbar ul { column-gap: 1.5rem; }
 }
@@ -591,6 +575,7 @@ section > div > .actions { margin-block: 1.25rem .25rem; }
 .identity { view-transition-name: identity; }
 
 @media (forced-colors: active) {
+  .topbar a[aria-current] { text-decoration: underline; }
   .actions li:first-child a { border: 1px solid; }
 }
 @media print {

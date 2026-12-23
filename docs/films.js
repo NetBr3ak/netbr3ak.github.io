@@ -1,9 +1,10 @@
 // The markup alone starts and loops every film. This file adds what markup cannot do: a click, Enter or Space
 // stops one film until it leaves the screen, the light under a film shows its position, and an animated image
 // shows the same recording when the browser refuses to play (Low Power Mode on an iPhone).
-// It also repeats the drawings while they are on screen.
+// It also repeats the drawings while they are on screen and marks the active section in the bar.
 const EVENTS_THAT_MOVE_THE_LIGHT = ["playing", "seeked", "pause"];
 const RESULT_MS = 2600;
+const READING_LINE = 0.35;
 
 function watch(film, rootMargin, react) {
   new IntersectionObserver((entries) => react(entries.at(-1).isIntersecting), { rootMargin }).observe(film);
@@ -98,3 +99,16 @@ function animate(drawing) {
 }
 
 document.querySelectorAll(".fig").forEach(animate);
+
+// The last passed section keeps its mark until the next section with a link arrives. Contact is too short to reach the line.
+const links = [...document.querySelectorAll(".sections a")];
+const headings = links.map((link) => document.querySelector(link.hash));
+
+function markSection() {
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = atEnd ? links.length - 1 : headings.findLastIndex((heading) => heading.getBoundingClientRect().top <= innerHeight * READING_LINE);
+  links.forEach((link, i) => { link.ariaCurrent = i === active ? "location" : null; });
+}
+
+for (const event of ["scroll", "resize", "load"]) addEventListener(event, markSection, { passive: true });
+markSection();
