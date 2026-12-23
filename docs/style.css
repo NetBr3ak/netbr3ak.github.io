@@ -16,6 +16,7 @@
   --trace: linear-gradient(90deg, var(--line), var(--cobalt) 45%, var(--azure) 75%, var(--sky));
   /* t^3 * (t * (6t - 15) + 10), the curve of the signature. */
   --glide: linear(0, .0007, .0051, .0161, .0355, .0645, .1035, .1522, .2099, .2752, .3466, .4222, .5, .5778, .6534, .7248, .7901, .8478, .8965, .9355, .9645, .9839, .9949, .9993, 1);
+  --settle: cubic-bezier(.22, .8, .3, 1);
   --ease: cubic-bezier(.16, 1, .3, 1);
   --sans: "Helvetica Neue", "Nimbus Sans", FreeSans, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -62,7 +63,7 @@ main, main :is(a, button) { scroll-margin-top: calc(var(--bar) + 1rem); }
 /* The light above a heading stays in view with it. */
 h2 { scroll-margin-top: calc(var(--bar) + 2.75rem); }
 .nowrap { white-space: nowrap; }
-.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .skip:focus { position: absolute; top: .5em; z-index: 4; padding: 1em; background: var(--paper); }
 
 /* The light leaves its place, exits right, returns from the left and stops where it began: 6 s of travel, 2 s of rest. */
@@ -248,20 +249,6 @@ section > h2 + * { margin-top: 1.5rem; }
 /* What I build: the drawing has its own panel, and the paragraph stays under its heading. */
 .build article + article { margin-top: var(--row); }
 .build p { margin-top: .75rem; }
-.fig { padding: 1.5rem; background: var(--wash); }
-.fig svg {
-  display: block;
-  width: min(100%, 27rem);
-  height: auto;
-  margin-inline: auto;
-  overflow: visible;
-  fill: none;
-  stroke: currentColor;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  stroke-width: 1.4;
-  text-anchor: middle;
-}
 @media (width < 56rem) {
   .build article { display: grid; }
   .build .fig { order: 1; margin-top: 1.25rem; }
@@ -270,105 +257,138 @@ section > h2 + * { margin-top: 1.5rem; }
   .build article { grid-template-rows: auto 1fr; }
   .build .fig { grid-area: 1 / 2 / span 2; }
 }
-.fig text { fill: currentColor; stroke: none; font-size: 17px; font-weight: 500; letter-spacing: -.02em; }
-.fig .code { font-family: var(--mono); letter-spacing: -.04em; }
-.fig .guide { stroke: var(--line); }
-.fig .shade { stroke: none; fill: var(--line); }
-.fig .nodes { stroke-width: 6; }
-.fig .carbon { fill: currentColor; }
-.fig .paper { fill: var(--paper); }
-.fig .tint { fill: color-mix(in srgb, var(--sky) 22%, var(--paper)); }
-.fig .signal { stroke: var(--azure); stroke-width: 2; }
-.fig .solid, .fig .correct { fill: var(--azure); stroke: var(--azure); }
-.fig .etch { stroke: var(--paper); }
-.fig .reverse, .fig .correct text { fill: var(--paper); }
 
-/* Each drawing is complete at 4.3 s, holds the result for 2.6 s and runs again. The base style is the finished picture. */
-.fig :where([class], .serial > g) {
-  animation-duration: 7.35s;
-  animation-timing-function: cubic-bezier(.3, 0, .2, 1);
-  animation-iteration-count: infinite;
+/* The drawings of szymonjedryczko.vercel.app. Every part appears --at seconds into the run. The base style is the finished
+   picture, and films.js repeats the run while the drawing is on screen. */
+.fig {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip;
+  padding: 1.5rem;
+  background: var(--wash);
 }
-/* Both batches, including the corrected token, finish before the serial row. */
-.fig .serial > g:first-child { animation-name: frame-a; }
-.fig .acquire, .fig .batch-one, .fig .serial > g:nth-child(2) { animation-name: frame-b; }
-.fig .identify, .fig .checked { animation-name: frame-c; }
-.fig .match, .fig .batch-two, .fig .serial > g:nth-child(3) { animation-name: frame-d; }
-.fig .fusion, .fig .strike, .fig .serial > g:nth-child(4) { animation-name: frame-e; }
-.fig .ranking, .fig .serial > g:nth-child(5) { animation-name: frame-f; }
-.fig .verify, .fig .serial > g:nth-child(6) { animation-name: frame-g; }
-.fig .classify, .fig .serial > g:nth-child(7) { animation-name: frame-h; }
-.fig .result, .fig .serial > g:last-child { animation-name: frame-i; }
-@keyframes frame-a { 0%, 100% { opacity: 0; } 4.5%, 94% { opacity: 1; } }
-@keyframes frame-b { 0%, 6%, 100% { opacity: 0; } 10.5%, 94% { opacity: 1; } }
-@keyframes frame-c { 0%, 12%, 100% { opacity: 0; } 16.5%, 94% { opacity: 1; } }
-@keyframes frame-d { 0%, 18%, 100% { opacity: 0; } 22.4%, 94% { opacity: 1; } }
-@keyframes frame-e { 0%, 23.9%, 100% { opacity: 0; } 28.4%, 94% { opacity: 1; } }
-@keyframes frame-f { 0%, 29.9%, 100% { opacity: 0; } 34.4%, 94% { opacity: 1; } }
-@keyframes frame-g { 0%, 35.9%, 100% { opacity: 0; } 40.4%, 94% { opacity: 1; } }
-@keyframes frame-h { 0%, 46.4%, 100% { opacity: 0; } 50.9%, 94% { opacity: 1; } }
-@keyframes frame-i { 0%, 52.4%, 100% { opacity: 0; } 58.4%, 94% { opacity: 1; } }
+.fig > div { font-size: min(1rem, 4.6cqi); line-height: 1.25; }
+.fig :is(b, strong) { font-weight: 700; }
+.fig b, .fig text { font-variant-numeric: tabular-nums; }
+.fig i { font-style: normal; }
+.fig .heads { min-height: 0; padding-bottom: .4em; color: var(--ink-2); }
+.heads > * { font-size: .85em; }
+.fig svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.25; }
 
-.fig .reject { translate: 0 48px; animation-name: frame-d; }
-/* Split the query into two searches, merge their hits and move the best passage to the top. */
-.fig .branch { animation-name: split-query; }
-.fig .field { animation-name: turn-field; }
-.fig .layers { animation-name: spread-paper; --lift: 10px; }
-.fig .top-sheet { animation-name: spread-paper; --lift: 20px; }
-.fig .merge { animation-name: merge-hits; }
-.fig .winner { animation-name: reorder; --shift: 38px; }
-.fig .lower { animation-name: reorder; --shift: -19px; }
-.fig .cite { animation-name: cite; }
-@keyframes split-query {
-  0%, 3%, 100% { clip-path: inset(-3px 50%); }
-  10.5%, 94% { clip-path: inset(-3px); }
+.question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  min-height: 3em;
+  padding-inline: .9em;
+  background: var(--paper);
 }
-@keyframes turn-field {
-  0%, 4.5%, 100% { rotate: 45deg; }
-  19.5%, 94% { rotate: 0deg; }
+.question svg { flex: none; width: 1.25em; stroke-width: 1.75; }
+.passages { margin-block: 1.15em; }
+.passage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr) 5.5em 5.5em;
+  align-items: center;
+  column-gap: 1em;
+  min-height: 2.75em;
+  padding-inline: .9em;
+  background: var(--paper);
 }
-@keyframes spread-paper {
-  0%, 4.5%, 100% { translate: 0 var(--lift); }
-  18%, 94% { translate: none; }
+.passage:not(.heads) { box-shadow: inset 0 -1px var(--wash); }
+.passage.heads { background: none; }
+.passage .best { position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--azure); }
+.bar { height: .4em; background: var(--hair); }
+.bar i { display: block; width: var(--to); height: 100%; background: var(--azure); }
+.answer { min-height: 4.5em; background: var(--paper); }
+.answer > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  justify-content: space-between;
+  gap: .15em 1em;
+  min-height: inherit;
+  padding: .5em .9em;
+  background: var(--azure);
+  color: var(--paper);
 }
-@keyframes merge-hits {
-  0%, 19.5%, 100% { clip-path: inset(-3px -3px 100%); }
-  26.9%, 94% { clip-path: inset(-3px); }
-}
-@keyframes reorder {
-  0%, 35.9%, 100% { translate: 0 var(--shift); }
-  44.9%, 94% { translate: none; }
-}
-@keyframes cite {
-  0%, 43.4%, 100% { clip-path: inset(-3px 100% -3px -3px); }
-  52.4%, 94% { clip-path: inset(-3px); }
+.answer strong { font-size: 1.5em; letter-spacing: -.03em; }
+@container (width < 26rem) {
+  .passage { grid-template-columns: 2.4em minmax(0, 1fr) 4.6em 3.2em; column-gap: .6em; padding-inline: .6em; min-height: 3.25em; }
+  .question, .answer > div { padding-inline: .6em; }
 }
 
-/* Detection precedes movement. Both IDs follow their vehicles until classification. */
-.fig .car { --drive: 72px -36px; animation-name: drive; }
-.fig .van { --drive: 32px -16px; animation-name: drive; }
-.fig .phase { animation-name: track-phase; }
-@keyframes drive {
-  0%, 12%, 100% { translate: var(--drive); }
-  46.4%, 94% { translate: none; }
+.road { width: 100%; overflow: hidden; background: var(--paper); }
+.road .lane { stroke: var(--line); }
+.road .trail { stroke: var(--sky); stroke-dasharray: 1 7; stroke-linecap: round; stroke-width: 2.5; }
+.road .body { fill: var(--paper); }
+.road .glass { fill: currentColor; stroke: none; }
+.road .mask { fill: var(--sky); fill-opacity: .45; stroke: none; }
+.road .box { stroke: var(--azure); stroke-width: 2; }
+.road .tag { fill: var(--azure); stroke: none; }
+.road text { fill: var(--paper); stroke: none; font-size: 15px; font-weight: 700; }
+.objects { margin-top: 1.15em; }
+.object { min-height: 2.75em; background: var(--paper); box-shadow: inset 0 -1px var(--wash); }
+.object > div, .object.heads {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: inherit;
+  padding-inline: .9em;
 }
-@keyframes track-phase {
-  0%, 12%, 100% { translate: -262px; }
-  16.5%, 44.9% { translate: -131px; }
-  49.4%, 94% { translate: none; }
+.object.heads { min-height: 0; background: none; box-shadow: none; }
+
+.writing { display: flex; justify-content: space-between; min-height: 1.25em; }
+.writing b { color: var(--azure); }
+.tokens { display: flex; margin-block: .85em 2.75em; font: 1.1em/1 var(--mono); }
+.pass { position: relative; display: flex; padding-bottom: .55em; }
+.pass + .pass:has(> .word:first-child), .token + .word { margin-inline-start: .5em; }
+.token { position: relative; padding: .7em .5em; background: var(--paper); box-shadow: inset 0 0 0 1px var(--hair); }
+.token + .token:not(.word), .pass + .pass:not(:has(> .word:first-child)) { margin-inline-start: -1px; }
+.token .checked { position: absolute; inset: 0; border: 1px solid var(--ink); }
+.token .corrected { display: block; margin: -.7em -.5em; padding: .7em .5em; background: var(--azure); color: var(--paper); }
+.drafted { margin-bottom: 4em; }
+.rejected {
+  position: absolute;
+  top: calc(100% + .75rem);
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--ink-2);
+}
+.rejected .strike { position: absolute; top: calc(50% - 1px); width: 70%; height: 2px; background: var(--azure); }
+
+@container (width >= 26rem) {
+  .tokens { font-size: 1.45em; }
 }
 
-/* The rejected draft leaves its slot before the corrected token arrives. */
-.fig .die { animation-name: seat-die; }
-.fig .reject { animation-name: frame-d, reject-token; }
-@keyframes seat-die {
-  0%, 100% { translate: 0 -12px; }
-  9%, 94% { translate: none; }
+/* A light crosses a line once and leaves its trace. */
+.sweep { position: absolute; inset: auto 0 0; height: 2px; overflow: hidden; background: var(--hair); }
+.sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--trace);
+  animation: cross var(--for) var(--glide) var(--at) both;
 }
-@keyframes reject-token {
-  0%, 28.4%, 100% { translate: none; }
-  35.9%, 94% { translate: 0 48px; }
-}
+.pass .sweep { background: none; }
+
+.fig [style] { animation: .5s var(--ease) var(--at) both; animation-duration: var(--for, .5s); }
+.fig .fade { animation-name: appear; }
+.fig .wipe { animation-name: wipe; animation-timing-function: var(--glide); }
+.fig .grow { animation-name: grow; transform-origin: left; }
+.fig .move { animation-name: arrive; animation-timing-function: var(--settle); }
+.fig .lock { animation-name: appear, lock; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes arrive { from { translate: var(--from); } }
+@keyframes lock { from { scale: 1.25; } }
+@keyframes cross { from { transform: translateX(-101%); } }
 
 /* Rows under a hairline: jobs, open-source work, repositories and tools. */
 .roles article, .oss li, .stack > div { padding-top: 1.25rem; border-top: 1px solid var(--hair); }
