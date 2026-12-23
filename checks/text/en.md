@@ -15,13 +15,13 @@ I bring AI projects into production and run in-house AI training sessions.
 I work on LLM and RAG applications with hybrid search, MCP servers, local inference in llama.cpp, computer vision with RF-DETR and R&D projects. I write Python and Rust.
 ## What I build
 ### RAG: document search
-Diagram of hybrid search: the query goes to search by meaning and to BM25, RRF fuses the results, a reranker sets the order and the answer cites its source page. complaint deadline meaning BM25 RRF rerank p. 12
+What is the deadline for complaints? meaning words p. 12 Complaints: within 14 days p. 7 Returns without a reason p. 31 The office handles complaints p. 44 Deliveries: Tuesday, Thursday 14 days after delivery supplier contract, page 12 Diagram: a question about the complaint deadline reaches four document passages. Each gets a score for meaning and for keywords, the best one moves to the top, and the answer names the file and page.
 The model answers from your documents and names the source page. I combine search by meaning with BM25 keyword search, then a reranker puts the best match first.
 ### Computer vision with RF-DETR
-Diagram: the model detects two vehicles on a road, tracks each under a stable ID and classifies it. 0.94 #07 0.91 #12 car van detect track classify
+12 07 number type confidence 07 car 94% 12 van 91% Diagram: a car and a van drive along a road seen from above. Each has a box with a fixed number, and the table below gives its type and the model’s confidence.
 I build object detection and segmentation with RF-DETR. Tracking gives each object a stable ID, and classification says what it is.
 ### Models on local hardware
-Text generation by an open language model in llama.cpp: plain decoding adds one token at a time, speculative decoding checks several drafted tokens at once and rejects a wrong one. llama.cpp, open language model plain decoding speculative decoding Mod els run on one G PU Mod els run on one G PC rejected PU
+One piece at a time 5 passes Your data stays in house Several pieces at once 2 passes Your data stays in house home Diagram: the same sentence is written twice. Plain decoding adds one token at a time and needs five passes. Speculative decoding checks several drafted tokens at once, rejects a wrong one and finishes in two.
 I run open language models on one graphics card, without sending data to the cloud. I speed them up with speculative decoding in llama.cpp: several tokens are drafted ahead, and the model checks them in one pass.
 
 ## Experience

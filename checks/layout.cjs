@@ -92,9 +92,9 @@ async function checkLinks(page, label) {
   if (top < bar || top > innerHeight) problems.push(`${label}: Experience heading at ${Math.round(top)} px after the click, bar ends at ${Math.round(bar)}`);
 }
 
-// Every demo has one link, its localised film and a target that covers the film. At 1280 the cards fill two columns without overlaps.
-function checkProjects(page, label, width) {
-  return page.evaluate((width) => {
+// Every demo has one address, on its name and over the whole film, and its localised film. The cards share one left edge and never overlap.
+function checkProjects(page, label) {
+  return page.evaluate(() => {
     const found = [];
     const demos = [...document.querySelectorAll('.projects > li.demo')];
     const lang = document.documentElement.lang;
@@ -112,8 +112,8 @@ function checkProjects(page, label, width) {
     for (const [index, card] of demos.entries()) {
       const slug = slugs[index];
       const url = urls[slug];
-      if (card.querySelector('a')?.href !== url || document.querySelectorAll(`.projects a[href="${url}"]`).length !== 1) {
-        found.push(`expected one linked demo for ${slug}`);
+      if (card.querySelector('a')?.href !== url || document.querySelectorAll(`.projects a[href="${url}"]`).length !== 2) {
+        found.push(`expected a linked name and a linked film for ${slug}`);
       }
       const imgs = card.querySelectorAll('img');
       const img = imgs[0];
@@ -124,17 +124,17 @@ function checkProjects(page, label, width) {
       }
       img.scrollIntoView({ block: 'center', behavior: 'instant' });
       const { x, y, width: w, height: h } = img.getBoundingClientRect();
-      if (document.elementFromPoint(x + w / 2, y + h / 2) !== card.querySelector('.film button')) {
-        found.push(`a click on the film does not reach its stop target: ${slug}`);
+      if (document.elementFromPoint(x + w / 2, y + h / 2) !== card.querySelector('.film a')) {
+        found.push(`a click on the film does not reach its link: ${slug}`);
       }
     }
-    if (width >= 1280 && new Set(demos.map((c) => Math.round(c.getBoundingClientRect().left))).size !== 2) found.push('demo cards are not in two columns');
+    if (new Set(demos.map((c) => Math.round(c.getBoundingClientRect().left))).size !== 1) found.push('demo cards do not share one left edge');
     const cells = [...document.querySelectorAll(':is(.projects, .oss) > li')].map((li) => li.getBoundingClientRect());
     cells.forEach((a, i) => cells.slice(i + 1).forEach((b) => {
       if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) found.push('two project cells overlap');
     }));
     return found;
-  }, width).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
+  }).then((found) => found.forEach((p) => problems.push(`${label}: ${p}`)));
 }
 
 // Ranges of every word of a text block; a word whose rects sit on two lines broke inside itself.
@@ -184,7 +184,7 @@ async function checkPhoneRows(page, label) {
         await checkImages(page, label, width);
         await checkLinks(page, label);
       }
-      await checkProjects(page, label, width);
+      await checkProjects(page, label);
       await context.close();
     }
     for (const width of [900, 1280, 1440]) {

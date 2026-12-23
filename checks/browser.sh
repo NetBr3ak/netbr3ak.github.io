@@ -1,5 +1,5 @@
 #!/bin/sh
-# Browser checks on a Linux machine, from the repository root: sh checks/browser.sh
+# Browser checks on Linux or macOS, from the repository root: sh checks/browser.sh
 # The caller puts html-validate on PATH and Playwright and @axe-core/playwright on NODE_PATH; nothing is installed.
 # Results land in test-results/ (frames/ and og/).
 html-validate docs/index.html docs/pl/index.html docs/404.html

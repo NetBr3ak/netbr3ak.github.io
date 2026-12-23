@@ -134,15 +134,17 @@ function getLineLengths(page, selector) {
     }
   }
 
+  // The link over a film repeats the link beside it, so it is for the pointer only.
+  const STOPS = 'a:not([tabindex]), .film button';
   // Keyboard path: Tab must visit every link and every film in DOM order; one focus frame per scheme on an inline link.
   for (const scheme of ['light', 'dark']) {
     for (const [lang, path] of Object.entries(PAGES)) {
       const { context, page } = await open(browser, path, { width: 1280, height: 800, scheme });
-      const links = await page.locator('a, .film button').count();
+      const links = await page.locator(STOPS).count();
       const order = [];
       for (let i = 0; i < links; i++) {
         await page.keyboard.press('Tab');
-        order.push(await page.evaluate(() => [...document.querySelectorAll('a, .film button')].indexOf(document.activeElement)));
+        order.push(await page.evaluate((stops) => [...document.querySelectorAll(stops)].indexOf(document.activeElement), STOPS));
         if (i === 1 && lang === 'en') await page.screenshot({ path: `${OUT}/en-1280-${scheme}-focus.png` });
       }
       const expected = [...Array(links).keys()];

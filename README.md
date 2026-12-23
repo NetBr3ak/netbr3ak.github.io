@@ -3,7 +3,7 @@
 The personal profile page of Szymon Jędryczko, in English (`docs/index.html`) and Polish (`docs/pl/index.html`).
 Static HTML with one shared stylesheet and one small script: no build step, no font files and no requests to other sites. The page is the sibling of szymonjedryczko.vercel.app: white ground, ink, one azure accent, the same type scale and one axis at 40% of the content width. Both take their look from the author's email signature. There is one light theme, also on a dark system.
 
-The opening repeats the signature: the name over the role, a grey line with a travelling light, then the portrait with the contacts beside it. The same light marks the start of every section and the position of every film. All motion is CSS; the script repeats the drawings and moves the light under a film. It runs on every device and width, also when the system asks for reduced motion (owner rule, 2026-11-30).
+The opening repeats the signature: the name over the role, a grey line with a travelling light, then the portrait with the contacts beside it. The same light marks the start of every section. All motion is CSS; the script repeats the drawings. It runs on every device and width, also when the system asks for reduced motion (owner rule, 2026-11-30).
 
 Published at https://netbr3ak.github.io/ (English) and https://netbr3ak.github.io/pl/ (Polish).
 GitHub Pages publishes branch `main`, folder `/docs`; only the files in `docs/` become pages, and the folder name is not part of any URL.
@@ -16,11 +16,10 @@ The small drawings beside the open-source rows show the state of each contributi
 
 ## Films
 
-Paste Shield, AstrOS, Helio and Millwright show screen recordings. Every film that shows at least one pixel plays, all at the same time, in a loop. The markup alone does this (`autoplay muted loop playsinline`). `docs/films.js` adds what markup cannot do:
+Six of the seven projects show a recording of their interface, and BETON shows a drawing of one edit. Every film that shows at least one pixel plays, all at the same time, in a loop. The markup alone does this (`autoplay muted loop playsinline`). A click on a film opens its application: a link with the address of the name beside it covers the frame (owner, 24 December 2026). Nothing shows the position of a film. `docs/films.js` adds what markup cannot do:
 
-- a click, Enter or Space stops one film until it leaves the screen; nothing is stored,
+- Enter or Space on a focused film stops only that one until it leaves the screen; nothing is stored,
 - playback starts half a screen before the film arrives and rests further away and in a hidden tab,
-- the light under the film shows its position,
 - an animated AVIF shows the same recording when the browser refuses to play, for example on an iPhone in Low Power Mode.
 
 ## Files

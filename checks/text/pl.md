@@ -15,13 +15,13 @@ Doprowadzam projekty AI do wdrożenia i prowadzę w firmie szkolenia z AI.
 Zajmuję się aplikacjami LLM i RAG z wyszukiwaniem hybrydowym, serwerami MCP, lokalnymi modelami w llama.cpp, wizją komputerową z użyciem RF-DETR i pracami R&D. Piszę w Pythonie i Ruście.
 ## Co buduję
 ### RAG: wyszukiwanie w dokumentach
-Schemat wyszukiwania hybrydowego: zapytanie trafia do wyszukiwania po znaczeniu i do BM25, RRF scala wyniki, reranker ustala kolejność, a odpowiedź podaje stronę źródła. termin reklamacji znaczenie BM25 RRF rerank s. 12
+Ile mamy dni na reklamację? znaczenie słowa s. 12 Reklamacja: 14 dni od odbioru s. 7 Zwrot bez podania przyczyny s. 31 Reklamacje przyjmuje biuro s. 44 Dostawy: wtorek i czwartek 14 dni od odbioru towaru umowa z dostawcą, strona 12 Schemat: program porównuje pytanie o termin reklamacji z czterema fragmentami dokumentów. Każdy dostaje ocenę za znaczenie i za słowa kluczowe, najlepszy trafia na górę listy, a odpowiedź podaje plik i stronę.
 Model odpowiada na podstawie dokumentów. Wyszukiwanie po znaczeniu łączę z wyszukiwaniem po słowach kluczowych (BM25), a reranker ustala kolejność wyników.
 ### Wizja komputerowa z RF-DETR
-Schemat: model wykrywa dwa pojazdy na drodze, śledzi każdy pod stałym numerem i określa jego typ. 0,94 #07 0,91 #12 osobowy dostawczy wykrycie śledzenie klasyfikacja
+12 07 numer typ pewność 07 osobowy 94% 12 dostawczy 91% Schemat: samochód osobowy i dostawczy jadą drogą widzianą z góry. Każdy ma ramkę ze stałym numerem, a tabela pod drogą podaje jego typ i pewność modelu.
 Do wykrywania i segmentacji obiektów na obrazie używam RF-DETR. Śledzenie nadaje każdemu obiektowi stały numer, a klasyfikacja określa jego typ.
 ### Modele na własnym sprzęcie
-Generowanie tekstu przez otwarty model językowy w llama.cpp: zwykłe dekodowanie dodaje token po tokenie, dekodowanie spekulatywne sprawdza kilka proponowanych tokenów naraz i odrzuca błędny. llama.cpp, otwarty model językowy zwykłe dekodowanie dekodowanie spekulatywne Mod ele dzia łają na jednym G PU Mod ele dzia łają na jednym G PC odrzucony PU
+Po jednym fragmencie 6 przebiegów Dane zosta ją w fir mie Kilka fragmentów naraz 2 przebiegi Dane zosta ją w fir mie my Schemat: to samo zdanie powstaje dwa razy. Zwykłe dekodowanie dodaje token po tokenie w sześciu przebiegach, spekulatywne sprawdza kilka proponowanych tokenów naraz, odrzuca błędny i kończy w dwóch.
 Uruchamiam otwarte modele językowe na jednej karcie graficznej, bez wysyłania danych do chmury. Przyspieszam je dekodowaniem spekulatywnym w llama.cpp: program proponuje kilka tokenów naprzód, a model sprawdza je w jednym przebiegu.
 
 ## Doświadczenie

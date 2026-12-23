@@ -20,7 +20,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.path, self.stack, self.tags, self.text, self.jsonld = path, [], [], [], []
-        self.links, self.headings = [], []
+        self.links, self.film_links, self.headings = [], [], []
         self.feed(Path(path).read_text(encoding="utf-8"))
         self.close()
 
@@ -28,6 +28,8 @@ class Page(HTMLParser):
         self.tags.append((tag, dict(attrs)))
         if tag == "a" and "main" in self.stack:
             self.links.append([dict(attrs).get("href"), ""])
+            if dict(attrs).get("aria-hidden") == "true":
+                self.film_links.append(self.links.pop()[0])
         if tag == "h2":
             self.headings.append("")
         if tag not in VOID:
@@ -92,6 +94,8 @@ def check_page(lang, path, url):
     compare(path, "words", "".join(page.text).split(), plain(md).split(), " ".join)
     md_links = [(words(t), u) for t, u in re.findall(r"\[([^\]]*)\]\(([^)]+)\)", md.replace("`", ""))]
     page_links = [(words(t), u) for u, t in page.links]
+    for address in set(page.film_links) - {u for u, _ in page.links}:
+        problems.append(f"{path}: a film opens {address}, which no text link names")
     compare(path, "links", page_links, md_links, lambda pairs: [f"{t} -> {u}" for t, u in pairs])
     blocks = []
     for number, block in enumerate(page.jsonld, 1):

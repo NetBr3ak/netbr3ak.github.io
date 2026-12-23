@@ -422,8 +422,7 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 .demo .text-link { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); letter-spacing: -.025em; }
 .demo .row-head + p { margin-top: .25rem; }
 .demo .film { margin-top: 1.25rem; }
-/* The line of the last film hangs 2 px under it. */
-.projects { margin-top: var(--row); padding-bottom: 2px; }
+.projects { margin-top: var(--row); }
 .projects .demo + li { margin-top: var(--row); }
 @media (min-width: 56rem) {
   .demo { display: grid; grid-template-columns: var(--columns); column-gap: var(--gap); align-items: start; }
@@ -433,17 +432,16 @@ section > h3 { margin: var(--row) 0 1.25rem; }
 /* A film. The first frame lies under it, so a late or refused film never leaves a hole. */
 .film { position: relative; aspect-ratio: var(--wide); background: var(--wash); }
 .film::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--hair); pointer-events: none; }
-.film :is(img, video, button) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.film button { appearance: none; border: 0; padding: 0; background: none; cursor: pointer; }
-.film button:active { background: color-mix(in oklch, var(--azure) 8%, transparent); }
+.film :is(img, video, button, a) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.film button { appearance: none; border: 0; padding: 0; background: none; }
+.film:has(a:hover)::after { border-color: var(--azure); }
+.film a:active { background: color-mix(in oklch, var(--azure) 8%, transparent); }
 .film button:focus-visible { outline-offset: 3px; }
-.progress { position: absolute; inset: 100% 0 auto; height: 2px; overflow: hidden; background: var(--line); }
-.progress span { position: absolute; inset: 0; background: var(--trace); transform: translateX(-100%); }
 @media (width < 36rem) {
   .film { aspect-ratio: var(--tall); }
 }
 @media (scripting: none) {
-  .film button, .progress { display: none; }
+  .film button { display: none; }
 }
 
 /* Small drawings beside a name: upstream work is grey, the author's own work is ink, its way back to the main line is azure.

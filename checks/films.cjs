@@ -8,7 +8,7 @@ const { chromium, webkit } = require('playwright');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 const PAGES = { en: '/', pl: '/pl/' };
 const SCREENS = [[1280, 800], [375, 812]];
-const FILMS = 4;
+const FILMS = 7;
 const problems = [];
 
 function serve(request, response) {
@@ -109,12 +109,12 @@ async function checkLoop(page, label) {
   }
 }
 
-// A click, Enter and Space stop one film. It plays again after a second press, and after it leaves the screen and returns.
+// Enter and Space stop one film. It plays again after a second press, and after it leaves the screen and returns.
 async function checkStop(page, label) {
   const film = page.locator('.film').first();
   const other = page.locator('.film').nth(1);
   const isPaused = (target) => target.locator('video').evaluate((video) => video.paused);
-  const press = { click: () => film.click(), Enter: () => film.locator('button').press('Enter'), Space: () => film.locator('button').press('Space') };
+  const press = { Enter: () => film.locator('button').press('Enter'), Space: () => film.locator('button').press('Space') };
   const show = () => film.evaluate((el) => el.scrollIntoView({ block: 'end' }));
   for (const [name, stop] of Object.entries(press)) {
     await show();
@@ -131,6 +131,22 @@ async function checkStop(page, label) {
     await checkVisibleFilmsMove(page, `${label} back on the screen after ${name}`);
   }
   if (await page.evaluate(() => localStorage.length + sessionStorage.length)) problems.push(`${label}: a stop is stored`);
+}
+
+// A click on a film opens the address of the link beside it. Nothing under the film shows its position.
+async function checkLinks(page, label) {
+  await page.route((url) => url.hostname !== '127.0.0.1', (route) => route.fulfill({ body: 'opened' }));
+  const home = page.url();
+  for (let i = 0; i < FILMS; i++) {
+    // A fresh page for each film: WebKit can wait forever for a page brought back by goBack().
+    await page.goto(home);
+    const card = page.locator('.demo').nth(i);
+    const address = await card.locator('.row-head a').getAttribute('href');
+    const film = card.locator('.film');
+    const { width, height } = await film.boundingBox();
+    await film.click({ position: { x: width / 2, y: height - 2 } });
+    await page.waitForURL(address, { timeout: 5000 }).catch(() => problems.push(`${label}: a click on film ${i} does not open ${address}`));
+  }
 }
 
 async function withPage(browser, base, options, check) {
@@ -157,6 +173,7 @@ async function checkBrowser(type, base) {
         await checkOnePixel(page, label);
         await checkLoop(page, label);
         await checkStop(page, label);
+        await checkLinks(page, label);
       });
       // The markup alone, as in a browser that blocks scripts. The WebKit build of Playwright ignores the autoplay attribute,
       // also on a page with one bare video, so only Chromium can show this.
@@ -191,6 +208,6 @@ async function checkBrowser(type, base) {
   server.close();
   server.closeAllConnections();
   console.log(problems.join('\n'));
-  console.log(problems.length ? `fail: ${problems.length} film problems` : 'ok: every visible film plays, loops and stops alone');
+  console.log(problems.length ? `fail: ${problems.length} film problems` : 'ok: every visible film plays, loops, stops alone and opens its application');
   process.exit(problems.length ? 1 : 0);
 })();
