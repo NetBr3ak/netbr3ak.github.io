@@ -1,5 +1,4 @@
-// The reader's stored choices, applied before the first paint, so a saved theme never flashes and stopped motion never starts.
-// No entry, or storage refused, means the system's own setting.
+// Apply stored choices before the first paint.
 try {
   const { dataset } = document.documentElement;
   const theme = localStorage.getItem("theme");
