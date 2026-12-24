@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">hdfour</title>
+  <rect width="24" height="24" rx="4.8" fill="#F0ECE6"/>
+  <path fill="#1A1814" d="M3 3h5.5v5.5H3ZM9.25 3h5.5v5.5h-5.5ZM15.5 3H21v5.5h-5.5ZM3 9.25h5.5v5.5H3ZM15.5 9.25H21v5.5h-5.5ZM3 15.5h5.5V21H3Z"/>
+  <path fill="#1868E2" d="M9.25 9.25h5.5v5.5h-5.5ZM9.25 15.5h5.5V21h-5.5ZM15.5 15.5H21V21h-5.5Z"/>
+</svg>

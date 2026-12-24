@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">Tenzan Millwright</title>
+  <style>.ground{fill:#F0ECE6}.body{fill:#1A1814}.accent{fill:#02629C}@media(prefers-color-scheme:dark){.ground{fill:#1A1814}.body{fill:#F0ECE6}.accent{fill:#5FA5DE}}</style>
+  <rect class="ground" width="24" height="24" rx="4.8"/>
+  <path class="body" d="M3 12L3 6L9 3L9 6L15 3L15 6L21 3L21 12Z"/>
+  <path class="accent" d="M3 13.5L14 13.5L14 16.5L3 16.5ZM10 18L21 18L21 21L10 21Z"/>
+</svg>

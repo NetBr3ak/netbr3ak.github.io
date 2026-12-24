@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">llm.wasm</title>
+  <rect width="24" height="24" rx="4.8" fill="#FF7939"/>
+  <path fill="none" stroke="#1A1814" stroke-width="1.8" stroke-linejoin="round" d="M5.25 9.75 12 6l6.75 3.75L12 13.5ZM5.25 13.5 12 17.25l6.75-3.75"/>
+</svg>

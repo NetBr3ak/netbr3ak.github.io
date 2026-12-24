@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">BETON</title>
+  <rect width="24" height="24" rx="4.8" fill="#F0ECE6"/>
+  <path fill="#1A1814" d="M3 4h9.5v4.75H3ZM13.5 4H21v4.75h-7.5ZM3 9.75h4.5v4.75H3ZM18.5 9.75H21v4.75h-2.5ZM3 15.5h9.5v4.75H3ZM13.5 15.5H21v4.75h-7.5Z"/>
+  <path fill="#B3261E" d="M8.5 9.75h9v4.75h-9Z"/>
+</svg>

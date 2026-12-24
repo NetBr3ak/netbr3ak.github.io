@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">Tenzan Paste Shield</title>
+  <style>.ground{fill:#F0ECE6}.body{fill:#1A1814}.accent{fill:#8C2460}@media(prefers-color-scheme:dark){.ground{fill:#1A1814}.body{fill:#F0ECE6}.accent{fill:#FA8CC3}}</style>
+  <rect class="ground" width="24" height="24" rx="4.8"/>
+  <path class="body" d="M3 4.25L9 4.25L9 2L15 2L15 4.25L21 4.25L21 21.75L3 21.75ZM5.5 6.75L5.5 19.25L18.5 19.25L18.5 6.75ZM6.75 9.5L17.25 9.5L17.25 12L6.75 12Z"/>
+  <path class="accent" d="M6.75 15.25A1.25 1.25 0 0 1 9.25 15.25A1.25 1.25 0 0 1 6.75 15.25ZM10.75 15.25A1.25 1.25 0 0 1 13.25 15.25A1.25 1.25 0 0 1 10.75 15.25ZM14.75 15.25A1.25 1.25 0 0 1 17.25 15.25A1.25 1.25 0 0 1 14.75 15.25Z"/>
+</svg>

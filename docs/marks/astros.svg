@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">Tenzan AstrOS</title>
+  <style>.ground{fill:#F0ECE6}.body{fill:#1A1814}.accent{fill:#02736E}@media(prefers-color-scheme:dark){.ground{fill:#1A1814}.body{fill:#F0ECE6}.accent{fill:#51CEC7}}</style>
+  <rect class="ground" width="24" height="24" rx="4.8"/>
+  <path class="body" d="M16.5 13L21.25 17.75L17.75 21.25L13 16.5ZM7.5 11L2.75 6.25L6.25 2.75L11 7.5Z"/>
+  <path class="accent" d="M12 8.5L15.5 12L12 15.5L8.5 12Z"/>
+</svg>

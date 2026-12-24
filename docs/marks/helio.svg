@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">Tenzan Helio</title>
+  <style>.ground{fill:#F0ECE6}.body{fill:#1A1814}.accent{fill:#AF5A21}@media(prefers-color-scheme:dark){.ground{fill:#1A1814}.body{fill:#F0ECE6}.accent{fill:#E48B53}}</style>
+  <rect class="ground" width="24" height="24" rx="4.8"/>
+  <path class="body" d="M4.5 8L8.25 8L6.25 12L2.5 12ZM9.75 8L13.5 8L11.5 12L11 12L11 21.5L8.5 21.5L8.5 12L7.75 12ZM15 8L18.75 8L16.75 12L13 12ZM7.25 2.5L11 2.5L9 6.5L5.25 6.5ZM12.5 2.5L16.25 2.5L14.25 6.5L10.5 6.5Z"/>
+  <path class="accent" d="M17.75 2.5L21.5 2.5L19.5 6.5L15.75 6.5Z"/>
+</svg>

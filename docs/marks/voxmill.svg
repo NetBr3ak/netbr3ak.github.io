@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-labelledby="title">
+  <title id="title">Tenzan Voxmill</title>
+  <style>.ground{fill:#F0ECE6}.body{fill:#1A1814}.accent{fill:#AC8003}@media(prefers-color-scheme:dark){.ground{fill:#1A1814}.body{fill:#F0ECE6}.accent{fill:#F2B92E}}</style>
+  <rect class="ground" width="24" height="24" rx="4.8"/>
+  <path class="body" d="M2.75 14.5L21.25 14.5L21.25 17L2.75 17ZM2.75 18.5L14.75 18.5L14.75 21L2.75 21Z"/>
+  <path class="accent" d="M2.75 5.5L5.25 5.5L5.25 10L2.75 10ZM6.75 3L9.25 3L9.25 12.5L6.75 12.5ZM10.75 4.5L13.25 4.5L13.25 11L10.75 11ZM14.75 3.5L17.25 3.5L17.25 12L14.75 12ZM18.75 6L21.25 6L21.25 9.5L18.75 9.5Z"/>
+</svg>
