@@ -398,6 +398,7 @@ li::marker { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 section > article { margin-top: var(--row); }
 section > h3 { margin: var(--row) 0 1.25rem; }
 .project-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.film + .facts { margin-top: 1.25rem; }
 .facts > div { padding-bottom: 1rem; }
 .facts > div + div { padding-top: 1rem; border-top: 1px solid var(--hair); }
 .facts dt { font-weight: 700; }

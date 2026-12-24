@@ -188,7 +188,7 @@
           </div>
           <ul>
             <li>I take AI projects from idea to production: LLM applications, RAG, MCP servers and local inference. I also work on computer vision and R&amp;D.</li>
-            <li>I built an <span class="nowrap">RF-DETR</span> vision system for camera footage: it detects, tracks and classifies objects and reads licence plates. <span class="nowrap">RF-DETR Seg-Large</span> segments a 2560 × 1440 frame in 80–120 ms on one graphics card.</li>
+            <li>I built an <span class="nowrap">RF-DETR</span> vision system for camera footage: it detects, tracks and classifies objects and reads licence plates. <span class="nowrap">RF-DETR Seg-Large</span> segments a 2560 × 1440 frame in <span class="nowrap">80–120 ms</span> on one graphics card.</li>
             <li>I write MCP servers and LLM applications in Python and Rust, with function calling and structured output.</li>
             <li>I run in-house AI training sessions.</li>
           </ul>
@@ -245,10 +245,23 @@
           <h3>Voxmill: cloud transcription for meetings</h3>
         </div>
         <div>
+          <div class="film" style="--wide:16 / 9;--tall:1">
+            <picture>
+              <source media="(width < 36rem)" srcset="media/demo-voxmill-en-tall.webp">
+              <img src="media/demo-voxmill-en-wide.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+            </picture>
+            <video autoplay muted loop playsinline loading="lazy">
+              <source media="(width < 36rem)" src="media/demo-voxmill-en-tall-h264.mp4" type="video/mp4">
+              <source src="media/demo-voxmill-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="media/demo-voxmill-en-wide-h264.mp4" type="video/mp4">
+            </video>
+            <button type="button" aria-pressed="false" aria-label="Stop the Voxmill video"></button>
+            <a href="https://tenzanlogic.com/en/voxmill/" tabindex="-1" aria-hidden="true"></a>
+          </div>
           <dl class="facts">
             <div>
               <dt>Status</dt>
-              <dd>The service is in development. An earlier version for Apple computers used Rust, TypeScript, Tauri 2 and whisper.cpp.</dd>
+              <dd>The service is in development. An earlier version for Apple computers, shown in the film, used Rust, TypeScript, Tauri 2 and whisper.cpp.</dd>
             </div>
             <div>
               <dt>Distribution</dt>
@@ -298,22 +311,22 @@
         </li>
         <li class="demo">
           <div>
-            <p class="row-head"><a href="https://tenzanlogic.com/astros/" class="text-link">AstrOS</a> <span class="period">2026</span></p>
-            <p>Pick a satellite and follow its orbit. A Rust engine uses WebGPU to calculate the positions of about 29,400 objects from the CelesTrak catalogue.</p>
+            <p class="row-head"><a href="https://tenzanlogic.com/millwright/" class="text-link">Millwright</a> <span class="period">2025</span></p>
+            <p>See how a breakdown on one of eight machines changes the production schedule. The simulator assigns orders and shows how downtime affects overall equipment effectiveness (OEE).</p>
           </div>
-          <div class="film" style="--wide:1152 / 698;--tall:1032 / 1296">
+          <div class="film" style="--wide:1152 / 648;--tall:1170 / 2100">
             <picture>
-              <source media="(width < 36rem)" srcset="media/demo-astros-en-tall.webp">
-              <img src="media/demo-astros-en-wide.webp" alt="" width="1152" height="698" loading="lazy" decoding="async">
+              <source media="(width < 36rem)" srcset="media/demo-millwright-en-tall.webp">
+              <img src="media/demo-millwright-en-wide.webp" alt="" width="1152" height="648" loading="lazy" decoding="async">
             </picture>
             <video autoplay muted loop playsinline loading="lazy">
-              <source media="(width < 36rem)" src="media/demo-astros-en-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
-              <source media="(width < 36rem)" src="media/demo-astros-en-tall-h264.mp4" type="video/mp4">
-              <source src="media/demo-astros-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
-              <source src="media/demo-astros-en-wide-h264.mp4" type="video/mp4">
+              <source media="(width < 36rem)" src="media/demo-millwright-en-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
+              <source media="(width < 36rem)" src="media/demo-millwright-en-tall-h264.mp4" type="video/mp4">
+              <source src="media/demo-millwright-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="media/demo-millwright-en-wide-h264.mp4" type="video/mp4">
             </video>
-            <button type="button" aria-pressed="false" aria-label="Stop the AstrOS video"></button>
-            <a href="https://tenzanlogic.com/astros/" tabindex="-1" aria-hidden="true"></a>
+            <button type="button" aria-pressed="false" aria-label="Stop the Millwright video"></button>
+            <a href="https://tenzanlogic.com/millwright/" tabindex="-1" aria-hidden="true"></a>
           </div>
         </li>
         <li class="demo">
@@ -338,42 +351,22 @@
         </li>
         <li class="demo">
           <div>
-            <p class="row-head"><a href="https://tenzanlogic.com/millwright/" class="text-link">Millwright</a> <span class="period">2025</span></p>
-            <p>See how a breakdown on one of eight machines changes the production schedule. The simulator assigns orders and shows how downtime affects overall equipment effectiveness (OEE).</p>
+            <p class="row-head"><a href="https://tenzanlogic.com/astros/" class="text-link">AstrOS</a> <span class="period">2026</span></p>
+            <p>Pick a satellite and follow its orbit. A Rust engine uses WebGPU to calculate the positions of about 29,400 objects from the CelesTrak catalogue.</p>
           </div>
-          <div class="film" style="--wide:1152 / 648;--tall:1170 / 2100">
+          <div class="film" style="--wide:1152 / 698;--tall:1032 / 1296">
             <picture>
-              <source media="(width < 36rem)" srcset="media/demo-millwright-en-tall.webp">
-              <img src="media/demo-millwright-en-wide.webp" alt="" width="1152" height="648" loading="lazy" decoding="async">
+              <source media="(width < 36rem)" srcset="media/demo-astros-en-tall.webp">
+              <img src="media/demo-astros-en-wide.webp" alt="" width="1152" height="698" loading="lazy" decoding="async">
             </picture>
             <video autoplay muted loop playsinline loading="lazy">
-              <source media="(width < 36rem)" src="media/demo-millwright-en-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
-              <source media="(width < 36rem)" src="media/demo-millwright-en-tall-h264.mp4" type="video/mp4">
-              <source src="media/demo-millwright-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
-              <source src="media/demo-millwright-en-wide-h264.mp4" type="video/mp4">
+              <source media="(width < 36rem)" src="media/demo-astros-en-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
+              <source media="(width < 36rem)" src="media/demo-astros-en-tall-h264.mp4" type="video/mp4">
+              <source src="media/demo-astros-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="media/demo-astros-en-wide-h264.mp4" type="video/mp4">
             </video>
-            <button type="button" aria-pressed="false" aria-label="Stop the Millwright video"></button>
-            <a href="https://tenzanlogic.com/millwright/" tabindex="-1" aria-hidden="true"></a>
-          </div>
-        </li>
-        <li class="demo">
-          <div>
-            <p class="row-head"><a href="https://github.com/NetBr3ak/llm.wasm" class="text-link">llm.wasm</a> <span class="period">2026</span></p>
-            <p>A chat with a language model that runs in a browser tab, on your own computer. The wllama engine, which is llama.cpp in WebAssembly, does the computing. The film replays a recorded answer at its measured speed.</p>
-          </div>
-          <div class="film" style="--wide:1152 / 720;--tall:1170 / 1590">
-            <picture>
-              <source media="(width < 36rem)" srcset="media/demo-llm-wasm-en-tall.webp">
-              <img src="media/demo-llm-wasm-en-wide.webp" alt="" width="1152" height="720" loading="lazy" decoding="async">
-            </picture>
-            <video autoplay muted loop playsinline loading="lazy">
-              <source media="(width < 36rem)" src="media/demo-llm-wasm-en-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
-              <source media="(width < 36rem)" src="media/demo-llm-wasm-en-tall-h264.mp4" type="video/mp4">
-              <source src="media/demo-llm-wasm-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
-              <source src="media/demo-llm-wasm-en-wide-h264.mp4" type="video/mp4">
-            </video>
-            <button type="button" aria-pressed="false" aria-label="Stop the llm.wasm video"></button>
-            <a href="https://github.com/NetBr3ak/llm.wasm" tabindex="-1" aria-hidden="true"></a>
+            <button type="button" aria-pressed="false" aria-label="Stop the AstrOS video"></button>
+            <a href="https://tenzanlogic.com/astros/" tabindex="-1" aria-hidden="true"></a>
           </div>
         </li>
         <li class="demo">
@@ -414,6 +407,26 @@
             </video>
             <button type="button" aria-pressed="false" aria-label="Stop the BETON video"></button>
             <a href="https://github.com/NetBr3ak/beton" tabindex="-1" aria-hidden="true"></a>
+          </div>
+        </li>
+        <li class="demo">
+          <div>
+            <p class="row-head"><a href="https://github.com/NetBr3ak/llm.wasm" class="text-link">llm.wasm</a> <span class="period">2026</span></p>
+            <p>A chat with a language model that runs in a browser tab, on your own computer. The wllama engine, which is llama.cpp in WebAssembly, does the computing. The film replays a recorded answer at its measured speed.</p>
+          </div>
+          <div class="film" style="--wide:1152 / 720;--tall:1170 / 1590">
+            <picture>
+              <source media="(width < 36rem)" srcset="media/demo-llm-wasm-en-tall.webp">
+              <img src="media/demo-llm-wasm-en-wide.webp" alt="" width="1152" height="720" loading="lazy" decoding="async">
+            </picture>
+            <video autoplay muted loop playsinline loading="lazy">
+              <source media="(width < 36rem)" src="media/demo-llm-wasm-en-tall-av1.mp4" type="video/mp4; codecs=av01.0.12M.08">
+              <source media="(width < 36rem)" src="media/demo-llm-wasm-en-tall-h264.mp4" type="video/mp4">
+              <source src="media/demo-llm-wasm-en-wide-av1.mp4" type="video/mp4; codecs=av01.0.05M.08">
+              <source src="media/demo-llm-wasm-en-wide-h264.mp4" type="video/mp4">
+            </video>
+            <button type="button" aria-pressed="false" aria-label="Stop the llm.wasm video"></button>
+            <a href="https://github.com/NetBr3ak/llm.wasm" tabindex="-1" aria-hidden="true"></a>
           </div>
         </li>
       </ul>

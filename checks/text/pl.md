@@ -53,7 +53,7 @@ Eminus Systems
 Po godzinach: własne produkty i wkład w open source.
 ### Voxmill: transkrypcja spotkań w chmurze
 Stan
-Usługa jest w przygotowaniu. Wcześniejsza wersja na komputery Apple powstała w Ruście i TypeScripcie, z Tauri 2 i whisper.cpp.
+Usługa jest w przygotowaniu. Wcześniejsza wersja na komputery Apple, pokazana na filmie, powstała w Ruście i TypeScripcie, z Tauri 2 i whisper.cpp.
 Dystrybucja
 Podpisywałem cyfrowo wcześniejszą wersję i jej aktualizacje. Przed wydaniem program przechodził kontrolę Apple (notaryzację).
 Dokładność
@@ -66,18 +66,18 @@ W nagraniach czytanej mowy ze zbioru testowego [FLEURS](https://huggingface.co/d
   API w Ruście podaje teraz postęp podczas podziału nagrania na mówców. Dodałem też test.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   Zanim wyślesz tekst do czatbota, zamień w nim imiona i nazwiska, adresy e-mail i klucze API na etykiety. Potem wklej odpowiedź, żeby przywrócić prawdziwe dane. Wykrywanie działa w przeglądarce i może coś pominąć, więc sprawdź tekst.
-- [AstrOS](https://tenzanlogic.com/astros/) 2026
-  Wybierz satelitę i zobacz jego orbitę. Silnik w Ruście oblicza przez WebGPU położenie około 29 400 obiektów z katalogu CelesTrak.
-- [Helio](https://helio.tenzanlogic.com/helio/pl/) 2026
-  Który falownik przestał działać i na jak długo? Raport porównuje odczyty z instalacji fotowoltaicznej i szacuje koszt utraconej energii.
 - [Millwright](https://tenzanlogic.com/millwright/) 2025
   Zobacz, jak awaria jednej z ośmiu maszyn zmienia plan produkcji. Symulator przydziela zlecenia i pokazuje, jak przestoje wpływają na efektywność maszyn (OEE).
-- [llm.wasm](https://github.com/NetBr3ak/llm.wasm) 2026
-  Czat z modelem językowym, który działa w karcie przeglądarki, na Twoim komputerze. Obliczenia wykonuje gotowy silnik wllama, czyli llama.cpp w WebAssembly. Film odtwarza zapisaną odpowiedź w zmierzonym tempie.
+- [Helio](https://helio.tenzanlogic.com/helio/pl/) 2026
+  Który falownik przestał działać i na jak długo? Raport porównuje odczyty z instalacji fotowoltaicznej i szacuje koszt utraconej energii.
+- [AstrOS](https://tenzanlogic.com/astros/) 2026
+  Wybierz satelitę i zobacz jego orbitę. Silnik w Ruście oblicza przez WebGPU położenie około 29 400 obiektów z katalogu CelesTrak.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   Biblioteka w Ruście, która czyta pliki HDF4, stary format danych satelitarnych NASA. Działa też w Pythonie i w przeglądarce, bez biblioteki HDF4 w C. Testy porównują jej odczyt z odczytem tamtej biblioteki bajt po bajcie. Prace trwają. Na filmie dane MOD13A2: NASA LP DAAC.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
   Wtyczka do Claude Code. Po każdej zmianie pliku uruchamia linter, kontrolę typów i powiązane testy, a błędy odsyła do modelu. Odrzuca też typowe obejścia, na przykład oznaczenie testu jako pominiętego. Film to rysunek z prawdziwymi komunikatami programu.
+- [llm.wasm](https://github.com/NetBr3ak/llm.wasm) 2026
+  Czat z modelem językowym, który działa w karcie przeglądarki, na Twoim komputerze. Obliczenia wykonuje gotowy silnik wllama, czyli llama.cpp w WebAssembly. Film odtwarza zapisaną odpowiedź w zmierzonym tempie.
 
 ## Czego używam
 ### LLM i RAG

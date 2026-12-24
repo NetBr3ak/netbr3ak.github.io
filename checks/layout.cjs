@@ -64,7 +64,7 @@ function checkType(page, label) {
 // stays beside its text while the text scrolls.
 async function checkImages(page, label, width) {
   const count = await page.locator('main img').count();
-  if (count !== 8) problems.push(`${label}: ${count} images, expected the portrait and seven first frames`);
+  if (count !== 9) problems.push(`${label}: ${count} images, expected the portrait and eight first frames`);
   if (width < 900) return;
   const covered = await page.evaluate(() => {
     const job = document.querySelector('.roles article');
@@ -100,12 +100,12 @@ function checkProjects(page, label) {
     const lang = document.documentElement.lang;
     const urls = {
       'paste-shield': 'https://tenzanlogic.com/paste-shield/',
-      astros: 'https://tenzanlogic.com/astros/',
-      helio: `https://helio.tenzanlogic.com/helio/${lang}/`,
       millwright: 'https://tenzanlogic.com/millwright/',
-      'llm-wasm': 'https://github.com/NetBr3ak/llm.wasm',
+      helio: `https://helio.tenzanlogic.com/helio/${lang}/`,
+      astros: 'https://tenzanlogic.com/astros/',
       hdfour: 'https://github.com/NetBr3ak/hdfour',
       beton: 'https://github.com/NetBr3ak/beton',
+      'llm-wasm': 'https://github.com/NetBr3ak/llm.wasm',
     };
     const slugs = Object.keys(urls);
     if (demos.length !== slugs.length) found.push(`${demos.length} demo cards`);

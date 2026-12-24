@@ -16,7 +16,7 @@ The small drawings beside the open-source rows show the state of each contributi
 
 ## Films
 
-Six of the seven projects show a recording of their interface, and BETON shows a drawing of one edit. Every film that shows at least one pixel plays, all at the same time, in a loop. The markup alone does this (`autoplay muted loop playsinline`). A click on a film opens its application: a link with the address of the name beside it covers the frame (owner, 24 December 2026). Nothing shows the position of a film. `docs/films.js` adds what markup cannot do:
+The eight projects and their order are the ones of szymonjedryczko.vercel.app, and the film files come from there. Seven show a recording of their interface, and BETON shows a drawing of one edit. Every film that shows at least one pixel plays, all at the same time, in a loop. The markup alone does this (`autoplay muted loop playsinline`). A click on a film opens its application: a link with the address of the name beside it covers the frame (owner, 24 December 2026). Nothing shows the position of a film. `docs/films.js` adds what markup cannot do:
 
 - Enter or Space on a focused film stops only that one until it leaves the screen; nothing is stored,
 - playback starts half a screen before the film arrives and rests further away and in a hidden tab,
@@ -30,7 +30,7 @@ Six of the seven projects show a recording of their interface, and BETON shows a
 | `docs/style.css` | Colour tokens, layout, type and all CSS motion |
 | `docs/films.js` | Behaviour of the films and the drawings, described above, and the mark of the active section in the bar |
 | `docs/media/portrait-2026.avif` | The square portrait, 768 px, the same file as on szymonjedryczko.vercel.app |
-| `docs/media/demo-<name>-<lang>-<shape>*` | One recording per project, language and shape. `wide` is 1152 px wide, twice the desktop frame; `tall` is the phone recording and plays below 36rem. Each has an AV1 file, an H.264 file for browsers without AV1, the first frame (WebP) and the animated AVIF. A visitor with AV1 loads about 1.9 MB of wide or 2.6 MB of tall films |
+| `docs/media/demo-<name>-<lang>-<shape>*` | One recording per project, language and shape. `wide` is 1152 px wide, twice the desktop frame; `tall` is the phone recording and plays below 36rem. Each has an AV1 file, an H.264 file for browsers without AV1, the first frame (WebP) and the animated AVIF. Voxmill differs: `wide` is 1280 px, `tall` is a square and has only H.264. A visitor with AV1 loads about 2.7 MB of wide or 2.8 MB of tall films |
 | `docs/og.png`, `docs/pl/og.png` | Share cards, 1200 x 630 px: screenshots of `checks/og.html` and `checks/og-pl.html` |
 | `docs/404.html`, `docs/robots.txt`, `docs/sitemap.xml`, `docs/favicon.svg`, `docs/.nojekyll` | GitHub Pages files |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow; deleting one ends that verification |
@@ -66,5 +66,5 @@ It scrolls both pages in small steps at 1280 x 800 and 375 x 812 with reduced mo
 
 | Image | Source |
 |---|---|
-| Project recordings (`docs/media/demo-*`) | Recorded with Playwright by the author from Paste Shield, AstrOS, Helio, Millwright, llm.wasm, hdfour and BETON; the same files as on szymonjedryczko.vercel.app. They show a built-in example message, the ISS in WebGPU, a report on public inverter data, a simulated shop floor, a recorded answer of Qwen3.5-2B at its measured speed, a MOD13A2 file (data: NASA LP DAAC) and a drawing with the real messages of BETON. llm.wasm and hdfour have the same film in both languages. |
+| Project recordings (`docs/media/demo-*`) | Recorded by the author from Voxmill (the earlier version for Apple computers) and, with Playwright, from Paste Shield, AstrOS, Helio, Millwright, llm.wasm, hdfour and BETON; the same files as on szymonjedryczko.vercel.app. They show a sample meeting, a built-in example message, the ISS in WebGPU, a report on public inverter data, a simulated shop floor, a recorded answer of Qwen3.5-2B at its measured speed, a MOD13A2 file (data: NASA LP DAAC) and a drawing with the real messages of BETON. llm.wasm and hdfour have the same film in both languages. |
 | Portrait (`docs/media/portrait-2026.avif`) | The owner's own photograph |

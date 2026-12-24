@@ -53,7 +53,7 @@ Eminus Systems
 In my own time I build products and contribute to open source.
 ### Voxmill: cloud transcription for meetings
 Status
-The service is in development. An earlier version for Apple computers used Rust, TypeScript, Tauri 2 and whisper.cpp.
+The service is in development. An earlier version for Apple computers, shown in the film, used Rust, TypeScript, Tauri 2 and whisper.cpp.
 Distribution
 I signed the code and the updates of the earlier version, and Apple notarised the app.
 Accuracy
@@ -66,18 +66,18 @@ On the [FLEURS](https://huggingface.co/datasets/google/fleurs) test set of read 
   I added progress reporting to the Rust API for speaker labelling (diarization), with a test.
 - [Paste Shield](https://tenzanlogic.com/paste-shield/) 2026
   Replace names, email addresses and API keys with labels before sending text to a chatbot. Paste the reply to restore the original values. Detection runs in your browser and can miss some items, so check the text first.
-- [AstrOS](https://tenzanlogic.com/astros/) 2026
-  Pick a satellite and follow its orbit. A Rust engine uses WebGPU to calculate the positions of about 29,400 objects from the CelesTrak catalogue.
-- [Helio](https://helio.tenzanlogic.com/helio/en/) 2026
-  Which inverter went offline, and for how long? The report compares readings from a solar plant and estimates the value of the lost energy.
 - [Millwright](https://tenzanlogic.com/millwright/) 2025
   See how a breakdown on one of eight machines changes the production schedule. The simulator assigns orders and shows how downtime affects overall equipment effectiveness (OEE).
-- [llm.wasm](https://github.com/NetBr3ak/llm.wasm) 2026
-  A chat with a language model that runs in a browser tab, on your own computer. The wllama engine, which is llama.cpp in WebAssembly, does the computing. The film replays a recorded answer at its measured speed.
+- [Helio](https://helio.tenzanlogic.com/helio/en/) 2026
+  Which inverter went offline, and for how long? The report compares readings from a solar plant and estimates the value of the lost energy.
+- [AstrOS](https://tenzanlogic.com/astros/) 2026
+  Pick a satellite and follow its orbit. A Rust engine uses WebGPU to calculate the positions of about 29,400 objects from the CelesTrak catalogue.
 - [hdfour](https://github.com/NetBr3ak/hdfour) 2026
   A Rust library that reads HDF4, an old format for NASA satellite data. It also runs in Python and in the browser, without the HDF4 C library. Tests compare its output with that library’s, byte for byte. Work in progress. The film shows MOD13A2 data from NASA LP DAAC.
 - [BETON](https://github.com/NetBr3ak/beton) 2026
   A Claude Code plugin. After every file change it runs the linter, the type checker and the affected tests, then sends errors back to the model. It also rejects common shortcuts, such as marking a test as skipped. The film is a drawing with the program’s real messages.
+- [llm.wasm](https://github.com/NetBr3ak/llm.wasm) 2026
+  A chat with a language model that runs in a browser tab, on your own computer. The wllama engine, which is llama.cpp in WebAssembly, does the computing. The film replays a recorded answer at its measured speed.
 
 ## What I work with
 ### LLM and RAG

@@ -8,7 +8,7 @@ const { chromium, webkit } = require('playwright');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 const PAGES = { en: '/', pl: '/pl/' };
 const SCREENS = [[1280, 800], [375, 812]];
-const FILMS = 7;
+const FILMS = 8;
 const problems = [];
 
 function serve(request, response) {
@@ -140,9 +140,8 @@ async function checkLinks(page, label) {
   for (let i = 0; i < FILMS; i++) {
     // A fresh page for each film: WebKit can wait forever for a page brought back by goBack().
     await page.goto(home);
-    const card = page.locator('.demo').nth(i);
-    const address = await card.locator('.row-head a').getAttribute('href');
-    const film = card.locator('.film');
+    const film = page.locator('.film').nth(i);
+    const address = await film.evaluate((el) => el.closest('li, article').querySelector('.text-link').href);
     const { width, height } = await film.boundingBox();
     await film.click({ position: { x: width / 2, y: height - 2 } });
     await page.waitForURL(address, { timeout: 5000 }).catch(() => problems.push(`${label}: a click on film ${i} does not open ${address}`));
