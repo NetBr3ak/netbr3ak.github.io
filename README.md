@@ -16,7 +16,7 @@ The command replaces everything in `docs/` except the files below. GitHub Pages 
 
 | Kept file | Purpose |
 |---|---|
-| `docs/robots.txt` | Crawler rules and the sitemaps of the other sites under this address |
+| `docs/robots.txt`, `docs/sitemap.xml`, `docs/sitemap-apps.xml` | Crawler rules and the sitemap index for Fruitend, Cook Book Chronicles and llm.wasm. The two portfolio pages use their Vercel canonical addresses. |
 | `docs/google6fb784815f11aa0c.html`, `docs/BingSiteAuth.xml`, `docs/3d53a8cc08d3abffad6d6ceef8a53419.txt` | Ownership files for Google Search Console, Bing Webmaster Tools and IndexNow. Deleting one ends that verification |
 | `docs/.nojekyll` | Turns off Jekyll |
 
