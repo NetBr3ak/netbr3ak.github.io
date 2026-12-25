@@ -1,8 +1,10 @@
 # netbr3ak.github.io
 
-The profile page of Szymon Jędryczko: https://netbr3ak.github.io/ in English and https://netbr3ak.github.io/pl/ in Polish. GitHub Pages publishes branch `main`, folder `/docs`.
+The portfolio of Szymon Jędryczko, AI Solutions Engineer: https://netbr3ak.github.io/ in English and https://netbr3ak.github.io/pl/ in Polish. GitHub Pages publishes branch `main`, folder `/docs`.
 
-The page is a build of the portfolio at https://szymonjedryczko.vercel.app, so both addresses show the same work and the same look. The source, the tests and the design notes live in the private portfolio repository. The canonical address of both pages is the one on Vercel, so search engines list the work once.
+The page is a build of the portfolio at https://szymonjedryczko.vercel.app, so both addresses show the same work and the same look. The canonical address of both pages is the one on Vercel, so search engines list the work once.
+
+The source of the portfolio is in a private repository, so only the maintainer can run the update command below. Public projects are at https://github.com/NetBr3ak.
 
 ## Update
 
