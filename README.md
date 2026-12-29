@@ -24,6 +24,6 @@ The command replaces everything in `docs/` except the files below. GitHub Pages 
 
 ## Credits
 
-The background photographs come from Unsplash and Pexels: Dawid Zawila, Travelerchitect, Alexander Psiuk, Malcolm Garret, Bady Abbas, Richard de Ruijter and Augustine Wong. The typeface is Archivo, under the SIL Open Font License.
+The typeface is Archivo, under the SIL Open Font License. The portrait belongs to Szymon Jędryczko.
 
-The project films show Voxmill (an earlier version for Apple computers), Paste Shield, AstrOS, Helio, Millwright, llm.wasm, hdfour and BETON. The hdfour film opens a MOD13A2 file; the data is courtesy of NASA LP DAAC. The portrait belongs to Szymon Jędryczko.
+The films show Voxmill (an earlier version for Apple computers) and Helio. Helio uses public data of one rooftop installation from NREL PVDAQ, under CC BY 4.0.
