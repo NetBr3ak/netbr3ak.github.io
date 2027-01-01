@@ -15,14 +15,17 @@ A pressed or main control is a block of ink with text in the colour of the groun
 
 ## Type
 
-Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other code and section titles, and text. Weight 450 for text, 500 for code, 700 for names. Its zero has a slash and all figures have one width. Code breaks before an operator. The sign stands in its own column.
+Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other code and section titles, and text. Weight 450 for text, 500 for code, 700 for names. Its zero has a slash and all figures have one width. Code breaks before an operator. The sign stands in its own column. Names in the directory have 21 px, their facts 16 px. Code is never under 16 px.
 
 ## Layout
 
 - The border of the two fields is at 40.7 percent of the first screen.
 - Full-width fields, no cards, no rounded corners, no shadows.
+- In the green field one sentence for a reader who does not code stands above the new line. When the border opens, it makes room, and the technical explanation appears under the code.
+- The directory starts with the three pages that open in the browser, as added lines in headline size on green. Four columns follow.
+- A pull request shows one red and one green line: what happens without the change and with it. The green line is filled when the change is merged. A dashed line marks an open one.
 - Below the first screen a 12-column grid starts each part with name, date and explanation.
-- Under 900 px every comparison breaks into short lines, so the code can be larger than on a tablet.
+- Under 945 px every comparison breaks into short lines, so the code can be larger than on a tablet.
 
 ## Motion
 
@@ -32,7 +35,7 @@ Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other co
 | The green field shrinks | `clip-path` to the comparison that returned false, 220 ms. |
 | Names become values | 200 ms, blur 4 px, in place. |
 | First visit | The border parts by 28 px once and closes. |
-| Progress | The green field is the progress bar. It starts when it is on screen and lasts under 5 seconds. |
+| Progress | The green field is the progress bar of a recorded run, 3 times faster. It starts when it is on screen, waits while it is out of view and has a Stop button. Without motion only the result is shown. |
 | A file was read | The text appears from the top in 18 steps, 600 ms. |
 
 `--m` is 0 when the system or the switch in the bar asks for no motion. Every state is then reached at once.
