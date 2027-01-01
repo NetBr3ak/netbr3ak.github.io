@@ -1,5 +1,5 @@
 // Both versions of checkWeight from packages/astro/src/assets/fonts/core/filter-preloads.ts
-// (Astro, MIT licence), before and after withastro/astro#18660. Reduced: no types, names of its own.
+// (Astro, MIT licence in astro-LICENSE.txt), before and after withastro/astro#18660. Reduced: no types, names of its own.
 export function checkWeightBefore(input, target) {
   // If the input looks like "100 900", we check it as is
   const trimmedInput = input.trim();
