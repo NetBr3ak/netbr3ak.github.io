@@ -1,4 +1,6 @@
+import { sample } from './ascii.js';
 import { checkWeightAfter, checkWeightBefore, parseWeightRange } from './check-weight.js';
+import { run } from './diarization-run.js';
 
 const root = document.documentElement;
 const one = (selector, from = document) => from.querySelector(selector);
@@ -24,6 +26,7 @@ function showSwitches() {
   root.dataset.moving = still() ? 'off' : 'on';
   label(motion, still() ? motion.dataset.play : motion.dataset.stop);
   label(theme, isDark() ? theme.dataset.light : theme.dataset.dark);
+  if (still()) for (const animation of document.getAnimations()) animation.finish();
   if (root.dataset.theme) {
     for (const meta of all('meta[name="theme-color"]')) meta.content = isDark() ? '#8d1a1c' : '#fa6f66';
   }
@@ -31,8 +34,8 @@ function showSwitches() {
 motion.addEventListener('click', () => {
   root.dataset.motion = still() ? 'on' : 'off';
   keep('motion', root.dataset.motion);
-  for (const animation of still() ? document.getAnimations() : []) animation.finish();
   showSwitches();
+  followMotion();
 });
 theme.addEventListener('click', () => {
   root.dataset.theme = isDark() ? 'light' : 'dark';
@@ -40,7 +43,7 @@ theme.addEventListener('click', () => {
   showSwitches();
 });
 darkSystem.addEventListener('change', showSwitches);
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', showSwitches);
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => { showSwitches(); followMotion(); });
 motion.hidden = theme.hidden = false;
 showSwitches();
 
@@ -52,6 +55,8 @@ const plus = one('#astro > .plus');
 const fill = one('.fill', plus);
 const low = one('#low');
 const high = one('#high');
+const from = one('#from');
+const to = one('#to');
 const cases = all('.cases button');
 const FILE = '400 900';
 const names = new Map(all('#astro [data-token]').map((token) => [token, token.textContent]));
@@ -69,20 +74,26 @@ function judge() {
   const before = checkWeightBefore(asked, FILE);
   const after = checkWeightAfter(asked, FILE);
   const link = (found) => (found ? say('preload link', 'jest link preload') : say('no preload link', 'brak linku preload'));
+  // The new version returns from the line above when both texts are the same.
+  const same = asked === FILE;
+  const early = same ? say(', same text, so this line was not needed', ', ten sam tekst, więc ta linia nie była potrzebna') : '';
+  plus.classList.toggle('early', same);
+  one('[data-link]').hidden = !after;
+  one('[data-no-link]').hidden = after;
   one('[data-old]').textContent = before;
   one('[data-new]').textContent = after;
   one('[data-old-link]').textContent = link(before);
-  one('[data-new-link]').textContent = link(after);
+  one('[data-new-link]').textContent = link(after) + early;
   one('[data-verdict]').textContent =
-    say(`Old line: ${before}, ${link(before)}. New line: ${after}, ${link(after)}.`,
-      `Stara linia: ${before}, ${link(before)}. Nowa linia: ${after}, ${link(after)}.`);
+    say(`Old version: ${before}, ${link(before)}. New version: ${after}, ${link(after)}${early}.`,
+      `Stara wersja: ${before}, ${link(before)}. Nowa wersja: ${after}, ${link(after)}${early}.`);
 
   const bar = one('.bar-asked');
   bar.style.setProperty('--low', low.value);
   bar.style.setProperty('--high', high.value);
   bar.classList.toggle('narrow', high.value - low.value < 150);
   one('[data-asked]').textContent = asked;
-  low.setAttribute('aria-valuetext', low.value);
+  for (const [field, slider] of [[from, low], [to, high]]) if (field !== document.activeElement) field.value = slider.value;
   for (const item of cases) item.setAttribute('aria-pressed', item.textContent === asked);
 
   // && stops at the first comparison that is false, and so does the green.
@@ -116,14 +127,24 @@ function shrinkTo(part) {
 }
 
 const isOpen = () => !rift.hidden;
+// Opening takes the plain sentence above the code away, so the code slides instead of jumping.
+const line = one('.code', plus);
+function slideLine(before) {
+  const way = before - line.offsetTop;
+  if (!way || still()) return;
+  for (const part of [line, one('.result', plus)]) part.animate({ translate: [`0 ${way}px`, '0 0'] }, { duration: 420, easing: SMOOTH });
+  if (way < 0) one('.outcome', plus).animate({ opacity: [0, 1] }, { duration: 240, easing: 'ease-out' });
+}
 function setLayout(open) {
   rift.hidden = !open;
   root.classList.toggle('open', open);
   for (const result of all('#astro .result')) result.hidden = !open;
+  root.classList.toggle('told', open);
   handle.setAttribute('aria-expanded', open);
   one('span', handle).textContent = open ? handle.dataset.close : handle.dataset.open;
   if (open) return judge();
   for (const [token, name] of names) token.textContent = name;
+  plus.classList.remove('early');
   shrinkTo(null);
 }
 
@@ -153,6 +174,11 @@ async function settle(open, from, gap) {
   const parts = sheet();
   busy = true;
   closing = !open;
+  // The text under the code changes as the sheet starts to move, so nothing jumps when it stops.
+  const before = line.offsetTop;
+  root.classList.toggle('told', open);
+  if (!open) shrinkTo(null);
+  slideLine(before);
   place(parts, 0);
   await glide(parts, from, open ? 0 : -gap);
   if (!open) setLayout(false);
@@ -162,7 +188,9 @@ function toggle() {
   if (busy || pull?.moved) return;
   const gap = gapHeight();
   if (isOpen()) return settle(false, 0, gap);
+  const before = line.offsetTop;
   setLayout(true);
+  slideLine(before);
   showBoth();
   return settle(true, -gap, gap);
 }
@@ -187,7 +215,11 @@ handle.addEventListener('pointermove', (event) => {
     pull.moved = true;
     pull.gap = gapHeight();
     pull.base = isOpen() ? 0 : -pull.gap;
-    if (!isOpen()) setLayout(true);
+    if (!isOpen()) {
+      const before = line.offsetTop;
+      setLayout(true);
+      slideLine(before);
+    }
     pull.parts = sheet();
   }
   const span = Math.max(1, event.timeStamp - pull.at);
@@ -219,6 +251,51 @@ handle.addEventListener('click', (event) => {
 
 low.addEventListener('input', () => { low.value = Math.min(low.value, high.value); judge(); });
 high.addEventListener('input', () => { high.value = Math.max(low.value, high.value); judge(); });
+// While a number is being typed only a complete one counts. Leaving the field rounds it into the bounds.
+const ask = (field, value) => {
+  if (field === from) low.value = Math.min(value, high.value);
+  else high.value = Math.max(value, low.value);
+  judge();
+};
+for (const field of [from, to]) {
+  const slider = field === from ? low : high;
+  field.addEventListener('input', () => {
+    if (field.value && field.validity.valid && (field === from ? +field.value <= high.value : +field.value >= low.value)) ask(field, +field.value);
+  });
+  field.addEventListener('change', () => {
+    if (field.value) ask(field, +field.value);
+    field.value = slider.value;
+  });
+}
+// One pointer serves both thumbs: a press takes the nearer one, and two on one spot part in the direction of the pull.
+const range = one('#range');
+let grip = null;
+const thumb = () => parseFloat(getComputedStyle(range).getPropertyValue('--thumb')) * parseFloat(getComputedStyle(root).fontSize);
+function weightAt(event) {
+  const box = range.getBoundingClientRect();
+  return 100 + 900 * (event.clientX - box.left - thumb() / 2) / (box.width - thumb());
+}
+function pullThumb(event) {
+  const weight = weightAt(event);
+  grip.slider ??= weight < low.value - 25 ? low : weight > +high.value + 25 ? high : null;
+  if (!grip.slider) return;
+  ask(grip.slider === low ? from : to, weight - grip.offset);
+}
+range.addEventListener('pointerdown', (event) => {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  range.setPointerCapture(event.pointerId);
+  const weight = weightAt(event);
+  const [toLow, toHigh] = [Math.abs(weight - low.value), Math.abs(weight - high.value)];
+  const slider = low.value === high.value ? null : toLow <= toHigh ? low : high;
+  // A press beside a thumb moves it there. A press on it only takes hold.
+  const hold = Math.min(toLow, toHigh) / 900 * (range.clientWidth - thumb()) < thumb() / 2;
+  grip = { slider, offset: hold && slider ? weight - slider.value : 0 };
+  pullThumb(event);
+  (grip.slider ?? high).focus({ preventScroll: true, focusVisible: false });
+});
+range.addEventListener('pointermove', (event) => { if (grip) pullThumb(event); });
+for (const end of ['pointerup', 'pointercancel']) range.addEventListener(end, () => { grip = null; });
 for (const item of cases) {
   item.addEventListener('click', () => {
     [low.value, high.value] = item.textContent.split(' ');
@@ -238,163 +315,284 @@ document.fonts.ready.then(() => setTimeout(async () => {
 
 /* The second change: the green field is the progress */
 
-const CHUNKS = 77;
+const SPEED = 3;
 const sherpa = one('#sherpa');
-const talk = one('.talk');
 const replay = one('#replay');
 const progressFill = one('.fill', sherpa);
-const wait = (time) => new Promise((resolve) => { setTimeout(resolve, time); });
+const decimals = (value, digits) => value.toLocaleString(root.lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+let playing = false;
+let inView = false;
+let position = run.end;
+let last = 0;
 
-async function processWithCallback(total, callback) {
-  await wait(450);
-  for (let done = 1; done <= total; done += 1) {
-    await wait(48);
-    callback(done, total);
+// The state of the recorded run `position` milliseconds after its start.
+function showRun() {
+  const done = run.reports.filter((time) => time <= position).length / run.reports.length * 100;
+  one('[data-progress]').textContent = done.toFixed(3);
+  one('[data-clock]').textContent = decimals(position / 1000, 1);
+  progressFill.style.clipPath = `inset(0 ${100 - done}% 0 0)`;
+  sherpa.classList.toggle('running', position < run.end);
+  replay.textContent = playing ? replay.dataset.stop : replay.dataset.play;
+}
+function tick(now) {
+  if (!playing || !inView) return;
+  // A frame that comes late, after the tab was hidden, does not skip a part of the run.
+  position = Math.min(run.end, position + Math.min(now - last, 100) * SPEED);
+  last = now;
+  if (position === run.end) playing = false;
+  showRun();
+  requestAnimationFrame(tick);
+}
+function resume() {
+  last = performance.now();
+  requestAnimationFrame(tick);
+}
+function play() {
+  playing = true;
+  position = 0;
+  showRun();
+  resume();
+}
+function finishRun() {
+  playing = false;
+  position = run.end;
+  showRun();
+}
+function followMotion() {
+  replay.hidden = still();
+  if (still()) finishRun();
+}
+replay.addEventListener('click', () => (playing ? finishRun() : play()));
+followMotion();
+let started = false;
+new IntersectionObserver(([entry]) => {
+  const seen = entry.isIntersecting;
+  if (seen && !inView && playing) { inView = true; resume(); }
+  inView = seen;
+  if (!started && entry.intersectionRatio >= 0.45) {
+    started = true;
+    if (!still()) play();
   }
-  await wait(350);
+}, { threshold: [0, 0.45] }).observe(one('.pair'));
+
+const tape = one('.tape');
+const segment = one('#segment');
+const blocks = all('rect', tape);
+function showSegment() {
+  const [start, end, speaker] = run.segments[segment.value - 1];
+  const text = `speaker_0${speaker}: ${decimals(start, 3)} ${say('to', 'do')} ${decimals(end, 3)} s`;
+  one('[data-segment]').textContent = text;
+  segment.setAttribute('aria-valuetext', text);
+  blocks.forEach((block, index) => block.classList.toggle('chosen', index === segment.value - 1));
 }
-function showProgress(done, total) {
-  one('[data-progress]').textContent = (done / total * 100).toFixed(3);
-  progressFill.style.clipPath = `inset(0 ${100 - done / total * 100}% 0 0)`;
+function pointSegment(event) {
+  const box = tape.getBoundingClientRect();
+  const time = (event.clientX - box.left) / box.width * 56.861;
+  const lane = Math.floor((event.clientY - box.top) / box.height * 4);
+  const away = ([start, end, speaker]) => Math.max(start - time, time - end, 0) + Math.abs(speaker - lane) * 2;
+  const distances = run.segments.map(away);
+  segment.value = distances.indexOf(Math.min(...distances)) + 1;
+  showSegment();
 }
-async function run() {
-  replay.disabled = true;
-  sherpa.classList.add('running');
-  talk.classList.remove('told');
-  showProgress(0, CHUNKS);
-  await processWithCallback(CHUNKS, showProgress);
-  sherpa.classList.remove('running');
-  if (!still()) talk.classList.add('told');
-  replay.disabled = false;
-}
-replay.addEventListener('click', run);
-replay.hidden = false;
-new IntersectionObserver(([entry], observer) => {
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  if (!still()) run();
-}, { threshold: 0.45 }).observe(one('.pair'));
+segment.addEventListener('input', showSegment);
+tape.addEventListener('pointerdown', (event) => {
+  event.preventDefault();
+  pointSegment(event);
+  segment.focus({ preventScroll: true, focusVisible: false });
+});
+tape.addEventListener('pointermove', (event) => { if (event.pointerType === 'mouse') pointSegment(event); });
+segment.hidden = false;
+showSegment();
 
 /* hdfour: the file is read by a worker and drawn as text */
 
+const MAX_BYTES = 16 * 2 ** 20;
+const MAX_WAIT = 20000;
 const map = one('.map');
-const picture = one('pre', map);
+// The page holds one map for a wide screen and one for a phone, drawn by the same function.
+const narrow = matchMedia('(max-width: 59rem)');
+const picture = one(narrow.matches ? '.small' : '.wide', map);
 const sets = one('.sets');
 const status = one('[data-say]');
+const cancel = one('#cancel');
 const caption = one('[data-caption]');
 const output = one('[data-value]');
+const controls = () => all('#hdfour .actions button, #hdfour .actions input, .sets button');
 const sampleCaption = caption.textContent;
 const number = new Intl.NumberFormat(root.lang, { maximumFractionDigits: 4, useGrouping: false });
 const cell = Object.assign(document.createElement('span'), { className: 'cell', hidden: true });
 map.append(cell);
-// On a phone every second sign of every second line stays, large enough to read.
-const narrow = matchMedia('(max-width: 56.25rem)');
-if (narrow.matches) {
-  const thin = (items) => items.filter((_, index) => index % 2 === 0);
-  picture.textContent = thin(picture.textContent.split('\n')).map((line) => thin([...line]).join('')).join('\n');
-}
 let worker;
+let pending;
 let calls = 0;
 let drawn;
+let reading = false;
+let turn = 0;
+let giveUp;
 
-function ask(command, input, transfer = []) {
-  worker ??= new Worker(new URL('hdf-worker.js', import.meta.url), { type: 'module' });
+const problems = [
+  [/^not started/, 'the reader did not load, try again', 'czytnik się nie wczytał, spróbuj ponownie'],
+  [/^cancelled/, 'cancelled', 'przerwano'],
+  [/^too slow/, 'stopped after 20 seconds, the data are too large for this page', 'zatrzymano po 20 sekundach, dane są za duże dla tej strony'],
+  [/^too large/, 'larger than 16 MiB, the limit of this page', 'więcej niż 16 MiB, czyli limit tej strony'],
+  [/^no sample/, 'did not load, try again', 'nie udało się pobrać, spróbuj ponownie'],
+  [/^no datasets/, 'no datasets that hdfour can read', 'brak zbiorów, które hdfour umie odczytać'],
+  [/not an HDF4 file/, 'not an HDF4 file', 'to nie jest plik HDF4'],
+  [/^malformed/, 'the file is damaged', 'plik jest uszkodzony'],
+  [/^unsupported/, 'hdfour does not support this kind of storage yet', 'hdfour nie obsługuje jeszcze tego zapisu'],
+  [/limit exceeded/, 'the data are larger than the limit of the reader', 'dane przekraczają limit czytnika'],
+];
+function explain({ message }) {
+  const [, english, inPolish] = problems.find(([pattern]) => pattern.test(message))
+    ?? [null, 'the file could not be read', 'nie udało się odczytać pliku'];
+  return say(english, inPolish);
+}
+
+// A worker that failed, hangs or is not wanted any more goes away with the file it holds.
+function stopReader(reason) {
+  worker?.terminate();
+  worker = undefined;
+  sets.replaceChildren();
+  pending?.reject(Error(reason));
+}
+function request(command, input, transfer = []) {
+  if (!worker) {
+    worker = new Worker(new URL('hdf-worker.js', import.meta.url), { type: 'module' });
+    worker.onerror = () => stopReader('not started');
+    worker.onmessage = ({ data }) => {
+      if (data.id !== pending?.id) return;
+      if (data.error) pending.reject(Error(data.error));
+      else pending.resolve(data.result);
+    };
+  }
   const id = calls += 1;
+  const timer = setTimeout(stopReader, MAX_WAIT, 'too slow');
   return new Promise((resolve, reject) => {
-    const answer = ({ data }) => {
-      if (data.id !== id) return;
-      worker.removeEventListener('message', answer);
-      if (data.empty) reject(Error(say('no datasets that hdfour can read', 'brak zbiorów, które hdfour umie odczytać')));
-      else if (data.error) reject(Error(data.error));
-      else resolve(data.result);
-    };
-    worker.addEventListener('message', answer);
-    worker.onerror = () => {
-      worker = undefined;
-      reject(Error(say('the reader did not start', 'czytnik się nie uruchomił')));
-    };
+    pending = { id, resolve, reject };
     worker.postMessage({ id, command, ...input }, transfer);
+  }).finally(() => {
+    clearTimeout(timer);
+    pending = undefined;
   });
 }
 
-async function read(name, load) {
-  const controls = all('#hdfour .actions button, #hdfour .actions input');
-  for (const control of controls) control.disabled = true;
+// One file or dataset at a time. The controls keep the focus, so they are not disabled.
+async function alone(name, work) {
+  if (reading) return;
+  reading = true;
+  // Most files are read before a button could be pressed.
+  const offer = setTimeout(() => { cancel.hidden = false; }, 300);
+  for (const control of controls()) control.setAttribute('aria-disabled', 'true');
   status.textContent = say(`Reading ${name}`, `Wczytuję ${name}`);
   try {
-    const bytes = await load();
-    const found = await ask('open', { bytes }, [bytes]);
-    sets.replaceChildren(...found.map((set) => {
-      const button = Object.assign(document.createElement('button'), { type: 'button', textContent: set.name });
-      button.addEventListener('click', () => draw(set, button, name));
-      return button;
-    }));
-    await draw(found[0], sets.firstChild, name);
+    await Promise.race([work(), new Promise((_, reject) => { giveUp = reject; })]);
   } catch (error) {
-    // The last picture and its datasets stay: the worker still holds that file.
-    status.textContent = `${name}: ${error.message}`;
+    // The last picture stays, and so do its datasets while the worker still holds that file.
+    status.textContent = `${name}: ${explain(error)}`;
   } finally {
-    for (const control of controls) control.disabled = false;
+    reading = false;
+    clearTimeout(offer);
+    if (document.activeElement === cancel) one('#sample').focus();
+    cancel.hidden = true;
+    for (const control of controls()) control.removeAttribute('aria-disabled');
   }
 }
+cancel.addEventListener('click', () => {
+  turn += 1;
+  stopReader('cancelled');
+  giveUp(Error('cancelled'));
+});
+
+const read = (name, load) => alone(name, async () => {
+  const mine = turn;
+  const bytes = await load();
+  // A cancelled download may still arrive.
+  if (mine !== turn) return;
+  const found = await request('open', { bytes }, [bytes]);
+  sets.replaceChildren(...found.map((set) => {
+    const button = Object.assign(document.createElement('button'), { type: 'button', textContent: set.name });
+    button.addEventListener('click', () => alone(set.name, () => draw(set, button, name)));
+    return button;
+  }));
+  await draw(found[0], sets.firstChild, name);
+});
 
 async function draw(set, button, name) {
+  const columns = narrow.matches ? 60 : 120;
+  const answer = await request('draw', { set, columns });
+  drawn = { set, ...answer };
   for (const other of sets.children) other.setAttribute('aria-pressed', other === button);
-  try {
-    drawn = { set, ...await ask('draw', { set, columns: narrow.matches ? 60 : 120 }) };
-  } catch (error) {
-    drawn = null;
-    cell.hidden = true;
-    picture.textContent = caption.textContent = output.textContent = '';
-    status.textContent = `${set.name}: ${error.message}`;
-    return;
-  }
   cell.hidden = true;
   output.textContent = '';
-  picture.textContent = drawn.text ?? drawn.numbers;
-  map.classList.toggle('numbers', !drawn.text);
+  one('table', map)?.remove();
+  picture.textContent = drawn.text ?? '';
+  picture.hidden = !drawn.text;
+  picture.classList.add('own');
   map.classList.remove('read');
   void map.offsetWidth;
   map.classList.add('read');
   status.textContent = `${set.name}, ${set.dtype}, ${set.shape.join(' × ')}`;
-  const isSample = name === 'sea-temperature.hdf' && set.name === 'sst';
-  caption.textContent = isSample ? sampleCaption : drawn.text
-    ? say(`${set.name}: from ${real(drawn.min)} to ${real(drawn.max)}`, `${set.name}: od ${real(drawn.min)} do ${real(drawn.max)}`)
-    : '';
-  if (drawn.text) {
-    picture.style.setProperty('--cols', drawn.cols);
-    picture.style.setProperty('--rows', drawn.rows);
-    map.tabIndex = 0;
-    map.setAttribute('role', 'application');
-    map.setAttribute('aria-label', say(`Values of ${set.name}, move with the arrow keys`, `Wartości ${set.name}, ruch klawiszami strzałek`));
-    drawn.row = drawn.rows >> 1;
-    drawn.column = drawn.cols >> 1;
-  } else {
-    map.removeAttribute('tabindex');
-    map.removeAttribute('role');
-    map.removeAttribute('aria-label');
-  }
+  caption.textContent = describe(name);
+  map.tabIndex = 0;
+  map.setAttribute('role', drawn.text ? 'application' : 'region');
+  map.setAttribute('aria-label', drawn.text
+    ? say(`Values of ${set.name}, move with the arrow keys`, `Wartości ${set.name}, ruch klawiszami strzałek`)
+    : say(`Values of ${set.name}`, `Wartości ${set.name}`));
+  if (drawn.table) map.append(tableOf(drawn.table, set.name));
+  if (!drawn.text) return;
+  const size = sample(set.shape.slice(-2), columns);
+  Object.assign(drawn, { y: size.y, x: size.x, lines: drawn.text.split('\n'), row: drawn.rows >> 1, column: drawn.cols >> 1 });
+  picture.style.setProperty('--cols', drawn.cols);
+  picture.style.setProperty('--rows', drawn.rows);
 }
+function describe(name) {
+  const { set, text, table, partial } = drawn;
+  if (table) return say(`The first ${table.length} × ${table[0].length} values`, `Pierwsze ${table.length} × ${table[0].length} wartości`);
+  if (!text) return say(`${set.name} holds no values.`, `${set.name} nie zawiera wartości.`);
+  if (name === 'sea-temperature.hdf' && set.name === 'sst') return sampleCaption;
+  const [min, max] = [real(drawn.min), real(drawn.max)];
+  return partial
+    ? say(`${set.name}: from ${min} to ${max} in the ${drawn.rows} rows shown`, `${set.name}: od ${min} do ${max} w ${drawn.rows} pokazanych wierszach`)
+    : say(`${set.name}: from ${min} to ${max}`, `${set.name}: od ${min} do ${max}`);
+}
+function tableOf(rows, name) {
+  const table = document.createElement('table');
+  table.createCaption().textContent = name;
+  table.caption.className = 'sr';
+  const header = (row, text, scope) => row.append(Object.assign(document.createElement('th'), { textContent: text, scope }));
+  const top = table.createTHead().insertRow();
+  header(top, say('row', 'wiersz'), 'col');
+  rows[0].forEach((_, column) => header(top, column, 'col'));
+  const body = table.createTBody();
+  rows.forEach((values, index) => {
+    const row = body.insertRow();
+    header(row, index, 'row');
+    for (const value of values) row.insertCell().textContent = isMissing(value) ? say('no data', 'brak') : number.format(value * drawn.set.scale + drawn.set.offset);
+  });
+  return table;
+}
+const isMissing = (value) => value === drawn.set.fill || !Number.isFinite(value);
 const real = (value) => `${number.format(Number(value) * drawn.set.scale + drawn.set.offset)} ${drawn.set.units.replace(/^deg(ree)?s?_C(elsius)?$/, '°C')}`.trim();
 
 function point(row, column) {
   if (!drawn?.text) return;
   drawn.row = Math.max(0, Math.min(drawn.rows - 1, row));
   drawn.column = Math.max(0, Math.min(drawn.cols - 1, column));
-  const [y, x, value] = drawn.cells[drawn.row][drawn.column];
-  const width = map.clientWidth / drawn.cols;
+  const { set } = drawn;
+  const value = drawn.cells[drawn.row][drawn.column];
   const height = picture.clientHeight / drawn.rows;
+  const width = height * 0.6;
   cell.hidden = false;
   cell.style.cssText = `width:${width + 4}px;height:${height + 4}px;font-size:${height}px;transform:translate(${drawn.column * width - 2}px,${drawn.row * height - 2}px)`;
-  cell.textContent = drawn.text.split('\n')[drawn.row][drawn.column] ?? ' ';
-  const { set } = drawn;
-  const missing = value === set.fill || !Number.isFinite(Number(value));
-  output.textContent = `${set.name}[${y}][${x}] = ${missing ? say('no data', 'brak danych') : real(value)}`;
+  cell.textContent = drawn.lines[drawn.row]?.[drawn.column] ?? ' ';
+  const place = [...set.shape.slice(0, -2).map(() => 0), drawn.y(drawn.row), drawn.x(drawn.column)].map((index) => `[${index}]`).join('');
+  output.textContent = `${set.name}${place} = ${isMissing(value) ? say('no data', 'brak danych') : real(value)}`;
 }
 map.addEventListener('pointermove', (event) => {
   if (!drawn?.text) return;
   const box = picture.getBoundingClientRect();
-  point(Math.floor((event.clientY - box.top) / box.height * drawn.rows), Math.floor((event.clientX - box.left) / box.width * drawn.cols));
+  const height = box.height / drawn.rows;
+  point(Math.floor((event.clientY - box.top) / height), Math.floor((event.clientX - box.left) / (height * 0.6)));
 });
 map.addEventListener('keydown', (event) => {
   const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key];
@@ -404,10 +602,13 @@ map.addEventListener('keydown', (event) => {
 });
 map.addEventListener('focus', () => { if (drawn?.text && map.matches(':focus-visible')) point(drawn.row, drawn.column); });
 
-const readFile = (file) => read(file.name, () => file.arrayBuffer());
+const readFile = (file) => read(file.name, () => {
+  if (file.size > MAX_BYTES) throw Error('too large');
+  return file.arrayBuffer();
+});
 one('#sample').addEventListener('click', () => read('sea-temperature.hdf', async () => {
-  const answer = await fetch('/assets/sea-temperature.hdf');
-  if (!answer.ok) throw Error(say('The sample did not load. Try again.', 'Przykład się nie wczytał. Spróbuj ponownie.'));
+  const answer = await fetch('/assets/sea-temperature.hdf').catch(() => null);
+  if (!answer?.ok) throw Error('no sample');
   return answer.arrayBuffer();
 }));
 one('#file').addEventListener('change', ({ target }) => {

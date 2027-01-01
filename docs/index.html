@@ -67,10 +67,14 @@
         <p class="label wide">Font file</p>
         <div class="track"><span class="bar-file"><span><span class="tag">File </span>400 900</span></span></div>
         <p class="label" id="asked">Requested range</p>
-        <div class="track" role="group" aria-labelledby="asked">
+        <div class="track" id="range" role="group" aria-labelledby="asked">
           <span class="bar-asked"><span data-asked>400 700</span></span>
           <input type="range" id="low" min="100" max="1000" step="50" value="400" aria-label="Lowest weight">
           <input type="range" id="high" min="100" max="1000" step="50" value="700" aria-label="Highest weight">
+        </div>
+        <div class="fields" role="group" aria-labelledby="asked">
+          <label>From <input type="number" id="from" min="100" max="1000" step="50" value="400" inputmode="numeric"></label>
+          <label>to <input type="number" id="to" min="100" max="1000" step="50" value="700" inputmode="numeric"></label>
         </div>
         <ol class="scale" aria-hidden="true"><li>100</li><li>200</li><li>300</li><li>400</li><li>500</li><li>600</li><li>700</li><li>800</li><li>900</li><li>1000</li></ol>
       </div>
@@ -85,7 +89,7 @@
       </div>
       <details>
         <summary>The code that runs here</summary>
-        <p>A reduced copy of <a href="https://github.com/withastro/astro/pull/18660/files">filter-preloads.ts</a>: both versions of one function, without types.</p>
+        <p>A reduced copy of <a href="https://github.com/withastro/astro/pull/18660/files">filter-preloads.ts</a>: both versions of one function, without types. Astro is under the <a href="/assets/astro-LICENSE.txt">MIT licence</a>.</p>
         <div class="listing"><pre translate="no"><code data-source="before"></code></pre><pre translate="no"><code data-source="after"></code></pre></div>
       </details>
       <p class="sr" role="status" data-verdict></p>
@@ -96,12 +100,19 @@
       <button type="button" class="handle" aria-expanded="false" aria-controls="rift" hidden data-open="Run both lines" data-close="Close">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4 6h8zM8 14.5 4 10h8z"/></svg><span>Run both lines</span>
       </button>
+      <p class="outcome">With my fix in Astro, a tool for building websites, the browser can start downloading the right font sooner.</p>
       <p class="code big" translate="no"><span class="sign">+</span><span class="row">return <span data-part="min"><b data-token="inputMin">inputMin</b> <span class="turn">&gt;= <b data-token="targetMin">targetMin</b></span></span> </span><span class="row next">&amp;&amp; <span data-part="max"><b data-token="inputMax">inputMax</b> <span class="turn">&lt;= <b data-token="targetMax">targetMax</b>;</span></span></span></p>
       <p class="result" hidden><span data-new>true</span> <small data-new-link></small></p>
       <div class="foot">
-        <h2 id="astro-name"><a href="https://github.com/withastro/astro/pull/18660">withastro/astro #18660</a></h2>
-        <p>Merged <time datetime="2026-11-16">16 November 2026</time><br>Released in <a href="https://github.com/withastro/astro/releases/tag/astro%407.4.13">Astro 7.4.13</a></p>
-        <p class="why">Astro now preloads a variable font when the requested weights fit inside the range of the file. The old line compared two strings, so 400&nbsp;700 never matched a file with 400&nbsp;900.</p>
+        <div class="inside">
+          <p class="written" translate="no" data-link>&lt;link rel=&quot;preload&quot; href=&quot;/_astro/fonts/….woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;</p>
+          <p class="written" data-no-link hidden>No link. The browser asks for the font only when the text needs it.</p>
+          <p class="why">Astro now preloads a variable font when the requested weights fit inside the range of the file. The old line compared two strings, so 400&nbsp;700 never matched a file with 400&nbsp;900.</p>
+        </div>
+        <div class="source">
+          <h2 id="astro-name"><a href="https://github.com/withastro/astro/pull/18660">withastro/astro #18660</a></h2>
+          <p>Merged <time datetime="2026-11-16">16 November 2026</time><br>Released in <a href="https://github.com/withastro/astro/releases/tag/astro%407.4.13">Astro 7.4.13</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -110,7 +121,11 @@
     <div class="about foot">
       <h2 id="sherpa-name"><a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">k2-fsa/sherpa-onnx #4171</a></h2>
       <p>Merged <time datetime="2026-11-27">27 November 2026</time><br>Released in <a href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4">version 2.0.4</a></p>
-      <p class="why">sherpa-onnx can split a recording by speaker. Its Rust API was silent until the whole recording was done. Now it reports progress after each chunk.</p>
+      <p class="why">sherpa-onnx can split a recording by speaker. Its Rust API was silent until the whole recording was done. Now, once it has found the speech, it reports every chunk.</p>
+    </div>
+    <div class="replay">
+      <p>One run recorded on an Apple M2 on 1 January 2027, replayed 3 times faster. sherpa-onnx 2.0.4 was called from Python. The <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">example recording</a> lasts 56.9 seconds.</p>
+      <button type="button" id="replay" hidden data-play="Run it again" data-stop="Stop">Run it again</button>
     </div>
     <div class="pair">
       <div class="minus">
@@ -119,18 +134,18 @@
       </div>
       <div class="plus">
         <div class="fill" aria-hidden="true"></div>
-        <p class="code mid" translate="no"><span class="sign">+</span><span class="row">.process_with_callback(<span class="turn">wave.samples(), </span></span><span class="row in1">|num_processed_chunks, <span class="turn">num_total_chunks| { </span></span><span class="row in2">let progress = <span class="turn">num_processed_chunks as f32 </span></span><span class="row in3">/ num_total_chunks as f32 <span class="turn">* 100.0; </span></span><span class="row in2">println!(<span class="turn">"Progress: {progress:.3}%"); </span></span><span class="row in1">})</span></p>
-        <p class="code big progress" translate="no">Progress: <span data-progress>100.000</span>%</p>
+        <p class="code mid" translate="no"><span class="sign">+</span><span class="row">.process_with_callback(<span class="turn">wave.samples(), </span></span><span class="row in1">|num_processed_chunks, <span class="turn">num_total_chunks| { </span></span><span class="row in2">let progress = <span class="turn">num_processed_chunks <span class="cut">as f32 </span></span></span><span class="row in3">/ num_total_chunks as f32 <span class="turn">* 100.0; </span></span><span class="row in2">println!(<span class="turn flush">"Progress: {progress:.3}%"); </span></span><span class="row in1">})</span></p>
+        <p class="code big progress"><span translate="no">Progress: <span data-progress>100.000</span>%</span> <small>after <span data-clock>12.4</span> s</small></p>
         <p class="printed" translate="no" data-printed>Number of speakers: 4<br>Number of segments: 10</p>
       </div>
     </div>
     <div class="speakers">
-      <div class="talk" role="img" aria-label="Four speakers over 57 seconds, ten segments">
-        <ol><li><span>speaker_</span>00</li><li><span>speaker_</span>01</li><li><span>speaker_</span>02</li><li><span>speaker_</span>03</li></ol>
-        <svg class="tape" viewBox="0 0 56.861 36" preserveAspectRatio="none" aria-hidden="true">
+      <ol aria-hidden="true"><li><span>speaker_</span>00</li><li><span>speaker_</span>01</li><li><span>speaker_</span>02</li><li><span>speaker_</span>03</li></ol>
+      <div class="tape">
+        <svg viewBox="0 0 56.861 36" preserveAspectRatio="none" aria-hidden="true">
           <rect x="0.318" y="1" width="6.547" height="7"/>
           <rect x="7.017" y="10" width="3.73" height="7"/>
-          <rect x="11.455" y="10" width="2.177" height="7"/>
+          <rect x="11.455" y="10" width="2.515" height="7"/>
           <rect x="13.75" y="19" width="3.291" height="7"/>
           <rect x="22.137" y="1" width="2.7" height="7"/>
           <rect x="27.638" y="28" width="1.84" height="7"/>
@@ -139,9 +154,27 @@
           <rect x="48.04" y="19" width="2.43" height="7"/>
           <rect x="52.529" y="1" width="2.076" height="7"/>
         </svg>
+        <input type="range" id="segment" min="1" max="10" value="1" aria-label="Segment" hidden>
       </div>
-      <p>A replay of the <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">example in the documentation</a>, not a live model: 56.9 seconds of speech, 77 progress reports.</p>
-      <button type="button" id="replay" hidden>Run it again</button>
+      <p class="spoken" aria-hidden="true" data-segment></p>
+      <div class="sr">
+        <table>
+          <caption>Ten segments, in seconds</caption>
+          <thead><tr><th scope="col">Speaker</th><th scope="col">Start</th><th scope="col">End</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">speaker_00</th><td>0.318</td><td>6.865</td></tr>
+          <tr><th scope="row">speaker_01</th><td>7.017</td><td>10.747</td></tr>
+          <tr><th scope="row">speaker_01</th><td>11.455</td><td>13.970</td></tr>
+          <tr><th scope="row">speaker_02</th><td>13.750</td><td>17.041</td></tr>
+          <tr><th scope="row">speaker_00</th><td>22.137</td><td>24.837</td></tr>
+          <tr><th scope="row">speaker_03</th><td>27.638</td><td>29.478</td></tr>
+          <tr><th scope="row">speaker_03</th><td>30.001</td><td>31.553</td></tr>
+          <tr><th scope="row">speaker_03</th><td>33.680</td><td>37.932</td></tr>
+          <tr><th scope="row">speaker_02</th><td>48.040</td><td>50.470</td></tr>
+          <tr><th scope="row">speaker_00</th><td>52.529</td><td>54.605</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -153,12 +186,15 @@
           <button type="button" id="sample">Read the sample</button>
           <label class="file"><input type="file" id="file" accept=".hdf,.hdf4,.h4,.he2,.hdfeos"><span>Open your file</span></label>
         </div>
-        <p class="say" role="status" data-say></p>
+        <div class="state">
+          <p class="say" role="status" data-say></p>
+          <button type="button" id="cancel" hidden>Cancel</button>
+        </div>
       </div>
       <p class="why">A Rust reader for HDF4, the format of some NASA satellite data. Here it runs as WebAssembly, and your file stays in the browser.</p>
     </div>
     <figure>
-      <div class="map"><pre aria-hidden="true" translate="no">........................................................................................................................
+      <div class="map"><pre class="wide" aria-hidden="true" translate="no">........................................................................................................................
 .................................      .....         ...................................................................
 ...................... ..... ...  ...                .......---:- . ..........--........................................
 ..................  .    .   .   ........            .....---:::::::::::--::-- --.. ...                .... ............
@@ -193,6 +229,23 @@ oooooo******************************       ooooo*oo**o**o*ooooooo*    ###ooooooo
 ........................... ........ .  ................                                                             ...
 .......  ..                        ..............                                                                 ......
 
+</pre><pre class="small" aria-hidden="true" translate="no">............................................................
+............... ....       ..--::-:---- ....    ............
+..             ..  .-. -:: :::== :  -                      .
+:: :::==        -   -::::==+  + =                    .-- -::
+===++++++      ==  ===+*+*****                       =:=====
+oooooooo*o       %######o#oo#   #oo#              *o ######o
+%%######o##@  %%%@%@%%%%%##           %@@         %%%%%%%%%%
+%%%%%%%%%@@@@@@ @@@@@@%%%%@           @%@@ @@@  @@@@@@@@@@@%
+@@@@@@@@@@@@@@@@@    @@@@@@@@@@       @@@@@@@@@@@ @@@@@@@@@@
+@@@@@@@@@@@%%%%%        %%%%%%%%    %@@@@@@@@@% @@@@@ @@@@@@
+%%%%%%%%%%%%#####      %%%###oo#     @%%%%%%%%%%%@@   %%%%%%
+#o#ooo#o######oooo    ########oo   %% %%#######o#      #####
+*****++*+*********  oo**********ooooooo*****++*******  oo**o
++================  =====::=:::=:===:::::::===:========+++++=
+::-------:::::::::=:::...................-..-...------.:-:::
+................... ........................................
+.......            ........                              ...
 </pre></div>
       <figcaption><div class="sets" role="group" aria-label="Datasets"></div><span data-caption>Sea surface temperature, November 2026. Denser signs are warmer water, from &minus;1.8 to 31.9 °C.</span> <output data-value></output></figcaption>
     </figure>
@@ -200,69 +253,88 @@ oooooo******************************       ooooo*oo**o**o*ooooooo*    ###ooooooo
 
   <section class="repos" id="repositories" aria-labelledby="repos-name">
     <h2 id="repos-name">Public repositories</h2>
+    <div class="live">
+      <h3>Opens in the browser</h3>
+      <ul>
+        <li>
+          <h4 class="code big"><span class="sign" aria-hidden="true">+</span><a href="https://netbr3ak.github.io/llm.wasm/">llm.wasm</a></h4>
+          <div>
+            <p>Chat with Qwen3.5-4B on your own device. The first chat downloads 2.58 GB, or 1.21 GB for Qwen3.5-2B on a phone.</p>
+            <p class="facts"><span>HTML, JavaScript</span> <span>Apache-2.0</span> <a href="https://github.com/NetBr3ak/llm.wasm">Code<span class="sr"> llm.wasm</span></a></p>
+          </div>
+        </li>
+        <li>
+          <h4 class="code big"><span class="sign" aria-hidden="true">+</span><a href="https://netbr3ak.github.io/fruitend/">fruitend</a></h4>
+          <div>
+            <p>Four fruits, four cuts. A strawberry opens, kiwi slices fan out, pineapple rings fall, and your finger rubs the bloom off a blueberry.</p>
+            <p class="facts"><span>HTML, CSS, JavaScript</span> <span>MIT</span> <a href="https://github.com/NetBr3ak/fruitend">Code<span class="sr"> fruitend</span></a></p>
+          </div>
+        </li>
+        <li>
+          <h4 class="code big"><span class="sign" aria-hidden="true">+</span><a href="https://netbr3ak.github.io/Cook-book-Chronicles/">Cook-book-Chronicles</a></h4>
+          <div>
+            <p>Two recipes. Say when you want to eat, and the plan counts back to the time to start cooking.</p>
+            <p class="facts"><span>JavaScript</span> <span>MIT</span> <a href="https://github.com/NetBr3ak/Cook-book-Chronicles">Code<span class="sr"> Cook-book-Chronicles</span></a></p>
+          </div>
+        </li>
+      </ul>
+    </div>
     <div class="groups">
-      <div>
-        <h3>Opens in the browser</h3>
-        <ul>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/llm.wasm">llm.wasm<span class="sr">, code</span></a> <a href="https://netbr3ak.github.io/llm.wasm/">Open<span class="sr"> llm.wasm</span></a></div>
-            <p>Chat with Qwen3.5-2B in a browser tab. The first chat downloads 1.21 GB.</p>
-            <p class="facts"><span>HTML, JavaScript</span> <span>No licence</span></p>
-          </li>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/fruitend">fruitend<span class="sr">, code</span></a> <a href="https://netbr3ak.github.io/fruitend/">Open<span class="sr"> fruitend</span></a></div>
-            <p>Four fruits that scrolling cuts into slices. CSS scroll animation, no framework.</p>
-            <p class="facts"><span>HTML, CSS</span> <span>MIT</span></p>
-          </li>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/Cook-book-Chronicles">Cook-book-Chronicles<span class="sr">, code</span></a> <a href="https://netbr3ak.github.io/Cook-book-Chronicles/">Open<span class="sr"> Cook-book-Chronicles</span></a></div>
-            <p>Two recipes with servings to scale, units to switch and timers.</p>
-            <p class="facts"><span>JavaScript</span> <span>MIT</span></p>
-          </li>
-        </ul>
-      </div>
       <div>
         <h3>Libraries and tools</h3>
         <ul>
           <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/hdfour">hdfour<span class="sr">, code</span></a> <a href="#hdfour">Open<span class="sr"> hdfour</span></a></div>
-            <p>Reads HDF4 and HDF-EOS2 without the C library. For Rust, Python and the browser. Work in progress.</p>
-            <p class="facts"><span>Rust</span> <span>MIT or Apache-2.0</span></p>
+            <h4><a href="https://github.com/NetBr3ak/hdfour">hdfour</a></h4>
+            <p>Reads HDF4 and HDF-EOS2 in Rust, Python and the browser. Work in progress.</p>
+            <p class="facts"><span>Rust</span> <span>MIT or Apache-2.0</span> <a href="#hdfour">Try it above</a></p>
           </li>
           <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/beton">beton<span class="sr">, code</span></a></div>
+            <h4><a href="https://github.com/NetBr3ak/beton">beton</a></h4>
             <p>Claude Code plugin: linter, type check and related tests after every edit.</p>
             <p class="facts"><span>Python</span> <span>MIT</span></p>
           </li>
           <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/release-field-skills">release-field-skills<span class="sr">, code</span></a></div>
+            <h4><a href="https://github.com/NetBr3ak/release-field-skills">release-field-skills</a></h4>
             <p>Three agent skills that check a release before users do.</p>
             <p class="facts"><span>Markdown</span> <span>MIT</span></p>
           </li>
         </ul>
       </div>
       <div>
-        <h3>Changes in other projects</h3>
+        <h3>Merged pull requests</h3>
         <ul>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/withastro/astro/pull/18660">astro #18660</a></div>
+          <li class="merged">
+            <h4><a href="https://github.com/withastro/astro/pull/18660">astro #18660</a></h4>
             <p>Preload a variable font when the weight range fits.</p>
+            <p class="line minus"><span class="sign">-</span>400 700: no link</p>
+            <p class="line plus"><span class="sign">+</span>400 700: preload link</p>
             <p class="facts"><span>TypeScript</span> <span>Merged</span></p>
           </li>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">sherpa-onnx #4171</a></div>
-            <p>Progress callback for speaker diarization in Rust.</p>
+          <li class="merged">
+            <h4><a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">sherpa-onnx #4171</a></h4>
+            <p>Progress while a recording is split by speaker.</p>
+            <p class="line minus"><span class="sign">-</span>silent to the end</p>
+            <p class="line plus"><span class="sign">+</span>report for every chunk</p>
             <p class="facts"><span>Rust</span> <span>Merged</span></p>
           </li>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/savoirfairelinux/num2words/pull/697">num2words #697</a></div>
-            <p>Polish ordinals before thousands and millions: 110000 raised IndexError.</p>
-            <p class="facts"><span>Python</span> <span>In review</span></p>
+        </ul>
+      </div>
+      <div>
+        <h3>Open pull requests</h3>
+        <ul>
+          <li class="open">
+            <h4><a href="https://github.com/savoirfairelinux/num2words/pull/697">num2words #697</a></h4>
+            <p>Polish ordinals before thousands and millions.</p>
+            <p class="line minus"><span class="sign">-</span>110000: IndexError</p>
+            <p class="line plus"><span class="sign">+</span><span lang="pl">studziesięcio&shy;tysięczny</span></p>
+            <p class="facts"><span>Python</span> <span>Open</span></p>
           </li>
-          <li>
-            <div class="links"><a class="name" href="https://github.com/fhs/pyhdf/pull/89">pyhdf #89</a></div>
+          <li class="open">
+            <h4><a href="https://github.com/fhs/pyhdf/pull/89">pyhdf #89</a></h4>
             <p>Read and write little-endian numeric datasets.</p>
-            <p class="facts"><span>Python</span> <span>In review</span></p>
+            <p class="line minus"><span class="sign">-</span>sds.get(): HDF4Error</p>
+            <p class="line plus"><span class="sign">+</span>sds.get(): -1234 0 1234</p>
+            <p class="facts"><span>Python</span> <span>Open</span></p>
           </li>
         </ul>
       </div>
@@ -270,22 +342,21 @@ oooooo******************************       ooooo*oo**o**o*ooooooo*    ###ooooooo
         <h3>Research</h3>
         <ul>
           <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/hspmn">hspmn<span class="sr">, code</span></a></div>
-            <p>PyTorch code for a language model with Gated DeltaNet and sparse attention. The recorded results need a rerun.</p>
+            <h4><a href="https://github.com/NetBr3ak/hspmn">hspmn</a></h4>
+            <p>A language model with Gated DeltaNet and sparse attention. The results need a rerun.</p>
             <p class="facts"><span>Python</span> <span>MIT</span></p>
           </li>
         </ul>
         <h3>About me</h3>
         <ul>
           <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/netbr3ak.github.io">netbr3ak.github.io<span class="sr">, code</span></a></div>
-            <p>This page: HTML, CSS and JavaScript without a build step.</p>
-            <p class="facts"><span>HTML</span> <span>No licence</span></p>
+            <h4><a href="https://github.com/NetBr3ak/netbr3ak.github.io">netbr3ak.github.io</a></h4>
+            <p>This page, without a build step.</p>
+            <p class="facts"><span>JavaScript</span> <span>No licence</span></p>
           </li>
           <li>
-            <div class="links"><a class="name" href="https://github.com/NetBr3ak/NetBr3ak">NetBr3ak<span class="sr">, code</span></a></div>
-            <p>Profile page on GitHub.</p>
-            <p class="facts"><span>Markdown</span> <span>No licence</span></p>
+            <h4><a href="https://github.com/NetBr3ak/NetBr3ak">NetBr3ak</a></h4>
+            <p class="facts"><span>GitHub profile</span> <span>No licence</span></p>
           </li>
         </ul>
       </div>

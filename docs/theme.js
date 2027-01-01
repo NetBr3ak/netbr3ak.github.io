@@ -1,4 +1,5 @@
-// Stored choices apply before the first paint.
+// Stored choices apply before the first paint. data-script hides what only the scripts can open.
+document.documentElement.dataset.script = '';
 try {
   const { dataset } = document.documentElement;
   const theme = localStorage.getItem('theme');
