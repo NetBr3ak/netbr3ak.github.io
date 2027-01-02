@@ -440,6 +440,8 @@ const caption = one('[data-caption]');
 const output = one('[data-value]');
 const controls = () => all('#hdfour .actions button, #hdfour .actions input, .sets button');
 const sampleCaption = caption.textContent;
+const ends = all('[data-end]');
+const sampleEnds = ends.map((end) => end.textContent);
 const number = new Intl.NumberFormat(root.lang, { maximumFractionDigits: 4, useGrouping: false });
 const cell = Object.assign(document.createElement('span'), { className: 'cell', hidden: true });
 map.append(cell);
@@ -553,7 +555,10 @@ async function draw(set, button, name) {
   void map.offsetWidth;
   map.classList.add('read');
   status.textContent = `${set.name}, ${set.dtype}, ${set.shape.join(' × ')}`;
-  caption.textContent = describe(name);
+  const sea = name === 'sea-temperature.hdf' && set.name === 'sst';
+  caption.textContent = sea ? sampleCaption : describe();
+  one('.ramp').hidden = !drawn.text;
+  if (drawn.text) ends.forEach((end, index) => { end.textContent = sea ? sampleEnds[index] : real([drawn.min, drawn.max][index]); });
   map.tabIndex = 0;
   map.setAttribute('role', drawn.text ? 'application' : 'region');
   map.setAttribute('aria-label', drawn.text
@@ -566,15 +571,11 @@ async function draw(set, button, name) {
   picture.style.setProperty('--cols', drawn.cols);
   picture.style.setProperty('--rows', drawn.rows);
 }
-function describe(name) {
+function describe() {
   const { set, text, table, partial } = drawn;
   if (table) return say(`The first ${table.length} × ${table[0].length} values`, `Pierwsze ${table.length} × ${table[0].length} wartości`);
   if (!text) return say(`${set.name} holds no values.`, `${set.name} nie zawiera wartości.`);
-  if (name === 'sea-temperature.hdf' && set.name === 'sst') return sampleCaption;
-  const [min, max] = [real(drawn.min), real(drawn.max)];
-  return partial
-    ? say(`${set.name}: from ${min} to ${max} in the ${drawn.rows} rows shown`, `${set.name}: od ${min} do ${max} w ${drawn.rows} pokazanych wierszach`)
-    : say(`${set.name}: from ${min} to ${max}`, `${set.name}: od ${min} do ${max}`);
+  return partial ? say(`${set.name}, ${drawn.rows} rows shown`, `${set.name}, liczba pokazanych wierszy: ${drawn.rows}`) : set.name;
 }
 function tableOf(rows, name) {
   const table = document.createElement('table');
