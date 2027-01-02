@@ -179,6 +179,11 @@ button[aria-disabled="true"], .file input[aria-disabled="true"] + span { opacity
 .fields input::-webkit-inner-spin-button { display: none; }
 .scale { display: flex; justify-content: space-between; line-height: 1.2; }
 .scale li { width: 1.75rem; display: grid; justify-content: center; }
+/* A correction takes the place of the rule, so nothing below it moves. */
+.bounds { grid-column: 1 / -1; display: grid; overflow-wrap: anywhere; }
+.bounds > * { grid-area: 1 / 1; }
+.bounds output { font-weight: 700; }
+.bounds:has(output:not(:empty)) span { visibility: hidden; }
 .cases > div { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 .cases button { white-space: nowrap; }
 .tag { display: none; }
@@ -315,7 +320,7 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .result small { order: 0; }
   .rift { grid-template-columns: minmax(0, 1fr); padding-block: .75rem 2rem; gap: .75rem; }
   .ranges { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
-  .fields { order: 1; }
+  .fields, .bounds { order: 1; }
   .wide.label, #cases, #asked { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .tag { display: inline; }
   .cases > div { display: flex; margin: 0; gap: .375rem; }

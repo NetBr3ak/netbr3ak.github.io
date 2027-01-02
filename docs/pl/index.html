@@ -73,10 +73,11 @@
           <input type="range" id="high" min="100" max="1000" step="50" value="700" aria-label="Największa grubość">
         </div>
         <div class="fields" role="group" aria-labelledby="asked">
-          <label>Od <input type="number" id="from" min="100" max="1000" step="50" value="400" inputmode="numeric"></label>
-          <label>do <input type="number" id="to" min="100" max="1000" step="50" value="700" inputmode="numeric"></label>
+          <label>Od <input type="number" id="from" min="100" max="1000" step="50" value="400" inputmode="numeric" aria-describedby="bounds"></label>
+          <label>do <input type="number" id="to" min="100" max="1000" step="50" value="700" inputmode="numeric" aria-describedby="bounds"></label>
         </div>
         <ol class="scale" aria-hidden="true"><li>100</li><li>200</li><li>300</li><li>400</li><li>500</li><li>600</li><li>700</li><li>800</li><li>900</li><li>1000</li></ol>
+        <p class="bounds"><span id="bounds">Od 100 do 1000 co 50, mniejsza liczba pierwsza.</span><output for="from to" aria-live="polite" data-corrected></output></p>
       </div>
       <div class="cases">
         <p class="label" id="cases">Przypadki z pull requesta</p>
@@ -184,8 +185,9 @@
       <div class="use">
         <div class="actions" hidden>
           <button type="button" id="sample">Wczytaj przykład</button>
-          <label class="file"><input type="file" id="file" accept=".hdf,.hdf4,.h4,.he2,.hdfeos"><span>Otwórz swój plik</span></label>
+          <label class="file"><input type="file" id="file" accept=".hdf,.hdf4,.h4,.he2,.hdfeos" aria-describedby="limit"><span>Otwórz swój plik</span></label>
         </div>
+        <p id="limit">Plik HDF4 do 16 MiB</p>
         <div class="state">
           <p class="say" role="status" data-say></p>
           <button type="button" id="cancel" hidden>Przerwij</button>

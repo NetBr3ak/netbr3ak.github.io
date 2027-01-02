@@ -58,6 +58,7 @@ const high = one('#high');
 const from = one('#from');
 const to = one('#to');
 const cases = all('.cases button');
+const corrected = one('[data-corrected]');
 const FILE = '400 900';
 const names = new Map(all('#astro [data-token]').map((token) => [token, token.textContent]));
 
@@ -95,6 +96,8 @@ function judge() {
   one('[data-asked]').textContent = asked;
   for (const [field, slider] of [[from, low], [to, high]]) if (field !== document.activeElement) field.value = slider.value;
   for (const item of cases) item.setAttribute('aria-pressed', item.textContent === asked);
+
+  if (corrected.dataset.range !== asked) corrected.textContent = '';
 
   // && stops at the first comparison that is false, and so does the green.
   shrinkTo(after ? null : inputMin >= targetMin ? 'max' : 'min');
@@ -273,8 +276,13 @@ for (const field of [from, to]) {
     if (field.value && field.validity.valid && (field === from ? +field.value <= high.value : +field.value >= low.value)) ask(field, +field.value);
   });
   field.addEventListener('change', () => {
-    if (field.value) ask(field, +field.value);
+    const typed = field.value;
+    if (typed) ask(field, +typed);
     field.value = slider.value;
+    corrected.dataset.range = `${low.value} ${high.value}`;
+    if (!typed) corrected.textContent = say(`The empty field went back to ${slider.value}.`, `Puste pole wróciło do ${slider.value}.`);
+    else if (+typed === +slider.value) corrected.textContent = '';
+    else corrected.textContent = say(`${typed} changed to ${slider.value}, the nearest allowed number.`, `${typed} zmieniono na ${slider.value}, najbliższą dozwoloną liczbę.`);
   });
 }
 // One pointer serves both thumbs: a press takes the nearer one, and two on one spot part in the direction of the pull.
