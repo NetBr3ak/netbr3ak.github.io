@@ -312,7 +312,9 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .foot .why { grid-column: 1 / -1; }
   .hdf .foot > .why { grid-column: span 6; }
   .hdf .foot > .use { order: 2; grid-column: 1 / -1; }
-  .switches span:not(.sr) { display: none; }
+  .switches { margin-right: 0; gap: .5rem; }
+  .switches button { grid-auto-flow: row; gap: 0; align-content: center; padding-inline: 0; font-size: .875rem; line-height: 1.2; }
+  .switches svg { width: 1.25rem; }
   .ranges { column-gap: 1.5rem; }
   .cases > div { display: grid; grid-template-columns: repeat(2, max-content); }
 }
@@ -378,6 +380,10 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .bar nav { gap: 0 .5rem; justify-content: space-between; }
   .cases > div { gap: .25rem; }
   .ramp { column-gap: .5rem; }
+  .bar { column-gap: .5rem; }
+  .switches { margin-right: -.5rem; gap: .25rem; }
+  .switches a { width: 1.75rem; }
+  .result small { gap: .25rem; }
   .signs { letter-spacing: .15em; margin-right: -.15em; }
   .cases button { flex: 1 0 auto; padding-inline: 0; font-size: .875rem; }
   /* The Rust lines stay at 16 px, so the longest ones get a shorter indent and one more break. */
