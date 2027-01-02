@@ -439,10 +439,15 @@ const cancel = one('#cancel');
 const caption = one('[data-caption]');
 const output = one('[data-value]');
 const controls = () => all('#hdfour .actions button, #hdfour .actions input, .sets button');
-const sampleCaption = caption.textContent;
+// The names and captions of the sample. Another file brings only the names it holds.
+const SAMPLE = {
+  sst: [say('Temperature', 'Temperatura'), caption.textContent],
+  sst_anomaly: [say('Difference from usual', 'Różnica od zwykłej'), say('Difference from the usual temperature, November 2026', 'Różnica od zwykłej temperatury, listopad 2026')],
+};
 const ends = all('[data-end]');
 const sampleEnds = ends.map((end) => end.textContent);
-const number = new Intl.NumberFormat(root.lang, { maximumFractionDigits: 4, useGrouping: false });
+const format = new Intl.NumberFormat(root.lang, { maximumFractionDigits: 4, useGrouping: false });
+const number = (value) => format.format(value).replace('-', '\u2212');
 const cell = Object.assign(document.createElement('span'), { className: 'cell', hidden: true });
 map.append(cell);
 let worker;
@@ -526,21 +531,21 @@ cancel.addEventListener('click', () => {
   giveUp(Error('cancelled'));
 });
 
-const read = (name, load) => alone(name, async () => {
+const read = (name, load, known = {}) => alone(name, async () => {
   const mine = turn;
   const bytes = await load();
   // A cancelled download may still arrive.
   if (mine !== turn) return;
   const found = await request('open', { bytes }, [bytes]);
   sets.replaceChildren(...found.map((set) => {
-    const button = Object.assign(document.createElement('button'), { type: 'button', textContent: set.name });
-    button.addEventListener('click', () => alone(set.name, () => draw(set, button, name)));
+    const button = Object.assign(document.createElement('button'), { type: 'button', textContent: known[set.name]?.[0] ?? set.name });
+    button.addEventListener('click', () => alone(set.name, () => draw(set, button, known[set.name]?.[1])));
     return button;
   }));
-  await draw(found[0], sets.firstChild, name);
+  await draw(found[0], sets.firstChild, known[found[0].name]?.[1]);
 });
 
-async function draw(set, button, name) {
+async function draw(set, button, title) {
   const columns = narrow.matches ? 60 : 120;
   const answer = await request('draw', { set, columns });
   drawn = { set, ...answer };
@@ -554,11 +559,10 @@ async function draw(set, button, name) {
   map.classList.remove('read');
   void map.offsetWidth;
   map.classList.add('read');
-  status.textContent = `${set.name}, ${set.dtype}, ${set.shape.join(' × ')}`;
-  const sea = name === 'sea-temperature.hdf' && set.name === 'sst';
-  caption.textContent = sea ? sampleCaption : describe();
+  status.textContent = `${set.name}, ${set.dtype}, ${say('values', 'wartości')}: ${set.shape.join('\u00a0×\u00a0')}`;
+  caption.textContent = title ?? describe();
   one('.ramp').hidden = !drawn.text;
-  if (drawn.text) ends.forEach((end, index) => { end.textContent = sea ? sampleEnds[index] : real([drawn.min, drawn.max][index]); });
+  if (drawn.text) ends.forEach((end, index) => { end.textContent = title === SAMPLE.sst[1] ? sampleEnds[index] : real([drawn.min, drawn.max][index]); });
   map.tabIndex = 0;
   map.setAttribute('role', drawn.text ? 'application' : 'region');
   map.setAttribute('aria-label', drawn.text
@@ -589,12 +593,12 @@ function tableOf(rows, name) {
   rows.forEach((values, index) => {
     const row = body.insertRow();
     header(row, index, 'row');
-    for (const value of values) row.insertCell().textContent = isMissing(value) ? say('no data', 'brak') : number.format(value * drawn.set.scale + drawn.set.offset);
+    for (const value of values) row.insertCell().textContent = isMissing(value) ? say('no data', 'brak') : number(value * drawn.set.scale + drawn.set.offset);
   });
   return table;
 }
 const isMissing = (value) => value === drawn.set.fill || !Number.isFinite(value);
-const real = (value) => `${number.format(Number(value) * drawn.set.scale + drawn.set.offset)} ${drawn.set.units.replace(/^deg(ree)?s?_C(elsius)?$/, '°C')}`.trim();
+const real = (value) => `${number(Number(value) * drawn.set.scale + drawn.set.offset)}\u00a0${drawn.set.units.replace(/^deg(ree)?s?_C(elsius)?$/, '°C')}`.trim();
 
 function point(row, column) {
   if (!drawn?.text) return;
@@ -635,7 +639,7 @@ one('#sample').addEventListener('click', () => read('sea-temperature.hdf', async
   const answer = await fetch('/assets/sea-temperature.hdf').catch(() => null);
   if (!answer?.ok) throw Error('no sample');
   return answer.arrayBuffer();
-}));
+}, SAMPLE));
 // The status already says which file is being read.
 one('#file').addEventListener('click', (event) => { if (reading) event.preventDefault(); });
 one('#file').addEventListener('change', ({ target }) => {
