@@ -598,12 +598,15 @@ function point(row, column) {
   const place = [...set.shape.slice(0, -2).map(() => 0), drawn.y(drawn.row), drawn.x(drawn.column)].map((index) => `[${index}]`).join('');
   output.textContent = `${set.name}${place} = ${isMissing(value) ? say('no data', 'brak danych') : real(value)}`;
 }
-map.addEventListener('pointermove', (event) => {
+function locate(event) {
   if (!drawn?.text) return;
   const box = picture.getBoundingClientRect();
   const height = box.height / drawn.rows;
   point(Math.floor((event.clientY - box.top) / height), Math.floor((event.clientX - box.left) / (height * 0.6)));
-});
+}
+map.addEventListener('pointermove', locate);
+// A tap without a move has no pointermove.
+map.addEventListener('pointerup', locate);
 map.addEventListener('keydown', (event) => {
   const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key];
   if (!step || !drawn?.text) return;
@@ -621,12 +624,14 @@ one('#sample').addEventListener('click', () => read('sea-temperature.hdf', async
   if (!answer?.ok) throw Error('no sample');
   return answer.arrayBuffer();
 }));
+// The status already says which file is being read.
+one('#file').addEventListener('click', (event) => { if (reading) event.preventDefault(); });
 one('#file').addEventListener('change', ({ target }) => {
   if (target.files[0]) readFile(target.files[0]);
   target.value = '';
 });
 const hdf = one('#hdfour');
-hdf.addEventListener('dragover', (event) => { event.preventDefault(); hdf.classList.add('drop'); });
+hdf.addEventListener('dragover', (event) => { event.preventDefault(); hdf.classList.toggle('drop', !reading); });
 hdf.addEventListener('dragleave', () => hdf.classList.remove('drop'));
 hdf.addEventListener('drop', (event) => {
   event.preventDefault();

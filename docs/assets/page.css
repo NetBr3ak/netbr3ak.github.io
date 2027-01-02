@@ -79,7 +79,8 @@ button, .file span {
 }
 button:active:not(:focus-visible), .file:active input:not(:focus-visible) + span { scale: calc(1 - .03 * var(--m)); }
 button[aria-pressed="true"], .handle { background: var(--ink); border-color: var(--ink); color: var(--ground); }
-button:disabled { opacity: .55; cursor: progress; }
+/* Most files are read in less than 300 ms, so the controls do not flash. */
+button[aria-disabled="true"], .file input[aria-disabled="true"] + span { opacity: .55; cursor: progress; transition: opacity 0s 300ms; }
 @media (hover: hover) and (pointer: fine) {
   a:hover { text-decoration-thickness: .14em; }
   button:not(.handle, [aria-pressed="true"], .switches *):hover, .file:hover span { background: var(--ink); border-color: var(--ink); color: var(--ground); }
@@ -218,9 +219,11 @@ code { font: inherit; }
 .actions, .sets { display: flex; flex-wrap: wrap; gap: .5rem; }
 .sets:empty { display: none; }
 .sets { width: 100%; }
+.say, .sets button, figcaption > * { overflow-wrap: anywhere; }
 .state { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 2.75rem; }
 .file { position: relative; }
 .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file input[aria-disabled="true"] { cursor: progress; }
 .file span { display: block; }
 .file input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .map { container-type: inline-size; position: relative; }
