@@ -342,6 +342,7 @@ function showRun() {
   one('[data-clock]').textContent = decimals(position / 1000, 1);
   progressFill.style.clipPath = `inset(0 ${100 - done}% 0 0)`;
   sherpa.classList.toggle('running', position < run.end);
+  one('.tape').inert = position < run.end;
   replay.textContent = playing ? replay.dataset.stop : replay.dataset.play;
 }
 function tick(now) {
