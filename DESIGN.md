@@ -32,7 +32,7 @@ Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other co
 | What | How |
 |---|---|
 | The border opens | Everything below it moves as one sheet by `transform`, 420 ms. Past the end it resists the pull. |
-| The green field shrinks | `clip-path` to the comparison that returned false, 220 ms. |
+| The green field shrinks | `clip-path` to the comparison that returned false, 220 ms. While the range is being dragged or typed it follows at once. |
 | Names become values | 200 ms, blur 4 px, in place. |
 | First visit | The border parts by 28 px once and closes. |
 | Progress | The green field is the progress bar of a recorded run, 3 times faster. It starts when it is on screen, waits while it is out of view and has a Stop button. Without motion only the result is shown. |

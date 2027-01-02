@@ -77,7 +77,7 @@ button, .file span {
   touch-action: manipulation;
   transition: scale 140ms var(--out);
 }
-button:active, .file:active span { scale: calc(1 - .03 * var(--m)); }
+button:active:not(:focus-visible), .file:active input:not(:focus-visible) + span { scale: calc(1 - .03 * var(--m)); }
 button[aria-pressed="true"], .handle { background: var(--ink); border-color: var(--ink); color: var(--ground); }
 button:disabled { opacity: .55; cursor: progress; }
 @media (hover: hover) and (pointer: fine) {
@@ -130,18 +130,20 @@ button:disabled { opacity: .55; cursor: progress; }
 .written { font-weight: 700; overflow-wrap: anywhere; }
 [data-script]:not(.told) .inside, .told .outcome { display: none; }
 .open:not(.told) .plus > .result { visibility: hidden; }
-.told .inside { animation: swap 200ms var(--out); }
+.told .inside { animation: swap calc(200ms * var(--m)) var(--out); }
 .result { position: absolute !important; right: var(--pad); text-align: right; display: grid; justify-items: end; font-size: var(--big); line-height: 1.06; letter-spacing: -.045em; font-weight: 500; }
 .result small { order: -1; line-height: 1.5; letter-spacing: 0; font-weight: 450; }
 #astro > .minus .result { bottom: 2.75rem; }
 #astro > .plus .result { top: calc(3rem + 2.12 * var(--big)); transform: translateY(-100%); }
-.handle { position: absolute !important; z-index: 2; right: var(--pad); top: -1.375rem; display: flex; align-items: center; gap: .625rem; touch-action: none; cursor: ns-resize; user-select: none; -webkit-user-select: none; }
+.handle { position: absolute !important; z-index: 2; right: var(--pad); top: 0; translate: 0 -50%; display: flex; align-items: center; gap: .625rem; font-size: 1.25rem; touch-action: none; cursor: ns-resize; user-select: none; -webkit-user-select: none; }
 .handle svg { width: 1.25rem; fill: currentColor; }
 #astro b { display: inline-block; }
-.open #astro b { animation: swap 200ms var(--out); }
+.open #astro b { animation: swap calc(200ms * var(--m)) var(--out); }
 .early .big .row { opacity: .6; }
 @keyframes swap { from { opacity: 0; filter: blur(calc(4px * var(--m))); } }
 #astro .fill { clip-path: polygon(0 0, 100% 0, 100% 50%, 100% 50%, 100% 100%, 0 100%, 0 50%, 0 50%); transition: clip-path calc(220ms * var(--m)) var(--out); }
+/* While the range is being changed the green follows at once. */
+#astro:has(#range:active, .fields :focus, .track input:focus-visible) .fill { transition: none; }
 
 /* The rift */
 .rift { padding: 1.75rem var(--pad) 2.5rem; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem var(--gap); background: var(--ground); }
@@ -298,6 +300,7 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .big .next .turn { padding-left: 0; }
   .big .next { padding-left: calc(4 * var(--c)); }
   #astro > .plus { padding-top: 2.5rem; }
+  .handle { font-size: 1rem; }
   #astro .foot { padding-top: 2rem; }
   .foot > *, .foot .why, .hdf .foot > *, .hdf .foot > .why, .hdf .foot > .use { grid-column: 1 / -1; }
   .result { position: relative !important; inset: auto !important; transform: none !important; display: flex; align-items: baseline; gap: 1rem; padding-left: calc(2 * .555em); margin-top: .25rem; text-align: left; }

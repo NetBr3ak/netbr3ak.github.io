@@ -168,6 +168,14 @@ function gapHeight() {
   return Math.abs(top - other);
 }
 
+// The hint and the hand move the same sheet. The hand takes over where the hint has brought it.
+let hint;
+function stopHint() {
+  const { f } = new DOMMatrix(getComputedStyle(plus).transform);
+  hint?.cancel();
+  return f;
+}
+
 let busy = false;
 let closing = false;
 async function settle(open, from, gap) {
@@ -186,13 +194,14 @@ async function settle(open, from, gap) {
 }
 function toggle() {
   if (busy || pull?.moved) return;
+  const offset = stopHint();
   const gap = gapHeight();
   if (isOpen()) return settle(false, 0, gap);
   const before = line.offsetTop;
   setLayout(true);
   slideLine(before);
   showBoth();
-  return settle(true, -gap, gap);
+  return settle(true, offset - gap, gap);
 }
 // On a small screen both lines and the controls fit only when the bar leaves.
 function showBoth() {
@@ -213,8 +222,9 @@ handle.addEventListener('pointermove', (event) => {
   if (!pull.moved) {
     if (Math.abs(way) < 5) return;
     pull.moved = true;
+    const offset = stopHint();
     pull.gap = gapHeight();
-    pull.base = isOpen() ? 0 : -pull.gap;
+    pull.base = isOpen() ? 0 : offset - pull.gap;
     if (!isOpen()) {
       const before = line.offsetTop;
       setLayout(true);
@@ -310,7 +320,7 @@ document.fonts.ready.then(() => setTimeout(async () => {
   let seen = true;
   try { seen = sessionStorage.getItem('parted'); sessionStorage.setItem('parted', 1); } catch { /* No storage, no hint. */ }
   if (seen || still() || isOpen() || pull || scrollY > 80 || document.hidden) return;
-  plus.animate({ transform: ['none', 'translateY(28px)', 'none'], easing: [SMOOTH, 'cubic-bezier(.77, 0, .175, 1)'] }, 1100);
+  hint = plus.animate({ transform: ['none', 'translateY(28px)', 'none'], easing: [SMOOTH, 'cubic-bezier(.77, 0, .175, 1)'] }, 1100);
 }, 900));
 
 /* The second change: the green field is the progress */
