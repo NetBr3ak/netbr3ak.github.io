@@ -259,7 +259,7 @@ figcaption output { min-height: 1.5em; font-weight: 700; }
 .line .sign { left: .75rem; }
 .line.minus { margin-top: .75rem; }
 .merged .line.plus { background: var(--green); }
-.open .line.plus { border: 2px dashed; }
+li.open .line.plus { border: 2px dashed; }
 .checked { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem); }
 @media (hover: hover) and (pointer: fine) {
   .live li:has(h4 a:hover) { background: var(--ink); color: var(--ground); }
