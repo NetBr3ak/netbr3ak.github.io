@@ -401,7 +401,7 @@ const segment = one('#segment');
 const blocks = all('rect', tape);
 function showSegment() {
   const [start, end, speaker] = run.segments[segment.value - 1];
-  const text = `speaker_0${speaker}: ${decimals(start, 3)} ${say('to', 'do')} ${decimals(end, 3)} s`;
+  const text = `${say('Speaker', 'Mówca')} ${speaker + 1}: ${decimals(start, 1)} ${say('to', 'do')} ${decimals(end, 1)}\u00a0s`;
   one('[data-segment]').textContent = text;
   segment.setAttribute('aria-valuetext', text);
   blocks.forEach((block, index) => block.classList.toggle('chosen', index === segment.value - 1));

@@ -124,12 +124,12 @@
 
   <section class="change" id="sherpa" aria-labelledby="sherpa-name">
     <div class="about foot">
-      <h2 id="sherpa-name"><a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">k2-fsa/sherpa-onnx #4171</a></h2>
-      <p>Przyjęto <time datetime="2026-11-27">27 listopada 2026</time><br>Wydano w <a href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4">wersji 2.0.4</a></p>
-      <p class="why">sherpa-onnx dzieli nagranie na mówców. Interfejs dla Rusta milczał, dopóki nie skończył całego nagrania. Teraz, gdy znajdzie już mowę, zgłasza każdy fragment.</p>
+      <h2 id="sherpa-name">Zmiana przyjęta przez zespół <span class="name">sherpa-onnx</span> <time datetime="2026-11-27">27&nbsp;listopada 2026</time></h2>
+      <p><a href="https://github.com/k2-fsa/sherpa-onnx/pull/4171">k2-fsa/sherpa-onnx #4171</a><br>Wydano w <a href="https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.4">wersji 2.0.4</a></p>
+      <p class="why">sherpa-onnx, biblioteka do przetwarzania mowy, pokazuje teraz postęp podziału nagrania na mówców.</p>
     </div>
     <div class="replay">
-      <p>Zapis jednego przebiegu na komputerze Apple M2, 1 stycznia 2027, przyspieszony 3 razy. sherpa-onnx 2.0.4 działało z Pythona. <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">Przykładowe nagranie</a> trwa 56,9 sekundy.</p>
+      <p>Zapis jednego przebiegu z <a href="https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/models.html">przykładowym nagraniem</a> na komputerze Apple M2, 1&nbsp;stycznia 2027, przyspieszony 3&nbsp;razy.</p>
       <button type="button" id="replay" hidden data-play="Uruchom ponownie" data-stop="Zatrzymaj">Uruchom ponownie</button>
     </div>
     <div class="pair">
@@ -140,12 +140,13 @@
       <div class="plus">
         <div class="fill" aria-hidden="true"></div>
         <p class="code mid" translate="no"><span class="sign">+</span><span class="row">.process_with_callback(<span class="turn">wave.samples(), </span></span><span class="row in1">|num_processed_chunks, <span class="turn">num_total_chunks| { </span></span><span class="row in2">let progress = <span class="turn">num_processed_chunks <span class="cut">as f32 </span></span></span><span class="row in3">/ num_total_chunks as f32 <span class="turn">* 100.0; </span></span><span class="row in2">println!(<span class="turn flush">"Progress: {progress:.3}%"); </span></span><span class="row in1">})</span></p>
+        <p class="ran">W zapisanym przebiegu <span class="name">sherpa-onnx</span> 2.0.4 wywołano z Pythona.</p>
         <p class="code big progress"><span translate="no">Progress: <span data-progress>100.000</span>%</span> <small>po <span data-clock>12,4</span> s</small></p>
         <p class="printed" translate="no" data-printed>Number of speakers: 4<br>Number of segments: 10</p>
       </div>
     </div>
     <div class="speakers">
-      <ol aria-hidden="true"><li><span>speaker_</span>00</li><li><span>speaker_</span>01</li><li><span>speaker_</span>02</li><li><span>speaker_</span>03</li></ol>
+      <ol aria-hidden="true"><li>Mówca 1</li><li>Mówca 2</li><li>Mówca 3</li><li>Mówca 4</li></ol>
       <div class="tape">
         <svg viewBox="0 0 56.861 36" preserveAspectRatio="none" aria-hidden="true">
           <rect x="0.318" y="1" width="6.547" height="7"/>
@@ -161,22 +162,23 @@
         </svg>
         <input type="range" id="segment" min="1" max="10" value="1" aria-label="Odcinek" hidden>
       </div>
+      <p class="axis" aria-hidden="true"><span>0&nbsp;s</span><span>56,9&nbsp;s</span></p>
       <p class="spoken" aria-hidden="true" data-segment></p>
       <div class="sr">
         <table>
           <caption>Dziesięć odcinków, w sekundach</caption>
           <thead><tr><th scope="col">Mówca</th><th scope="col">Początek</th><th scope="col">Koniec</th></tr></thead>
           <tbody>
-          <tr><th scope="row">speaker_00</th><td>0,318</td><td>6,865</td></tr>
-          <tr><th scope="row">speaker_01</th><td>7,017</td><td>10,747</td></tr>
-          <tr><th scope="row">speaker_01</th><td>11,455</td><td>13,970</td></tr>
-          <tr><th scope="row">speaker_02</th><td>13,750</td><td>17,041</td></tr>
-          <tr><th scope="row">speaker_00</th><td>22,137</td><td>24,837</td></tr>
-          <tr><th scope="row">speaker_03</th><td>27,638</td><td>29,478</td></tr>
-          <tr><th scope="row">speaker_03</th><td>30,001</td><td>31,553</td></tr>
-          <tr><th scope="row">speaker_03</th><td>33,680</td><td>37,932</td></tr>
-          <tr><th scope="row">speaker_02</th><td>48,040</td><td>50,470</td></tr>
-          <tr><th scope="row">speaker_00</th><td>52,529</td><td>54,605</td></tr>
+          <tr><th scope="row">Mówca 1</th><td>0,3</td><td>6,9</td></tr>
+          <tr><th scope="row">Mówca 2</th><td>7,0</td><td>10,7</td></tr>
+          <tr><th scope="row">Mówca 2</th><td>11,5</td><td>14,0</td></tr>
+          <tr><th scope="row">Mówca 3</th><td>13,8</td><td>17,0</td></tr>
+          <tr><th scope="row">Mówca 1</th><td>22,1</td><td>24,8</td></tr>
+          <tr><th scope="row">Mówca 4</th><td>27,6</td><td>29,5</td></tr>
+          <tr><th scope="row">Mówca 4</th><td>30,0</td><td>31,6</td></tr>
+          <tr><th scope="row">Mówca 4</th><td>33,7</td><td>37,9</td></tr>
+          <tr><th scope="row">Mówca 3</th><td>48,0</td><td>50,5</td></tr>
+          <tr><th scope="row">Mówca 1</th><td>52,5</td><td>54,6</td></tr>
           </tbody>
         </table>
       </div>

@@ -43,7 +43,7 @@ test('the page shows the recorded run', () => {
       .map(([, x, y, width]) => [Number(x), Number((Number(x) + Number(width)).toFixed(3)), (y - 1) / 9]);
     assert.deepEqual(blocks, run.segments);
     for (const [start, end, speaker] of run.segments) {
-      assert.ok(html.includes(`<tr><th scope="row">speaker_0${speaker}</th><td>${inLanguage(start, 3)}</td><td>${inLanguage(end, 3)}</td></tr>`));
+      assert.ok(html.includes(`<tr><th scope="row">${language === 'pl' ? 'Mówca' : 'Speaker'} ${speaker + 1}</th><td>${inLanguage(start, 1)}</td><td>${inLanguage(end, 1)}</td></tr>`));
     }
   }
 });
