@@ -40,17 +40,17 @@
   <h1>Szymon Jędryczko</h1>
   <p>AI Solutions Engineer</p>
   <nav aria-label="Page">
-    <a href="#repositories">Repositories</a>
+    <a href="#repositories">Projects</a>
     <a href="#contact">Contact</a>
     <a href="https://szymonjedryczko.vercel.app/en">Portfolio</a>
   </nav>
   <div class="switches">
     <a href="/pl/" hreflang="pl" lang="pl">PL<span class="sr">, Polski</span></a>
     <button type="button" id="motion" hidden data-stop="Stop motion" data-play="Allow motion">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 4h4v16H7zm6 0h4v16h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 4h4v16H7zm6 0h4v16h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg><span>Motion</span>
     </button>
     <button type="button" id="theme" hidden data-dark="Dark theme" data-light="Light theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Theme</span>
     </button>
   </div>
 </header>
@@ -58,15 +58,18 @@
 <main id="main">
   <section class="change" id="astro" aria-labelledby="astro-name">
     <div class="minus">
-      <p class="code big" translate="no"><span class="sign">-</span><span class="row">return <b data-token="input">trimmedInput</b> </span><span class="row next">=== <b data-token="target">target</b>;</span></p>
-      <p class="result" hidden><span data-old>false</span> <small data-old-link></small></p>
+      <div class="lines">
+        <p class="when">Before</p>
+        <p class="code big" translate="no"><span class="sign">-</span><span class="row">return <b data-token="input">trimmedInput</b> </span><span class="row next">=== <b data-token="target">target</b>;</span></p>
+      </div>
+      <p class="result" hidden><span data-old>false</span> <small><svg viewBox="0 0 16 16" aria-hidden="true"><path class="no" d="m3 3 10 10M13 3 3 13"/><path class="yes" d="m2 9 4 4 8-9"/></svg><span data-old-link></span></small></p>
     </div>
 
     <div class="rift" id="rift" hidden>
       <div class="ranges">
         <p class="label wide">Font file</p>
         <div class="track"><span class="bar-file"><span><span class="tag">File </span>400 900</span></span></div>
-        <p class="label" id="asked">Requested range</p>
+        <p class="label" id="asked">Weights the page needs</p>
         <div class="track" id="range" role="group" aria-labelledby="asked">
           <span class="bar-asked"><span data-asked>400 700</span></span>
           <input type="range" id="low" min="100" max="1000" step="50" value="400" aria-label="Lowest weight">
@@ -76,8 +79,8 @@
           <label>From <input type="number" id="from" min="100" max="1000" step="50" value="400" inputmode="numeric" aria-describedby="bounds"></label>
           <label>to <input type="number" id="to" min="100" max="1000" step="50" value="700" inputmode="numeric" aria-describedby="bounds"></label>
         </div>
-        <ol class="scale" aria-hidden="true"><li>100</li><li>200</li><li>300</li><li>400</li><li>500</li><li>600</li><li>700</li><li>800</li><li>900</li><li>1000</li></ol>
-        <p class="bounds"><span id="bounds">100 to 1000 in steps of 50, the smaller number first.</span><output for="from to" aria-live="polite" data-corrected></output></p>
+        <ol class="scale" aria-hidden="true"><li>100<svg viewBox="0 0 16 16"><path stroke-width="1" d="M4 6c.5-1.7 2-2.5 4-2.5 2.5 0 4 1.2 4 3.5v7M12 8H8.5C5 8 3.5 9 3.5 11S5 13.7 7 13.7c3 0 5-1.5 5-4"/></svg></li><li>400</li><li>700</li><li>1000<svg viewBox="0 0 16 16"><path stroke-width="2.6" d="M4 6c.5-1.7 2-2.5 4-2.5 2.5 0 4 1.2 4 3.5v7M12 8H8.5C5 8 3.5 9 3.5 11S5 13.7 7 13.7c3 0 5-1.5 5-4"/></svg></li></ol>
+        <p class="bounds"><span id="bounds">100 to 1000, in steps of 50.</span><output for="from to" aria-live="polite" data-corrected></output></p>
       </div>
       <div class="cases">
         <p class="label" id="cases">Cases from the pull request</p>
@@ -98,21 +101,22 @@
 
     <div class="plus">
       <div class="fill" aria-hidden="true"></div>
-      <button type="button" class="handle" aria-expanded="false" aria-controls="rift" hidden data-open="Run both lines" data-close="Close">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4 6h8zM8 14.5 4 10h8z"/></svg><span>Run both lines</span>
-      </button>
+      <button type="button" class="handle" aria-expanded="false" aria-controls="rift" hidden data-open="Try an example" data-close="Close"><span>Try an example</span></button>
       <p class="outcome">With my fix in Astro, a tool for building websites, the browser can start downloading the right font sooner.</p>
-      <p class="code big" translate="no"><span class="sign">+</span><span class="row">return <span data-part="min"><b data-token="inputMin">inputMin</b> <span class="turn">&gt;= <b data-token="targetMin">targetMin</b></span></span> </span><span class="row next">&amp;&amp; <span data-part="max"><b data-token="inputMax">inputMax</b> <span class="turn">&lt;= <b data-token="targetMax">targetMax</b>;</span></span></span></p>
-      <p class="result" hidden><span data-new>true</span> <small data-new-link></small></p>
+      <div class="lines">
+        <p class="when">After</p>
+        <p class="code big" translate="no"><span class="sign">+</span><span class="row">return <span data-part="min"><b data-token="inputMin">inputMin</b> <span class="turn">&gt;= <b data-token="targetMin">targetMin</b></span></span> </span><span class="row next">&amp;&amp; <span data-part="max"><b data-token="inputMax">inputMax</b> <span class="turn">&lt;= <b data-token="targetMax">targetMax</b>;</span></span></span></p>
+      </div>
+      <p class="result" hidden><span data-new>true</span> <small><svg viewBox="0 0 16 16" aria-hidden="true"><path class="no" d="m3 3 10 10M13 3 3 13"/><path class="yes" d="m2 9 4 4 8-9"/></svg><span data-new-link></span></small></p>
       <div class="foot">
         <div class="inside">
           <p class="written" translate="no" data-link>&lt;link rel=&quot;preload&quot; href=&quot;/_astro/fonts/….woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;</p>
           <p class="written" data-no-link hidden>Without a link, the browser asks for the font only when the text needs it.</p>
-          <p class="why">Astro now preloads a variable font when the requested weights fit inside the range of the file. The old line compared two strings, so 400&nbsp;700 never matched a file with 400&nbsp;900.</p>
+          <p class="why">Astro now preloads a variable font, one file with many weights, when the weights the page needs fit inside the range of the file. The old line compared two strings, so 400&nbsp;700 never matched a file with 400&nbsp;900.</p>
         </div>
         <div class="source">
-          <h2 id="astro-name"><a href="https://github.com/withastro/astro/pull/18660">withastro/astro #18660</a></h2>
-          <p>Merged <time datetime="2026-11-16">16 November 2026</time><br>Released in <a href="https://github.com/withastro/astro/releases/tag/astro%407.4.13">Astro 7.4.13</a></p>
+          <h2 id="astro-name">Change accepted by the Astro team on <time datetime="2026-11-16">16&nbsp;November 2026</time></h2>
+          <p><a href="https://github.com/withastro/astro/pull/18660">withastro/astro #18660</a><br>Released in <a href="https://github.com/withastro/astro/releases/tag/astro%407.4.13">Astro 7.4.13</a></p>
         </div>
       </div>
     </div>

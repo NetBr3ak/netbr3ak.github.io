@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://netbr3ak.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dwie linie kodu. Czerwona: return trimmedInput === target; Zielona: return inputMin &gt;= targetMin &amp;&amp; inputMax &lt;= targetMax;">
+<meta property="og:image:alt" content="Dwa wiersze kodu. Czerwony: return trimmedInput === target; Zielony: return inputMin &gt;= targetMin &amp;&amp; inputMax &lt;= targetMax;">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","name":"Szymon Jędryczko: otwarty kod","inLanguage":"pl","url":"https://netbr3ak.github.io/pl/","mainEntity":{"@type":"Person","@id":"https://szymonjedryczko.vercel.app/#person","name":"Szymon Jędryczko","jobTitle":"AI Solutions Engineer","url":"https://szymonjedryczko.vercel.app/","sameAs":["https://github.com/NetBr3ak","https://www.linkedin.com/in/szymon-jedryczko","https://netbr3ak.github.io/"]}}</script>
 <meta name="color-scheme" content="light dark">
@@ -40,17 +40,17 @@
   <h1>Szymon Jędryczko</h1>
   <p>AI Solutions Engineer</p>
   <nav aria-label="Strona">
-    <a href="#repositories">Repozytoria</a>
+    <a href="#repositories">Projekty</a>
     <a href="#contact">Kontakt</a>
     <a href="https://szymonjedryczko.vercel.app/">Portfolio</a>
   </nav>
   <div class="switches">
     <a href="/" hreflang="en" lang="en">EN<span class="sr">, English</span></a>
     <button type="button" id="motion" hidden data-stop="Zatrzymaj ruch" data-play="Włącz ruch">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 4h4v16H7zm6 0h4v16h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M7 4h4v16H7zm6 0h4v16h-4z"/><path class="play" d="M7 4v16l13-8z"/></svg><span>Ruch</span>
     </button>
     <button type="button" id="theme" hidden data-dark="Ciemny motyw" data-light="Jasny motyw">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Motyw</span>
     </button>
   </div>
 </header>
@@ -58,15 +58,18 @@
 <main id="main">
   <section class="change" id="astro" aria-labelledby="astro-name">
     <div class="minus">
-      <p class="code big" translate="no"><span class="sign">-</span><span class="row">return <b data-token="input">trimmedInput</b> </span><span class="row next">=== <b data-token="target">target</b>;</span></p>
-      <p class="result" hidden><span data-old>false</span> <small data-old-link></small></p>
+      <div class="lines">
+        <p class="when">Przed</p>
+        <p class="code big" translate="no"><span class="sign">-</span><span class="row">return <b data-token="input">trimmedInput</b> </span><span class="row next">=== <b data-token="target">target</b>;</span></p>
+      </div>
+      <p class="result" hidden><span data-old>false</span> <small><svg viewBox="0 0 16 16" aria-hidden="true"><path class="no" d="m3 3 10 10M13 3 3 13"/><path class="yes" d="m2 9 4 4 8-9"/></svg><span data-old-link></span></small></p>
     </div>
 
     <div class="rift" id="rift" hidden>
       <div class="ranges">
-        <p class="label wide">Plik kroju</p>
+        <p class="label wide">Plik fontu</p>
         <div class="track"><span class="bar-file"><span><span class="tag">Plik </span>400 900</span></span></div>
-        <p class="label" id="asked">Żądany zakres</p>
+        <p class="label" id="asked">Grubości potrzebne stronie</p>
         <div class="track" id="range" role="group" aria-labelledby="asked">
           <span class="bar-asked"><span data-asked>400 700</span></span>
           <input type="range" id="low" min="100" max="1000" step="50" value="400" aria-label="Najmniejsza grubość">
@@ -76,8 +79,8 @@
           <label>Od <input type="number" id="from" min="100" max="1000" step="50" value="400" inputmode="numeric" aria-describedby="bounds"></label>
           <label>do <input type="number" id="to" min="100" max="1000" step="50" value="700" inputmode="numeric" aria-describedby="bounds"></label>
         </div>
-        <ol class="scale" aria-hidden="true"><li>100</li><li>200</li><li>300</li><li>400</li><li>500</li><li>600</li><li>700</li><li>800</li><li>900</li><li>1000</li></ol>
-        <p class="bounds"><span id="bounds">Od 100 do 1000 co 50, mniejsza liczba pierwsza.</span><output for="from to" aria-live="polite" data-corrected></output></p>
+        <ol class="scale" aria-hidden="true"><li>100<svg viewBox="0 0 16 16"><path stroke-width="1" d="M4 6c.5-1.7 2-2.5 4-2.5 2.5 0 4 1.2 4 3.5v7M12 8H8.5C5 8 3.5 9 3.5 11S5 13.7 7 13.7c3 0 5-1.5 5-4"/></svg></li><li>400</li><li>700</li><li>1000<svg viewBox="0 0 16 16"><path stroke-width="2.6" d="M4 6c.5-1.7 2-2.5 4-2.5 2.5 0 4 1.2 4 3.5v7M12 8H8.5C5 8 3.5 9 3.5 11S5 13.7 7 13.7c3 0 5-1.5 5-4"/></svg></li></ol>
+        <p class="bounds"><span id="bounds">Od 100 do 1000, co 50.</span><output for="from to" aria-live="polite" data-corrected></output></p>
       </div>
       <div class="cases">
         <p class="label" id="cases">Przypadki z pull requesta</p>
@@ -98,21 +101,22 @@
 
     <div class="plus">
       <div class="fill" aria-hidden="true"></div>
-      <button type="button" class="handle" aria-expanded="false" aria-controls="rift" hidden data-open="Uruchom obie linie" data-close="Zamknij">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 4 6h8zM8 14.5 4 10h8z"/></svg><span>Uruchom obie linie</span>
-      </button>
-      <p class="outcome">Dzięki mojej poprawce w Astro, narzędziu do budowy stron, przeglądarka może wcześniej pobrać właściwy font.</p>
-      <p class="code big" translate="no"><span class="sign">+</span><span class="row">return <span data-part="min"><b data-token="inputMin">inputMin</b> <span class="turn">&gt;= <b data-token="targetMin">targetMin</b></span></span> </span><span class="row next">&amp;&amp; <span data-part="max"><b data-token="inputMax">inputMax</b> <span class="turn">&lt;= <b data-token="targetMax">targetMax</b>;</span></span></span></p>
-      <p class="result" hidden><span data-new>true</span> <small data-new-link></small></p>
+      <button type="button" class="handle" aria-expanded="false" aria-controls="rift" hidden data-open="Sprawdź na przykładzie" data-close="Zamknij"><span>Sprawdź na przykładzie</span></button>
+      <p class="outcome">Dzięki mojej poprawce w Astro, narzędziu do budowy stron, przeglądarka może wcześniej zacząć pobierać właściwy font.</p>
+      <div class="lines">
+        <p class="when">Po</p>
+        <p class="code big" translate="no"><span class="sign">+</span><span class="row">return <span data-part="min"><b data-token="inputMin">inputMin</b> <span class="turn">&gt;= <b data-token="targetMin">targetMin</b></span></span> </span><span class="row next">&amp;&amp; <span data-part="max"><b data-token="inputMax">inputMax</b> <span class="turn">&lt;= <b data-token="targetMax">targetMax</b>;</span></span></span></p>
+      </div>
+      <p class="result" hidden><span data-new>true</span> <small><svg viewBox="0 0 16 16" aria-hidden="true"><path class="no" d="m3 3 10 10M13 3 3 13"/><path class="yes" d="m2 9 4 4 8-9"/></svg><span data-new-link></span></small></p>
       <div class="foot">
         <div class="inside">
           <p class="written" translate="no" data-link>&lt;link rel=&quot;preload&quot; href=&quot;/_astro/fonts/….woff2&quot; as=&quot;font&quot; type=&quot;font/woff2&quot; crossorigin&gt;</p>
           <p class="written" data-no-link hidden>Bez linku przeglądarka poprosi o font dopiero wtedy, gdy będzie potrzebny w tekście.</p>
-          <p class="why">Astro wstępnie ładuje teraz font zmienny, gdy żądane grubości mieszczą się w zakresie pliku. Poprzednia linia porównywała dwa napisy, więc 400&nbsp;700 nigdy nie pasowało do pliku 400&nbsp;900.</p>
+          <p class="why">Astro wstępnie ładuje teraz font zmienny, czyli jeden plik z wieloma grubościami, gdy grubości potrzebne stronie mieszczą się w jego zakresie. Poprzedni wiersz porównywał dwa napisy, więc 400&nbsp;700 nigdy nie pasowało do pliku 400&nbsp;900.</p>
         </div>
         <div class="source">
-          <h2 id="astro-name"><a href="https://github.com/withastro/astro/pull/18660">withastro/astro #18660</a></h2>
-          <p>Przyjęto <time datetime="2026-11-16">16 listopada 2026</time><br>Wydano w <a href="https://github.com/withastro/astro/releases/tag/astro%407.4.13">Astro 7.4.13</a></p>
+          <h2 id="astro-name">Zmiana przyjęta przez zespół Astro <time datetime="2026-11-16">16&nbsp;listopada 2026</time></h2>
+          <p><a href="https://github.com/withastro/astro/pull/18660">withastro/astro #18660</a><br>Wydano w <a href="https://github.com/withastro/astro/releases/tag/astro%407.4.13">Astro 7.4.13</a></p>
         </div>
       </div>
     </div>

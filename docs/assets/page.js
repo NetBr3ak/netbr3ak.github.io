@@ -74,15 +74,17 @@ function judge() {
 
   const before = checkWeightBefore(asked, FILE);
   const after = checkWeightAfter(asked, FILE);
-  const link = (found) => (found ? say('preload link', 'jest link preload') : say('no preload link', 'brak linku preload'));
+  const link = (found) => (found ? say('font loads earlier', 'font wczyta się wcześniej') : say('font loads later', 'font wczyta się później'));
   // The new version returns from the line above when both texts are the same.
   const same = asked === FILE;
-  const early = same ? say(', same text, so this line was not needed', ', ten sam tekst, więc ta linia nie była potrzebna') : '';
+  const early = same ? say(', this line is skipped', ', ten wiersz jest pomijany') : '';
   plus.classList.toggle('early', same);
   one('[data-link]').hidden = !after;
   one('[data-no-link]').hidden = after;
   one('[data-old]').textContent = before;
   one('[data-new]').textContent = after;
+  one('#astro > .minus .result').classList.toggle('good', before);
+  one('.result', plus).classList.toggle('good', after);
   one('[data-old-link]').textContent = link(before);
   one('[data-new-link]').textContent = link(after) + early;
   one('[data-verdict]').textContent =
@@ -131,7 +133,7 @@ function shrinkTo(part) {
 
 const isOpen = () => !rift.hidden;
 // Opening takes the plain sentence above the code away, so the code slides instead of jumping.
-const line = one('.code', plus);
+const line = one('.lines', plus);
 function slideLine(before) {
   const way = before - line.offsetTop;
   if (!way || still()) return;
@@ -280,9 +282,9 @@ for (const field of [from, to]) {
     if (typed) ask(field, +typed);
     field.value = slider.value;
     corrected.dataset.range = `${low.value} ${high.value}`;
-    if (!typed) corrected.textContent = say(`The empty field went back to ${slider.value}.`, `Puste pole wróciło do ${slider.value}.`);
+    if (!typed) corrected.textContent = say(`Empty field: back to ${slider.value}.`, `Puste pole: z powrotem ${slider.value}.`);
     else if (+typed === +slider.value) corrected.textContent = '';
-    else corrected.textContent = say(`${typed} changed to ${slider.value}, the nearest allowed number.`, `${typed} zmieniono na ${slider.value}, najbliższą dozwoloną liczbę.`);
+    else corrected.textContent = say(`${typed} changed to ${slider.value}.`, `${typed} zmieniono na ${slider.value}.`);
   });
 }
 // One pointer serves both thumbs: a press takes the nearer one, and two on one spot part in the direction of the pull.
