@@ -77,7 +77,7 @@ function judge() {
   const link = (found) => (found ? say('font loads earlier', 'font wczyta się wcześniej') : say('font loads later', 'font wczyta się później'));
   // The new version returns from the line above when both texts are the same.
   const same = asked === FILE;
-  const early = same ? say(', this line is skipped', ', ten wiersz jest pomijany') : '';
+  const early = same ? say(',\nthis line is skipped', ',\nten wiersz jest pomijany') : '';
   plus.classList.toggle('early', same);
   one('[data-link]').hidden = !after;
   one('[data-no-link]').hidden = after;
@@ -94,8 +94,7 @@ function judge() {
   const bar = one('.bar-asked');
   bar.style.setProperty('--low', low.value);
   bar.style.setProperty('--high', high.value);
-  bar.classList.toggle('narrow', high.value - low.value < 150);
-  one('[data-asked]').textContent = asked;
+  one('[data-asked]').textContent = `${low.value}–${high.value}`;
   for (const [field, slider] of [[from, low], [to, high]]) if (field !== document.activeElement) field.value = slider.value;
   for (const item of cases) item.setAttribute('aria-pressed', item.textContent === asked);
 

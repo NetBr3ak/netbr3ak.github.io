@@ -31,7 +31,7 @@ Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other co
 
 ## Drawings and icons
 
-- Every picture has its scale: a thin and a bold "a" at the ends of the font weights, seconds under the speakers, and the ten signs of the map between its lowest and highest value.
+- Every picture has its scale: a thin and a bold "a" at the ends of the font weights, seconds under the speakers, and the ten signs of the map between its lowest and highest value. When large text leaves too little room, the middle labels go first.
 - Icons are drawn with square strokes on a 16 unit grid, 2.5 units wide. A cross or a tick stands beside the words "font loads later" or "font loads earlier", never alone.
 - The switches for motion and theme have a word beside the icon from 1200 px up and under it on smaller screens, at 14 px.
 - "In progress" is a fact beside the licence, not a sentence.

@@ -143,7 +143,7 @@ button[aria-disabled="true"], .file input[aria-disabled="true"] + span { opacity
 .open:not(.told) .plus > .result { visibility: hidden; }
 .told .inside { animation: swap calc(200ms * var(--m)) var(--out); }
 .result { position: absolute !important; right: var(--pad); text-align: right; display: grid; justify-items: end; font-size: var(--big); line-height: 1.06; letter-spacing: -.045em; font-weight: 500; }
-.result small { order: -1; display: flex; align-items: center; gap: .5rem; line-height: 1.5; letter-spacing: 0; font-weight: 500; }
+.result small { order: -1; display: flex; align-items: center; gap: .5rem; line-height: 1.5; letter-spacing: 0; font-weight: 500; white-space: pre; }
 .result svg { flex: none; width: 1.25rem; }
 .result path, .scale path { fill: none; stroke: currentColor; }
 .result path { stroke-width: 2.5; }
@@ -172,9 +172,12 @@ button[aria-disabled="true"], .file input[aria-disabled="true"] + span { opacity
   right: calc(var(--thumb) / 2 + (100% - var(--thumb)) * (1000 - var(--to)) / 900);
   display: grid; place-items: center; white-space: nowrap; line-height: 1;
 }
+.bar-asked, .scale { container-type: inline-size; }
+@container (max-width: 5em) { .bar-asked > span { display: none; } }
+@container (max-width: 15em) { .scale li:nth-child(2), .scale li:nth-child(3) { display: none; } }
+@container (max-width: 7.5em) { .scale svg { display: none; } }
 .bar-file { --from: 400; --to: 900; background: var(--ink); color: var(--ground); }
 .bar-asked { --from: var(--low, 400); --to: var(--high, 700); border: 2px solid var(--ink); }
-.bar-asked.narrow > span { display: none; }
 .track input, #segment { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; pointer-events: none; }
 .track input::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--thumb); height: 2.75rem; background: linear-gradient(var(--ink) 0 0) 50% / .5rem 100% no-repeat; cursor: ew-resize; }
 .track input::-moz-range-thumb { width: var(--thumb); height: 2.75rem; border: 0; border-radius: 0; background: linear-gradient(var(--ink) 0 0) 50% / .5rem 100% no-repeat; cursor: ew-resize; }
@@ -340,7 +343,7 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .foot { grid-template-columns: minmax(0, 1fr); }
   .foot > *, .foot .why, .hdf .foot > *, .hdf .foot > .why, .hdf .foot > .use { grid-column: 1 / -1; }
   .result { position: relative !important; inset: auto !important; transform: none !important; display: flex; align-items: center; gap: .5rem; margin-top: .25rem; text-align: left; }
-  .result small { order: 0; gap: .375rem; line-height: 1.2; }
+  .result small { order: 0; gap: .375rem; line-height: 1.2; white-space: normal; }
   .rift { grid-template-columns: minmax(0, 1fr); padding-block: .5rem 2rem; gap: .625rem; }
   .ranges { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   /* The ends of the scale state the limits. A correction takes the place of the scale, so nothing below it moves. */
@@ -349,7 +352,7 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .bounds { display: block; line-height: 1.2; }
   .ranges:has(output:not(:empty)) .scale { visibility: hidden; }
   .track:not(#range) { height: 2rem; }
-  .bar-file { inset-block: 0; font-size: min(1em, 5.5vw); }
+  .bar-file { inset-block: 0; font-size: min(1em, 4.8vw); }
   .open #astro > .minus { padding-bottom: 1rem; }
   .told #astro > .plus { padding-top: 2rem; }
   .wide.label, #cases, #bounds { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -377,13 +380,13 @@ footer li a { display: inline-grid; align-items: center; min-height: 2.75rem; }
   .live li { padding-block: 1.5rem; }
 }
 @media (max-width: 23rem) {
-  .bar nav { gap: 0 .5rem; justify-content: space-between; }
-  .cases > div { gap: .25rem; }
-  .ramp { column-gap: .5rem; }
   .bar { column-gap: .5rem; }
   .switches { margin-right: -.5rem; gap: .25rem; }
   .switches a { width: 1.75rem; }
   .result small { gap: .25rem; }
+  .bar nav { gap: 0 .5rem; justify-content: space-between; }
+  .cases > div { gap: .25rem; }
+  .ramp { column-gap: .5rem; }
   .signs { letter-spacing: .15em; margin-right: -.15em; }
   .cases button { flex: 1 0 auto; padding-inline: 0; font-size: .875rem; }
   /* The Rust lines stay at 16 px, so the longest ones get a shorter indent and one more break. */
