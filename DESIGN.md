@@ -15,17 +15,26 @@ A pressed or main control is a block of ink with text in the colour of the groun
 
 ## Type
 
-Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other code and section titles, and text. Weight 450 for text, 500 for code, 700 for names. Its zero has a slash and all figures have one width. Code breaks before an operator. The sign stands in its own column. Names in the directory have 21 px, their facts 16 px. Code is never under 16 px.
+Commit Mono in three sizes: `--big` for the headline lines, `--mid` for other code and section titles, and text. Weight 450 for text, 500 for code, 700 for names. Its zero has a slash and all figures have one width. Code breaks before an operator. The sign stands in its own column. Names of projects have 21 px, their facts 16 px. Code is never under 16 px.
 
 ## Layout
 
 - The border of the two fields is at 40.7 percent of the first screen.
 - Full-width fields, no cards, no rounded corners, no shadows.
+- "Before" and "After" stand under the signs, in the indent of the second row, so red does not read as an error.
 - In the green field one sentence for a reader who does not code stands above the new line. When the border opens, it makes room, and the technical explanation appears under the code.
-- The directory starts with the three pages that open in the browser, as added lines in headline size on green. Four columns follow.
-- A pull request shows one red and one green line: what happens without the change and with it. The green line is filled when the change is merged. A dashed line marks an open one.
+- The projects start with the three pages that open in the browser, as added lines in headline size on green. Four columns follow.
+- A pull request shows one red and one green line: what happens without the change and with it. The green line is filled when the change is accepted. A dashed line marks an open one.
 - Below the first screen a 12-column grid starts each part with name, date and explanation.
+- On a phone from 320 x 700 the example fits on one screen: both lines, the controls and both results. The word for the limits is for screen readers there, because the scale ends at 100 and 1000. A correction takes the place of the scale.
 - Under 945 px every comparison breaks into short lines, so the code can be larger than on a tablet.
+
+## Drawings and icons
+
+- Every picture has its scale: a thin and a bold "a" at the ends of the font weights, seconds under the speakers, and the ten signs of the map between its lowest and highest value.
+- Icons are drawn with square strokes on a 16 unit grid, 2.5 units wide. A cross or a tick stands beside the words "font loads later" or "font loads earlier", never alone.
+- The switches for motion and theme have a word from 1200 px up. On smaller screens only the icon fits, and the name is in the label.
+- "In progress" is a fact beside the licence, not a sentence.
 
 ## Motion
 
